@@ -1,0 +1,28 @@
+<div class="workspace-body-inner workspace-draft-prompt">
+  <div class="workspace-left">
+    <image-draft-prompt-table></image-draft-prompt-table>
+  </div>
+  <div class="workspace-right">
+    <image-draft-comfyui></image-draft-comfyui>
+  </div>
+</div>
+
+<script>
+Vue.component('image-draft-prompt-index', {
+  template: ViyaTemplates.get('imageDraftPrompt/image-draft-prompt-index'),
+  created: function () {
+    this.$store.dispatch('workspace/switchWorkspace', 'imageDraftPrompt');
+  }
+});
+</script>
+
+<style>
+  .workspace-draft-prompt .workspace-left {
+    width: 50%;
+    max-width: none;
+  }
+
+  .workspace-draft-prompt .workspace-right {
+    min-width: 360px;
+  }
+</style>

@@ -1,0 +1,72 @@
+<div class="settings-panel">
+  <el-tabs v-if="setting" v-model="activeTab" class="settings-tabs">
+    <el-tab-pane label="剪辑规则" name="rules">
+      <video-tab-rules></video-tab-rules>
+    </el-tab-pane>
+    <el-tab-pane label="封面图设置" name="cover">
+      <video-tab-cover></video-tab-cover>
+    </el-tab-pane>
+    <el-tab-pane label="模板设置" name="template" lazy>
+      <video-tab-template v-if="activeTab === 'template'"></video-tab-template>
+    </el-tab-pane>
+    <el-tab-pane label="配音设置" name="voice">
+      <video-tab-voice></video-tab-voice>
+    </el-tab-pane>
+    <el-tab-pane label="字幕设置" name="subtitle">
+      <video-tab-subtitle></video-tab-subtitle>
+    </el-tab-pane>
+    <el-tab-pane label="去重设置" name="dedup">
+      <video-tab-dedup></video-tab-dedup>
+    </el-tab-pane>
+  </el-tabs>
+  <div v-else class="panel-pad">加载设置…</div>
+</div>
+
+<script>
+Vue.component('video-main-content', {
+  template: ViyaTemplates.get('video/video-main-content'),
+  data: function () {
+    return { activeTab: 'rules' };
+  },
+  computed: {
+    setting: function () {
+      return this.$store.state.video_setting.setting;
+    }
+  }
+});
+</script>
+
+<style>
+.settings-panel {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.settings-tabs {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.settings-tabs > .el-tabs__header {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0 8px;
+}
+.settings-tabs > .el-tabs__content {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0;
+}
+.settings-tabs .el-tab-pane {
+  height: auto;
+}
+.panel-pad {
+  padding: 12px 14px;
+}
+</style>

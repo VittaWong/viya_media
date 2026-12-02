@@ -1,0 +1,36 @@
+{
+  "template_id": "article_template_08",
+  "label": "紫藤诗笺",
+  "description": "柔美紫藤诗笺风：淡紫渐层感、细线装饰、雅紫标题，适合情绪舒缓与生活感悟。",
+  "style": {
+    "frame": { "accent_color": "#8A72A8" },
+    "body": { "color": "#514A59", "font-size": "16px", "line-height": "2em", "letter-spacing": "1px" },
+    "p": { "margin": "0 0 19px", "text-align": "justify" },
+    "strong": { "color": "#73558F", "font-weight": "bold" },
+    "em": { "color": "#887A95", "font-style": "italic" },
+    "h2": { "color": "#674C82", "font-size": "19px", "font-weight": "bold", "line-height": "1.6em", "margin": "31px 0 18px", "padding": "9px 14px", "text-align": "center", "background-color": "#F3EEF8", "border-top": "1px solid #CFC0DD", "border-bottom": "1px solid #CFC0DD" },
+    "h3": { "color": "#80649A", "font-size": "17px", "font-weight": "bold", "line-height": "1.6em", "margin": "24px 0 14px", "padding-bottom": "6px", "border-bottom": "1px solid #D9CEE4" },
+    "blockquote": { "color": "#62576C", "background-color": "#FAF7FC", "border": "1px solid #DED3E8", "border-radius": "14px", "margin": "20px 0", "padding": "16px 18px", "line-height": "1.9em" },
+    "hr": { "height": "1px", "margin": "28px 0", "border": "0", "background-color": "#D0C2DC" },
+    "ul": { "margin": "18px 0 22px", "padding": "14px 14px 14px 34px", "line-height": "2em", "background-color": "#FBF9FD", "border-left": "3px solid #A890BE" },
+    "ol": { "margin": "18px 0 22px", "padding": "14px 14px 14px 38px", "line-height": "2em", "background-color": "#FBF9FD", "border-left": "3px solid #A890BE" },
+    "li": { "margin-bottom": "6px", "padding-left": "2px" },
+    "img": { "display": "block", "width": "100%", "max-width": "100%", "height": "auto", "margin": "25px auto", "border-radius": "16px" },
+    "image_placeholder_frame": { "margin": "29px 0", "padding": "12px", "background-color": "#FAF7FC", "border": "1px solid #CFC0DD", "border-radius": "22px", "box-shadow": "0 7px 22px #E2D8EA", "box-sizing": "border-box" },
+    "image_placeholder": { "display": "block", "width": "100%", "max-width": "100%", "height": "auto", "margin": "0 auto", "border-radius": "16px", "border": "1px solid #D9CEE4", "box-shadow": "0 0 0 5px #F3EEF8", "box-sizing": "border-box" },
+    "table": { "width": "100%", "margin": "20px 0", "border-collapse": "collapse", "font-size": "15px", "text-align": "left" },
+    "th": { "padding": "9px 10px", "border": "1px solid #BBA7CC", "background-color": "#F0EAF5", "font-weight": "bold" },
+    "td": { "padding": "9px 10px", "border": "1px solid #DCD1E5" }
+  },
+  "image_pool": [],
+  "placeholder_image": { "src": "https://s1.mintiny.com/viya/i/wechat/pub/placeholder.jpg" },
+  "html": [
+    "<section data-article-template=\"{{template_id}}\" style=\"width:100%;box-sizing:border-box;background-color:#FCFAFD;padding:10px\">",
+    "  <section style=\"border-left:1px solid #D5C8E0;border-right:1px solid #D5C8E0;padding:32px 1em;box-sizing:border-box\">",
+    "    <section style=\"text-align:center;margin-bottom:28px\"><span style=\"display:inline-block;width:60px;height:2px;background:{{accent_color}}\"></span><span style=\"display:inline-block;width:7px;height:7px;background:{{accent_color}};border-radius:7px;margin:0 8px\"></span><span style=\"display:inline-block;width:60px;height:2px;background:{{accent_color}}\"></span></section>",
+    "    <section style=\"text-align:justify;{{body_style}}\">{{body}}</section>",
+    "  </section>",
+    "  <section style=\"text-align:center;padding:20px 8px 12px;color:{{text_color}}\"><p style=\"margin:0;line-height:30px\">心静一分，天地宽一分</p><strong style=\"color:{{accent_color}}\">完</strong></section>",
+    "</section>"
+  ]
+}

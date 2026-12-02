@@ -1,0 +1,333 @@
+<div class="article-config-page">
+  <div class="viya-page-file" title="article/article-template-setting.html">article/article-template-setting.html</div>
+  <div class="article-config" v-loading="!settingLoaded || !imageSettingLoaded">
+    <div class="article-config__header">
+      <div>
+        <h3>模板设置</h3>
+        <p>选择默认文章模板；导入新文章或应用模板时使用该设置。</p>
+      </div>
+      <div class="article-config__actions">
+        <el-button :loading="syncing" @click="syncTemplates">同步</el-button>
+        <el-button @click="openTemplateDir">目录</el-button>
+      </div>
+    </div>
+    <el-form class="article-config__form" label-width="90px">
+      <el-form-item label="文章模板">
+        <el-select v-model="setting.id" style="width: 260px" :disabled="!settingLoaded" @change="saveSetting">
+          <el-option v-for="option in templateOptions" :key="option.id" :label="option.name"
+            :value="option.id"></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item label="模板样例">
+        <div class="article-sample-editor">
+          <textarea v-if="selectedSampleHtml" :id="sampleEditorId" ref="sampleEditor"></textarea>
+          <div v-else class="article-rich-preview__empty">随机模板没有固定样例，请选择一个模板查看</div>
+        </div>
+      </el-form-item>
+    </el-form>
+
+    <div class="article-config__header article-config__header--section">
+      <div>
+        <h3>生图设置</h3>
+        <p>配置文章配图的生成尺寸，点击“生成图片”时使用该设置。</p>
+      </div>
+    </div>
+    <el-form class="article-config__form" label-width="90px">
+      <el-form-item label="图片尺寸">
+        <div class="article-image-size-row">
+          <el-input-number v-model="imageSetting.width" :min="256" :max="4096" :step="8" step-strictly
+            style="width: 130px" :disabled="!imageSettingLoaded"></el-input-number>
+          <span class="article-image-size-row__x">×</span>
+          <el-input-number v-model="imageSetting.height" :min="256" :max="4096" :step="8" step-strictly
+            style="width: 130px" :disabled="!imageSettingLoaded"></el-input-number>
+          <span class="article-image-size-row__unit">px</span>
+        </div>
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" :loading="imageSettingSaving" @click="saveImageSetting">保存</el-button>
+      </el-form-item>
+    </el-form>
+  </div>
+</div>
+
+<script>
+var api = window.ViyaApi;
+Vue.component('article-template-setting', {
+  template: ViyaTemplates.get('article/article-template-setting'),
+  data: function () {
+    return {
+      setting: { id: 'random' },
+      templateList: [],
+      settingLoaded: false,
+      syncing: false,
+      sampleEditor: null,
+      sampleEditorId: window.ViyaArticle.nextEditorId('article-sample-editor-'),
+      sampleEditorReady: false,
+      sampleEditorGeneration: 0,
+      imageSetting: { width: 1080, height: 1440 },
+      imageSettingLoaded: false,
+      imageSettingSaving: false
+    };
+  },
+  computed: {
+    article: function () {
+      return this.$store.state.article.current;
+    },
+    templateOptions: function () {
+      return [{ id: 'random', key: 'random', name: '随机模板', html: '' }].concat(this.templateList);
+    },
+    selectedTemplate: function () {
+      var id = this.setting.id;
+      return this.templateOptions.find(function (option) {
+        return String(option.id) === String(id);
+      }) || null;
+    },
+    selectedSampleHtml: function () {
+      return (this.selectedTemplate && this.selectedTemplate.html) || '';
+    }
+  },
+  watch: {
+    selectedSampleHtml: function () {
+      this.$nextTick(this.syncSampleEditor);
+    }
+  },
+  mounted: function () {
+    this.loadTemplateSetting();
+    this.loadImageSetting();
+  },
+  beforeDestroy: function () {
+    this.destroySampleEditor();
+  },
+  methods: {
+    loadTemplateSetting: function () {
+      var self = this;
+      this.settingLoaded = false;
+      return api.listArticleTemplate().then(function (res) {
+        self.applyTemplatePayload(res);
+        self.settingLoaded = true;
+        self.$nextTick(self.syncSampleEditor);
+      });
+    },
+    applyTemplatePayload: function (res) {
+      var data = (res && res.data) || {};
+      var list = data.list || [];
+      this.templateList = list;
+      this.setting.id = data.id == null || data.id === '' ? 'random' : data.id;
+    },
+    syncTemplates: function () {
+      var self = this;
+      if (this.syncing) return;
+      this.syncing = true;
+      api
+        .syncArticleTemplate()
+        .then(function (res) {
+          self.applyTemplatePayload(res);
+          self.$message.success(res.message || '模板已同步');
+          if (self.article && self.article.id) return self.loadPreview(self.article.id);
+        })
+        .finally(function () {
+          self.syncing = false;
+        });
+    },
+    openTemplateDir: function () {
+      var self = this;
+      api.openArticleTemplateDir().then(function (res) {
+        self.$message.success((res && res.message) || '已打开模板目录');
+      });
+    },
+    loadImageSetting: function () {
+      var self = this;
+      this.imageSettingLoaded = false;
+      return api.getConfig().then(function (res) {
+        var setting = (res && res.data && res.data.article_image_setting) || {};
+        self.imageSetting.width = Number(setting.width) || 1080;
+        self.imageSetting.height = Number(setting.height) || 1440;
+        self.imageSettingLoaded = true;
+      });
+    },
+    saveImageSetting: function () {
+      var self = this;
+      if (this.imageSettingSaving) return;
+      this.imageSettingSaving = true;
+      api
+        .editConfig({ article_image_setting: { width: this.imageSetting.width, height: this.imageSetting.height } })
+        .then(function (res) {
+          var setting = (res && res.data && res.data.article_image_setting) || {};
+          self.imageSetting.width = Number(setting.width) || self.imageSetting.width;
+          self.imageSetting.height = Number(setting.height) || self.imageSetting.height;
+          self.$message.success(res.message || '生图设置已保存');
+        })
+        .finally(function () {
+          self.imageSettingSaving = false;
+        });
+    },
+    syncSampleEditor: function () {
+      var self = this;
+      var html = this.selectedSampleHtml;
+      var textarea = this.$refs.sampleEditor;
+      if (!html) {
+        this.destroySampleEditor();
+        return;
+      }
+      if (!textarea) return;
+      if (!window.CKEDITOR) {
+        window.ViyaLoadCKEditor().then(function () {
+          if (!self._isDestroyed && !self._isBeingDestroyed) self.syncSampleEditor();
+        }).catch(function (error) { self.$message.error(error.message); });
+        return;
+      }
+      if (this.sampleEditor && this.sampleEditor.element && this.sampleEditor.element.$ !== textarea) {
+        this.destroySampleEditor();
+      }
+      if (!this.sampleEditor) {
+        var staleEditor = CKEDITOR.instances[this.sampleEditorId];
+        if (staleEditor) staleEditor.destroy(true);
+        var generation = ++this.sampleEditorGeneration;
+        this.sampleEditorReady = false;
+        this.sampleEditor = CKEDITOR.replace(textarea, {
+          height: 480,
+          allowedContent: true,
+          readOnly: true
+        });
+        this.sampleEditor.on('instanceReady', function (event) {
+          if (
+            generation !== self.sampleEditorGeneration ||
+            !self.sampleEditor ||
+            event.editor !== self.sampleEditor
+          ) {
+            event.editor.destroy(true);
+            return;
+          }
+          self.sampleEditorReady = true;
+          self.sampleEditor.setData(html);
+          self.sampleEditor.setReadOnly(true);
+        });
+        return;
+      }
+      if (this.sampleEditorReady) {
+        this.sampleEditor.setReadOnly(false);
+        this.sampleEditor.setData(html);
+        this.sampleEditor.setReadOnly(true);
+      }
+    },
+    destroySampleEditor: function () {
+      this.sampleEditorGeneration += 1;
+      this.sampleEditorReady = false;
+      if (this.sampleEditor) {
+        this.sampleEditor.destroy(true);
+        this.sampleEditor = null;
+      }
+      if (window.CKEDITOR) {
+        var staleEditor = CKEDITOR.instances[this.sampleEditorId];
+        if (staleEditor) staleEditor.destroy(true);
+      }
+    },
+    loadPreview: function (id) {
+      var self = this;
+      return api.getArticle(id)
+        .then(function (response) {
+          self.$store.commit('article/SET_CURRENT', response.data || null);
+          return response;
+        });
+    },
+    saveSetting: function () {
+      var self = this;
+      if (!this.settingLoaded) return Promise.resolve();
+      return api.editArticleTemplate({ id: this.setting.id }).then(function (response) {
+        var data = response.data || {};
+        var list = data.list || [];
+        if (list.length) self.templateList = list;
+        if (data.id != null && data.id !== '') self.setting.id = data.id;
+        self.$message.success(response.message || '模板设置已保存');
+        if (self.article && self.article.id) return self.loadPreview(self.article.id);
+        return response;
+      });
+    }
+  }
+});
+</script>
+<style>
+  .article-config-page {
+    height: 100%;
+    box-sizing: border-box;
+    background: #fff;
+    overflow-y: auto;
+  }
+
+  .article-config-page .viya-page-file {
+    padding: 10px 32px 0;
+  }
+
+  .article-config {
+    max-width: 900px;
+    padding: 24px 32px;
+  }
+
+  .article-config__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #ebeef5;
+  }
+
+  .article-config__header--section {
+    margin-top: 24px;
+  }
+
+  .article-config__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .article-config__header h3 {
+    margin: 0 0 8px;
+    color: #303133;
+    font-size: 20px;
+  }
+
+  .article-config__header p {
+    margin: 0;
+    color: #909399;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .article-config__form {
+    padding-top: 24px;
+  }
+
+  .article-image-size-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .article-image-size-row__x {
+    color: #909399;
+  }
+
+  .article-image-size-row__unit {
+    color: #909399;
+    font-size: 13px;
+  }
+
+  .article-sample-editor {
+    min-height: 420px;
+  }
+
+  .article-sample-editor .cke {
+    border-color: #dcdfe6;
+    border-radius: 4px;
+    box-shadow: none;
+  }
+
+  .article-rich-preview__empty {
+    padding: 80px 0;
+    color: #909399;
+    text-align: center;
+  }
+</style>

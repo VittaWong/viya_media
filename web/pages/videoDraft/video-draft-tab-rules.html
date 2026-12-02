@@ -1,0 +1,65 @@
+<div class="video-draft-rules-layout" v-if="setting">
+  <div class="viya-page-file" title="videoDraft/video-draft-tab-rules.html">videoDraft/video-draft-tab-rules.html</div>
+  <div class="video-draft-rules-preview">
+    <video-draft-preview :preview="selectedTemplatePreview" :empty-title="previewEmptyTitle"
+      :empty-description="previewEmptyDescription"></video-draft-preview>
+  </div>
+  <div class="video-draft-rules-config">
+    <el-form label-width="96px" size="mini">
+      <el-form-item label="素材类型">
+        <el-select v-model="setting.material_type" style="width:100%" @change="patch">
+          <el-option label="视频" value="video"></el-option>
+          <el-option label="图片" value="image"></el-option>
+        </el-select>
+        <div class="field-hint">图片使用“视频图片素材”，视频使用“视频素材”。默认使用图片。</div>
+      </el-form-item>
+      <el-form-item label="视频模板">
+        <el-select v-model="setting.template" style="width:100%" @change="patch">
+          <el-option v-for="item in selectableTemplateOptions" :key="item.value" :label="item.label" :value="item.value"
+            :disabled="!!item.error"></el-option>
+        </el-select>
+        <div class="field-hint">{{ templateHint }}</div>
+        <el-button size="mini" @click="openTemplateDir">打开模板目录</el-button>
+      </el-form-item>
+      <el-form-item v-if="setting.template === 'sequence'" label="当前顺序">
+        <el-select :value="sequence && sequence.template" style="width:100%" :disabled="sequenceSaving || running"
+          @change="changeSequence">
+          <el-option v-for="item in concreteTemplateOptions" :key="item.value" :label="sequenceOptionLabel(item)"
+            :value="item.value"></el-option>
+        </el-select>
+      </el-form-item>
+    </el-form>
+  </div>
+</div>
+<div v-else class="panel-pad">加载设置…</div>
+
+<style>
+  .video-draft-rules-layout {
+    display: flex;
+    min-height: 100%;
+    gap: 20px;
+    padding: 16px 18px 24px;
+    box-sizing: border-box;
+  }
+
+  .video-draft-rules-preview {
+    flex: 0 0 230px;
+    min-width: 0;
+  }
+
+  .video-draft-rules-config {
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .panel-pad {
+    padding: 16px 18px 24px;
+  }
+
+  .field-hint {
+    margin-top: 6px;
+    color: #909399;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+</style>

@@ -1,0 +1,239 @@
+<div class="settings-panel">
+  <div class="viya-page-file" title="videoAI/video-ai-tab-rules.html">videoAI/video-ai-tab-rules.html</div>
+  <el-tabs v-model="activeTab" class="settings-tabs">
+    <el-tab-pane label="剪辑规则" name="rules">
+      <div class="video-ai-rules-layout" v-if="rule">
+        <div class="video-ai-rules-preview">
+          <video-draft-preview :preview="selectedTemplatePreview" :empty-title="previewEmptyTitle"
+            :empty-description="previewEmptyDescription"></video-draft-preview>
+        </div>
+        <div class="video-ai-rules-config">
+          <el-form label-width="96px" size="mini">
+            <el-form-item label="素材类型">
+              <el-select v-model="rule.material_type" style="width:100%" @change="saveRule">
+                <el-option label="视频" value="video"></el-option>
+                <el-option label="图片" value="image"></el-option>
+              </el-select>
+              <div class="field-hint">图片使用“视频图片素材”，视频使用“视频素材”。默认使用图片。</div>
+            </el-form-item>
+            <el-form-item label="视频模板">
+              <el-select v-model="rule.template" style="width:100%" @change="saveRule">
+                <el-option v-for="item in selectableTemplateOptions" :key="item.value" :label="item.label"
+                  :value="item.value" :disabled="!!item.error"></el-option>
+              </el-select>
+              <div class="field-hint">{{ templateHint }}</div>
+              <el-button size="mini" @click="openTemplateDir">打开模板目录</el-button>
+            </el-form-item>
+            <el-form-item v-if="rule.template === 'sequence'" label="当前顺序">
+              <el-select :value="sequence && sequence.template" style="width:100%" :disabled="sequenceSaving || running"
+                @change="changeSequence">
+                <el-option v-for="item in concreteTemplateOptions" :key="item.value" :label="sequenceOptionLabel(item)"
+                  :value="item.value"></el-option>
+              </el-select>
+              <div class="field-hint">模板顺序与「剪映草稿」共用。</div>
+            </el-form-item>
+          </el-form>
+        </div>
+      </div>
+      <div v-else class="panel-pad">加载设置…</div>
+    </el-tab-pane>
+  </el-tabs>
+</div>
+
+<script>
+  var api = ViyaApi;
+  var FALLBACK_TEMPLATE_OPTIONS = [
+    { value: 'random', label: '随机', hint: '每次从全部可用模板中随机选择' },
+    { value: 'sequence', label: '按模板顺序', hint: '每成功生成一个草稿后切换到下一个模板，末尾循环' },
+    { value: 'template_01', label: '模板01', hint: '使用模板01生成剪映草稿' }
+  ];
+
+  Vue.component('video-ai-tab-rules', {
+    template: ViyaTemplates.get('videoAI/video-ai-tab-rules'),
+    data: function () {
+      return { sequenceSaving: false, activeTab: 'rules' };
+    },
+    computed: {
+      rule: function () {
+        return this.$store.state.videoAi.rule;
+      },
+      sequence: function () {
+        return this.$store.state.draft_setting.sequence;
+      },
+      running: function () {
+        return this.$store.state.action.running;
+      },
+      templateOptions: function () {
+        var dict = this.$store.state.dict.options;
+        return dict && Array.isArray(dict.draftTemplates) && dict.draftTemplates.length
+          ? dict.draftTemplates
+          : FALLBACK_TEMPLATE_OPTIONS;
+      },
+      concreteTemplateOptions: function () {
+        var mt = (this.rule && this.rule.material_type) || 'image';
+        return this.templateOptions.filter(function (item) {
+          if (item.value === 'random' || item.value === 'sequence' || item.error) return false;
+          return !item.material_type || item.material_type === mt;
+        });
+      },
+      selectableTemplateOptions: function () {
+        return this.templateOptions.filter(function (item) {
+          return item.value === 'random' || item.value === 'sequence';
+        }).concat(this.concreteTemplateOptions);
+      },
+      selectedTemplateOption: function () {
+        var key = this.rule && this.rule.template;
+        return this.selectableTemplateOptions.find(function (item) {
+          return item.value === key;
+        }) || null;
+      },
+      selectedTemplatePreview: function () {
+        if (this.rule && this.rule.template === 'sequence') return null;
+        return (this.selectedTemplateOption && this.selectedTemplateOption.cover_preview) || null;
+      },
+      templateHint: function () {
+        return (this.selectedTemplateOption && this.selectedTemplateOption.hint) || '';
+      },
+      previewEmptyTitle: function () {
+        if (this.selectedTemplateOption && this.selectedTemplateOption.error) return '模板加载失败';
+        var template = this.rule && this.rule.template;
+        if (template === 'sequence') return '顺序模板';
+        if (template === 'random') return '随机模板';
+        return '';
+      },
+      previewEmptyDescription: function () {
+        if (this.selectedTemplateOption && this.selectedTemplateOption.error) {
+          return this.selectedTemplateOption.error;
+        }
+        return this.rule && this.rule.template === 'sequence'
+          ? '生成时按顺序选择预览样式'
+          : '生成时随机选择预览样式';
+      }
+    },
+    created: function () {
+      var self = this;
+      Promise.all([
+        this.$store.dispatch('videoAi/initRule'),
+        this.$store.dispatch('dict/load'),
+        this.$store.dispatch('draft_setting/loadSequence')
+      ]).then(function () {
+        if (!self.rule) return;
+        var current = self.rule.template;
+        var exists =
+          current === 'random' ||
+          current === 'sequence' ||
+          self.concreteTemplateOptions.some(function (item) {
+            return item.value === current;
+          });
+        if (!exists) {
+          self.rule.template = 'sequence';
+          self.saveRule();
+        }
+      });
+    },
+    methods: {
+      sequenceOptionLabel: function (item) {
+        var index = this.concreteTemplateOptions.indexOf(item);
+        return (index + 1) + '/' + this.concreteTemplateOptions.length + ' · ' + item.label;
+      },
+      changeSequence: function (template) {
+        var self = this;
+        this.sequenceSaving = true;
+        this.$store.dispatch('draft_setting/setSequence', template).then(
+          function () {
+            self.sequenceSaving = false;
+            self.$message.success('当前模板顺序已更新');
+          },
+          function () {
+            self.sequenceSaving = false;
+          }
+        );
+      },
+      saveRule: function () {
+        var self = this;
+        var rule = {
+          template: this.rule.template,
+          material_type: this.rule.material_type || 'image'
+        };
+        // 切换素材类型后，当前模板若不属于该类型目录则回退为"按模板顺序"
+        var exists = this.concreteTemplateOptions.some(function (item) {
+          return item.value === rule.template;
+        });
+        if (!exists && rule.template !== 'random' && rule.template !== 'sequence') {
+          rule.template = 'sequence';
+        }
+        this.$store.commit('videoAi/SET_RULE', rule);
+        this.$store
+          .dispatch('setting/saveAppConfig', { video_ai_rule: rule })
+          .then(function () {
+            self.$message.success('剪辑规则已保存');
+          });
+      },
+      openTemplateDir: function () {
+        api.openDraftTemplateDir();
+      }
+    }
+  });
+
+
+</script>
+
+<style>
+  .settings-panel {
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .settings-tabs {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .settings-tabs>.el-tabs__header {
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  .settings-tabs>.el-tabs__content {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .video-ai-rules-layout {
+    display: flex;
+    min-height: 100%;
+    gap: 20px;
+    padding: 16px 18px 24px;
+    box-sizing: border-box;
+  }
+
+  .video-ai-rules-preview {
+    flex: 0 0 230px;
+    min-width: 0;
+  }
+
+  .video-ai-rules-config {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .panel-pad {
+    padding: 16px 18px 24px;
+  }
+
+  .field-hint {
+    margin-top: 6px;
+    color: #909399;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+</style>

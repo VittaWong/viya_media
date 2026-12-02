@@ -1,0 +1,248 @@
+{
+    "schema_version": 1,
+    "template_id": "template_05",
+    "label": "05模板",
+    "draft": {
+        "name_prefix": "05模板",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30
+    },
+    "cover": {
+        "enabled": true,
+        "width": 1080,
+        "height": 1920,
+        "effects": [
+            {
+                "name": "cover_border_effect",
+                "role": "border_effect",
+                "type": "follow",
+                "params": []
+            },
+            {
+                "name": "cover_gold_effect",
+                "role": "gold_effect",
+                "type": "follow",
+                "params": []
+            }
+        ],
+        "layers": [
+            {
+                "name": "封面底图",
+                "type": "image",
+                "enabled": true,
+                "source": {
+                    "type": "video_frame",
+                    "video_index": 0,
+                    "time": 0.0
+                },
+                "fit": "cover",
+                "transform_x": 0.0,
+                "transform_y": 0.0,
+                "scale_x": 1.0,
+                "scale_y": 1.0,
+                "opacity": 0.96
+            },
+            {
+                "name": "早上好",
+                "type": "image",
+                "enabled": true,
+                "follow": "main_decor_01",
+                "intro": false
+            },
+            {
+                "name": "封面新历",
+                "type": "text",
+                "enabled": true,
+                "follow": "main_solar_date",
+                "intro": false
+            },
+            {
+                "name": "封面农历",
+                "type": "text",
+                "enabled": true,
+                "follow": "main_lunar_date",
+                "intro": false
+            },
+            {
+                "name": "封面主标题",
+                "type": "text",
+                "enabled": true,
+                "follow_style": "copywriting",
+                "intro": false,
+                "content": {
+                    "type": "script_title"
+                }
+            }
+        ]
+    },
+    "timeline": {
+        "visual_split": "blank_lines",
+        "subtitle_split": "lines",
+        "voiceover": "per_subtitle",
+        "visual_fill": "loop",
+        "fallback_segment_durations": [
+            4.5,
+            4.5
+        ]
+    },
+    "tracks": [
+        {
+            "name": "main",
+            "desc": "主轨图片",
+            "type": "video",
+            "setting": {
+                "volume": 0.0,
+                "scale_x": 1.01,
+                "scale_y": 1.01,
+                "intro": {
+                    "type": "random",
+                    "duration": 1.0
+                },
+                "transition": {
+                    "type": "random",
+                    "duration": 1.0
+                }
+            }
+        },
+        {
+            "name": "main_solar_date",
+            "desc": "公历日期",
+            "type": "text",
+            "setting": {
+                "role": "overlay_text",
+                "content": {
+                    "type": "script_subtitle1"
+                },
+                "font": "新青年体",
+                "size": 17.0,
+                "color": "#ff0000",
+                "border": {
+                    "color": "#fff589",
+                    "alpha": 1.0,
+                    "width": 50.0
+                },
+                "bold": true,
+                "align": 2,
+                "transform_x": 305.0,
+                "transform_y": 1100.0,
+                "auto_wrapping": false,
+                "width": 1080.0,
+                "opacity": 1.0
+            }
+        },
+        {
+            "name": "main_lunar_date",
+            "desc": "农历日期",
+            "type": "text",
+            "setting": {
+                "role": "overlay_text",
+                "content": {
+                    "type": "script_subtitle2"
+                },
+                "font": "新青年体",
+                "size": 16.0,
+                "color": "#ff0000",
+                "border": {
+                    "color": "#fff589",
+                    "alpha": 1.0,
+                    "width": 50.0
+                },
+                "bold": true,
+                "align": 2,
+                "transform_x": 425.0,
+                "transform_y": 770.0,
+                "auto_wrapping": false,
+                "opacity": 1.0
+            }
+        },
+        {
+            "name": "main_decor_01",
+            "desc": "早上好",
+            "type": "video",
+            "setting": {
+                "role": "overlay_image",
+                "source": {
+                    "type": "local_image",
+                    "path": "H:\\viya_media\\web\\static\\template_05\\001.png"
+                },
+                "fit": "contain",
+                "transform_x": -704.0,
+                "transform_y": 953.0,
+                "scale_x": 0.27,
+                "scale_y": 0.27,
+                "opacity": 1,
+                "intro": {
+                    "type": "渐显",
+                    "duration": 1.0
+                }
+            }
+        },
+        {
+            "name": "border_effect",
+            "desc": "边框特效",
+            "type": "effect",
+            "setting": {
+                "role": "border_effect",
+                "type": "简约边框",
+                "params": []
+            }
+        },
+        {
+            "name": "gold_effect",
+            "desc": "金色特效",
+            "type": "effect",
+            "setting": {
+                "role": "gold_effect",
+                "type": "金粉",
+                "params": []
+            }
+        },
+        {
+            "name": "voice",
+            "desc": "配音",
+            "type": "audio",
+            "setting": {
+                "volume_db": 13.0,
+                "speaker": "01.云健 男声（默认）",
+                "speech_rate": 8,
+                "pitch": 0,
+                "retry_count": 3,
+                "request_interval": 0.5
+            }
+        },
+        {
+            "name": "bgm",
+            "desc": "背景音乐",
+            "type": "audio",
+            "setting": {
+                "volume_db": -9.0,
+                "selection": "random"
+            }
+        },
+        {
+            "name": "copywriting",
+            "desc": "文案字幕",
+            "type": "text",
+            "setting": {
+                "font": "新青年体",
+                "intro": {
+                    "type": "向上滑动",
+                    "duration": 0.65
+                },
+                "size": 24.0,
+                "color": "#ffde00",
+                "border": {
+                    "color": "#000000",
+                    "alpha": 0.9,
+                    "width": 36.0
+                },
+                "bold": true,
+                "align": 1,
+                "transform_y": -640.0,
+                "auto_wrapping": true,
+                "max_line_width": 0.8
+            }
+        }
+    ]
+}

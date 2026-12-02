@@ -1,0 +1,63 @@
+<div>
+  <div class="viya-page-file" title="image/image-preview.html">image/image-preview.html</div>
+  <div class="image-preview-canvas" :style="canvasStyle">
+    <div
+      v-for="(layer, idx) in layers"
+      :key="idx"
+      class="image-preview-text"
+      :style="layerStyle(layer)"
+    >{{ layer.sample_text }}</div>
+    <div v-if="!layers.length" class="image-preview-empty">图片预览区</div>
+  </div>
+  <div class="image-preview-hint">
+    画布 {{ width }}×{{ height }} · 简化预览
+  </div>
+</div>
+
+<script>
+Vue.component('image-preview', {
+  template: ViyaTemplates.get('image/image-preview'),
+  props: {
+    width: { type: Number, required: true },
+    height: { type: Number, required: true },
+    layers: { type: Array, default: function () { return []; } },
+    layerStyle: { type: Function, required: true }
+  },
+  computed: {
+    canvasStyle: function () {
+      return { aspectRatio: this.width + '/' + this.height };
+    }
+  }
+});
+</script>
+
+<style>
+.image-preview-canvas {
+  position: relative;
+  min-height: 260px;
+  border: 1px dashed #c0c4cc;
+  border-radius: 8px;
+  background: #111827;
+  color: #e5e7eb;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.image-preview-text {
+  position: absolute;
+}
+.image-preview-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  font-size: 13px;
+}
+.image-preview-hint {
+  margin-top: 8px;
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1.5;
+}
+</style>

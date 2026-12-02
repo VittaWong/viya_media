@@ -1,0 +1,253 @@
+<el-dialog :title="isEdit ? '编辑AI视频文案' : '添加AI视频文案'" :visible.sync="dialogVisible" :close-on-click-modal="false"
+  width="900px" @open="onOpen">
+  <div class="viya-page-file" title="videoAI/video-ai-text-dialog.html">videoAI/video-ai-text-dialog.html</div>
+  <el-form label-width="92px">
+    <el-form-item label="标题">
+      <el-input v-model="form.title" placeholder="文案标题"></el-input>
+    </el-form-item>
+    <el-row :gutter="16">
+      <el-col :span="12">
+        <el-form-item label="小标题1">
+          <el-input v-model="form.subtitle1" placeholder="小标题1"></el-input>
+        </el-form-item>
+      </el-col>
+      <el-col :span="12">
+        <el-form-item label="小标题2">
+          <el-input v-model="form.subtitle2" placeholder="小标题2"></el-input>
+        </el-form-item>
+      </el-col>
+    </el-row>
+
+    <div class="ai-segments">
+      <div v-for="(seg, index) in segments" :key="index" class="ai-segment">
+        <div class="ai-segment__head">
+          <span class="ai-segment__title">第 {{ index + 1 }} 段</span>
+          <span class="ai-segment__actions">
+            <el-button type="text" size="mini" :disabled="index === 0" @click="moveSegment(index, -1)">上移</el-button>
+            <el-button type="text" size="mini" :disabled="index === segments.length - 1"
+              @click="moveSegment(index, 1)">下移</el-button>
+            <el-button type="text" size="mini" class="is-danger" :disabled="segments.length <= 1"
+              @click="removeSegment(index)">删除</el-button>
+          </span>
+        </div>
+        <el-form-item label="文案">
+          <el-input v-model="seg.text" type="textarea" :autosize="{ minRows: 2, maxRows: 6 }"
+            placeholder="该段文案/配音"></el-input>
+        </el-form-item>
+        <el-form-item label="图片提示词">
+          <el-input v-model="seg.image_prompt" type="textarea" :autosize="{ minRows: 1, maxRows: 4 }"
+            placeholder="生成该段配图的提示词"></el-input>
+        </el-form-item>
+        <el-form-item label="视频提示词">
+          <el-input v-model="seg.video_prompt" type="textarea" :autosize="{ minRows: 1, maxRows: 4 }"
+            placeholder="生成该段视频画面的提示词"></el-input>
+        </el-form-item>
+      </div>
+    </div>
+
+    <div class="ai-segments-footer">
+      <button type="button" class="ai-add-segment" @click="addSegment">
+        <i class="el-icon-plus"></i>添加一段
+      </button>
+      <span class="ai-segments-summary">共 {{ segments.length }} 段 · 文案合计 {{ totalText }} 字</span>
+    </div>
+  </el-form>
+  <div slot="footer">
+    <el-checkbox v-if="!isEdit" v-model="keepAdding">保存后继续添加</el-checkbox>
+    <el-button @click="dialogVisible = false">取消</el-button>
+    <el-button type="primary" :loading="saving" @click="save">保存</el-button>
+  </div>
+</el-dialog>
+
+<script>
+  var api = ViyaApi;
+  var emptySegment = ViyaVideoAi.emptySegment;
+  var normalizeSegments = ViyaVideoAi.normalizeSegments;
+
+  function emptyForm() {
+    return { title: '', subtitle1: '', subtitle2: '' };
+  }
+
+  Vue.component('video-ai-text-dialog', {
+    props: {
+      visible: Boolean,
+      script: { type: Object, default: null },
+      continueMode: Boolean
+    },
+    template: ViyaTemplates.get('videoAI/video-ai-text-dialog'),
+    data: function () {
+      return {
+        form: emptyForm(),
+        segments: [emptySegment()],
+        keepAdding: false,
+        saving: false
+      };
+    },
+    computed: {
+      dialogVisible: {
+        get: function () {
+          return this.visible;
+        },
+        set: function (v) {
+          this.$emit('update:visible', v);
+        }
+      },
+      isEdit: function () {
+        return !!(this.script && this.script.id);
+      },
+      totalText: function () {
+        return this.segments.reduce(function (sum, seg) {
+          return sum + ((seg.text || '').replace(/\s/g, '').length);
+        }, 0);
+      }
+    },
+    methods: {
+      onOpen: function () {
+        this.keepAdding = this.continueMode;
+        if (this.script) {
+          this.form = {
+            title: this.script.title || '',
+            subtitle1: this.script.subtitle1 || '',
+            subtitle2: this.script.subtitle2 || ''
+          };
+          var segs = normalizeSegments(this.script.content);
+          this.segments = segs.length ? segs : [emptySegment()];
+        } else {
+          this.form = emptyForm();
+          this.segments = [emptySegment()];
+        }
+      },
+      addSegment: function () {
+        this.segments.push(emptySegment());
+      },
+      removeSegment: function (index) {
+        this.segments.splice(index, 1);
+        if (!this.segments.length) this.segments.push(emptySegment());
+      },
+      moveSegment: function (index, offset) {
+        var target = index + offset;
+        if (target < 0 || target >= this.segments.length) return;
+        var moved = this.segments.splice(index, 1)[0];
+        this.segments.splice(target, 0, moved);
+      },
+      validate: function () {
+        if (!this.form.title.trim()) {
+          this.$message.warning('标题不能为空');
+          return false;
+        }
+        if (!this.segments.length) {
+          this.$message.warning('请至少添加一个段落');
+          return false;
+        }
+        for (var i = 0; i < this.segments.length; i++) {
+          if (!(this.segments[i].text || '').trim()) {
+            this.$message.warning('第 ' + (i + 1) + ' 段的文案不能为空');
+            return false;
+          }
+        }
+        return true;
+      },
+      save: function () {
+        var self = this;
+        if (!this.validate()) return;
+        this.saving = true;
+        var payload = {
+          title: this.form.title,
+          subtitle1: this.form.subtitle1,
+          subtitle2: this.form.subtitle2,
+          content: JSON.stringify(this.segments)
+        };
+        var req = this.isEdit
+          ? api.updateVideoAiScript(this.script.id, payload)
+          : api.createVideoAiScript(payload);
+        req
+          .then(function () {
+            self.$emit('saved');
+            if (self.keepAdding && !self.isEdit) {
+              self.form = emptyForm();
+              self.segments = [emptySegment()];
+            } else {
+              self.dialogVisible = false;
+            }
+          })
+          .finally(function () {
+            self.saving = false;
+          });
+      }
+    }
+  });
+
+</script>
+
+<style>
+  .ai-segments {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ai-segment {
+    padding: 12px 12px 0;
+    border: 1px solid #dcdfe6;
+    border-radius: 8px;
+    background: #fafbfc;
+  }
+
+  .ai-segment__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .ai-segment__title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #303133;
+  }
+
+  .ai-segments-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 2px;
+  }
+
+  .ai-add-segment {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 1px dashed #b3d8ff;
+    border-radius: 8px;
+    background: #f5faff;
+    color: #409eff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .ai-add-segment:hover {
+    border-color: #409eff;
+    background: #ecf5ff;
+  }
+
+  .ai-add-segment i {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .ai-segments-summary {
+    flex: 0 0 auto;
+    font-size: 12px;
+    color: #909399;
+    white-space: nowrap;
+  }
+
+  .ai-segment__actions .el-button.is-danger {
+    color: #f56c6c;
+  }
+</style>

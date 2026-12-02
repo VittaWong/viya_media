@@ -1,0 +1,124 @@
+<div class="file-converter">
+  <h3>图片格式转换</h3>
+  <p class="file-converter-hint">支持 PNG、JPEG、WebP 图片转换，文件仅在本地处理。转为 JPEG 时透明区域将填充白色。</p>
+  <div class="file-converter-actions">
+    <input type="file" accept="image/png,image/jpeg,image/webp" @change="selectFile">
+    <el-select v-model="target" aria-label="目标格式">
+      <el-option label="PNG" value="png"></el-option>
+      <el-option label="JPEG" value="jpeg"></el-option>
+      <el-option label="WebP" value="webp"></el-option>
+    </el-select>
+    <el-button type="primary" :disabled="!file || converting" :loading="converting" @click="convert">转换并下载</el-button>
+  </div>
+  <p v-if="error" class="file-converter-error" role="alert">{{ error }}</p>
+</div>
+<script>
+  Vue.component('file-converter', {
+    template: ViyaTemplates.get('tool/file-converter'),
+    data: function () {
+      return { file: null, target: 'png', converting: false, error: '' };
+    },
+    methods: {
+      selectFile: function (event) {
+        this.file = event.target.files[0] || null;
+        this.error = '';
+      },
+      convert: function () {
+        var self = this;
+        var file = this.file;
+        if (!file || this.converting) return;
+        if (['image/png', 'image/jpeg', 'image/webp'].indexOf(file.type) === -1) {
+          this.error = '请选择 PNG、JPEG 或 WebP 图片';
+          return;
+        }
+        var target = this.target;
+        var mime = 'image/' + target;
+        var inputUrl = URL.createObjectURL(file);
+        var image = new Image();
+        this.converting = true;
+        this.error = '';
+        image.onerror = function () {
+          URL.revokeObjectURL(inputUrl);
+          self.converting = false;
+          self.error = '无法读取图片，请确认文件格式正确';
+        };
+        image.onload = function () {
+          URL.revokeObjectURL(inputUrl);
+          try {
+            var canvas = document.createElement('canvas');
+            canvas.width = image.naturalWidth;
+            canvas.height = image.naturalHeight;
+            var ctx = canvas.getContext('2d');
+            if (!ctx || !canvas.toBlob) throw new Error('当前浏览器不支持图片转换');
+            if (target === 'jpeg') {
+              ctx.fillStyle = '#fff';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            ctx.drawImage(image, 0, 0);
+            canvas.toBlob(function (blob) {
+              self.converting = false;
+              if (!blob || blob.type !== mime) {
+                self.error = '当前浏览器不支持输出 ' + target.toUpperCase();
+                return;
+              }
+              var url = URL.createObjectURL(blob);
+              var link = document.createElement('a');
+              link.href = url;
+              link.download = (file.name.replace(/\.[^.]+$/, '') || 'image') + '.' + (target === 'jpeg' ? 'jpg' : target);
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+            }, mime, 0.92);
+          } catch (e) {
+            self.converting = false;
+            self.error = '转换失败：' + ((e && e.message) || e);
+          }
+        };
+        image.src = inputUrl;
+      }
+    },
+    created: function () {
+      this.$store.dispatch('workspace/switchWorkspace', 'fileConverter');
+    }
+  });
+</script>
+
+<style>
+  .file-converter {
+    height: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: auto;
+  }
+
+  .file-converter h3 {
+    margin: 0 0 12px;
+  }
+
+  .file-converter-hint {
+    color: #606266;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .file-converter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .file-converter-actions .el-select {
+    width: 140px;
+  }
+
+  .file-converter-error {
+    color: #f56c6c;
+    font-size: 13px;
+  }
+</style>

@@ -1,0 +1,139 @@
+<div class="material-panel">
+  <div class="viya-page-file" title="article/article-type-table.html">article/article-type-table.html</div>
+  <div class="material-toolbar">
+    <el-button type="primary" @click="openTypeDialog(null)">添加</el-button>
+  </div>
+  <el-table class="material-data-table" ref="table" v-loading="loading" :data="types" :height="tableHeight" border stripe
+    size="mini" highlight-current-row>
+    <el-table-column prop="id" label="ID" width="72" align="center"></el-table-column>
+    <el-table-column prop="name" label="类目名称" min-width="240" show-overflow-tooltip></el-table-column>
+    <el-table-column label="操作" width="140" align="center">
+      <template slot-scope="scope">
+        <el-button type="text" @click="openTypeDialog(scope.row)">编辑</el-button>
+        <el-button type="text" class="person-type-delete" @click="removeType(scope.row)">删除</el-button>
+      </template>
+    </el-table-column>
+  </el-table>
+  <div class="material-footer">
+    <span>当前：类目管理 · {{ types.length }} 项</span>
+  </div>
+
+  <el-dialog :title="editingType ? '编辑类目' : '添加类目'" :visible.sync="typeVisible" width="380px" append-to-body
+    @open="onTypeDialogOpen">
+    <el-form size="small">
+      <el-form-item label="类目名称" label-width="80px" required>
+        <el-input v-model="typeName" placeholder="输入类目名称" @keyup.enter.native="saveType"></el-input>
+      </el-form-item>
+    </el-form>
+    <div slot="footer">
+      <el-button @click="typeVisible = false">取消</el-button>
+      <el-button type="primary" :loading="saving" @click="saveType">保存</el-button>
+    </div>
+  </el-dialog>
+</div>
+<script>
+var api = window.ViyaApi;
+Vue.component('article-type-table', {
+  template: ViyaTemplates.get('article/article-type-table'),
+  data: function () {
+    return {
+      types: [],
+      loading: false,
+      saving: false,
+      typeVisible: false,
+      editingType: null,
+      typeName: '',
+      tableHeight: 240
+    };
+  },
+  mounted: function () {
+    var self = this;
+    this.loadTypes();
+    this._measureTable = function () {
+      var panel = self.$el;
+      if (!panel || !panel.clientHeight) return;
+      var toolbar = panel.querySelector('.material-toolbar');
+      var footer = panel.querySelector('.material-footer');
+      var used = (toolbar ? toolbar.offsetHeight : 0) + (footer ? footer.offsetHeight : 0);
+      var next = panel.clientHeight - used;
+      if (next < 120) next = 120;
+      if (self.tableHeight !== next) self.tableHeight = next;
+    };
+    this.$nextTick(this._measureTable);
+    var panelEl = this.$el;
+    if (typeof window.ResizeObserver !== 'undefined' && panelEl) {
+      this._tableResizeObserver = new ResizeObserver(this._measureTable);
+      this._tableResizeObserver.observe(panelEl);
+      var toolbarEl = panelEl.querySelector('.material-toolbar');
+      var footerEl = panelEl.querySelector('.material-footer');
+      if (toolbarEl) this._tableResizeObserver.observe(toolbarEl);
+      if (footerEl) this._tableResizeObserver.observe(footerEl);
+    } else {
+      window.addEventListener('resize', this._measureTable);
+    }
+  },
+  beforeDestroy: function () {
+    if (this._tableResizeObserver) {
+      this._tableResizeObserver.disconnect();
+      this._tableResizeObserver = null;
+    }
+    if (this._measureTable) {
+      window.removeEventListener('resize', this._measureTable);
+    }
+  },
+  methods: {
+    loadTypes: function () {
+      var self = this;
+      this.loading = true;
+      return api.listArticleTypes()
+        .then(function (res) {
+          self.types = (res && res.data && res.data.list) || [];
+        })
+        .finally(function () {
+          self.loading = false;
+        });
+    },
+    openTypeDialog: function (row) {
+      this.editingType = row || null;
+      this.typeVisible = true;
+    },
+    onTypeDialogOpen: function () {
+      this.typeName = this.editingType ? this.editingType.name || '' : '';
+    },
+    saveType: function () {
+      var self = this;
+      if (!this.typeName.trim()) {
+        this.$message.warning('类目名称不能为空');
+        return;
+      }
+      this.saving = true;
+      var request = this.editingType
+        ? api.updateArticleType(this.editingType.id, { name: this.typeName })
+        : api.createArticleType({ name: this.typeName });
+      request
+        .then(function (res) {
+          self.$message.success((res && res.message) || '已保存类目');
+          self.typeVisible = false;
+          self.loadTypes();
+        })
+        .finally(function () {
+          self.saving = false;
+        });
+    },
+    removeType: function (row) {
+      var self = this;
+      this.$confirm('确定删除类目「' + row.name + '」吗？', '提示', { type: 'warning' })
+        .then(function () {
+          return api.deleteArticleType(row.id);
+        })
+        .then(function () {
+          self.$message.success('已删除类目');
+          self.loadTypes();
+        })
+        .catch(function (error) {
+          if (error && error.message) self.$message.warning(error.message);
+        });
+    }
+  }
+});
+</script>

@@ -1,0 +1,139 @@
+{
+  "template_id": "article_template_05",
+  "label": "墨灰极简",
+  "description": "克制现代的墨灰极简风：留白布局、黑灰标题、细线分隔，突出正文内容本身。",
+  "style": {
+    "frame": {
+      "accent_color": "#454B52"
+    },
+    "body": {
+      "color": "#3F4449",
+      "font-size": "16px",
+      "line-height": "2em",
+      "letter-spacing": "1px"
+    },
+    "p": {
+      "margin": "0 0 19px",
+      "text-align": "justify"
+    },
+    "strong": {
+      "color": "#1F252A",
+      "font-weight": "bold"
+    },
+    "em": {
+      "color": "#6A7075",
+      "font-style": "italic"
+    },
+    "h2": {
+      "color": "#242A2F",
+      "font-size": "20px",
+      "font-weight": "bold",
+      "line-height": "1.6em",
+      "margin": "32px 0 18px",
+      "padding-bottom": "8px",
+      "border-bottom": "2px solid #454B52"
+    },
+    "h3": {
+      "color": "#454B52",
+      "font-size": "17px",
+      "font-weight": "bold",
+      "line-height": "1.6em",
+      "margin": "24px 0 14px",
+      "padding-left": "10px",
+      "border-left": "3px solid #8C9298"
+    },
+    "blockquote": {
+      "color": "#535A60",
+      "background-color": "#F6F7F8",
+      "border-left": "3px solid #70777E",
+      "margin": "21px 0",
+      "padding": "14px 17px",
+      "line-height": "1.9em"
+    },
+    "hr": {
+      "height": "1px",
+      "margin": "28px 0",
+      "border": "0",
+      "background-color": "#C8CCD0"
+    },
+    "ul": {
+      "margin": "18px 0 22px",
+      "padding": "13px 14px 13px 34px",
+      "line-height": "2em",
+      "background-color": "#FAFAFA",
+      "border-top": "1px solid #D9DCDF",
+      "border-bottom": "1px solid #D9DCDF"
+    },
+    "ol": {
+      "margin": "18px 0 22px",
+      "padding": "13px 14px 13px 38px",
+      "line-height": "2em",
+      "background-color": "#FAFAFA",
+      "border-top": "1px solid #D9DCDF",
+      "border-bottom": "1px solid #D9DCDF"
+    },
+    "li": {
+      "margin-bottom": "6px",
+      "padding-left": "2px"
+    },
+    "img": {
+      "display": "block",
+      "width": "100%",
+      "max-width": "100%",
+      "height": "auto",
+      "margin": "26px auto",
+      "border-radius": "0"
+    },
+    "image_placeholder_frame": {
+      "margin": "30px 0",
+      "padding": "0 0 9px",
+      "background-color": "#FFFFFF",
+      "border-top": "1px solid #454B52",
+      "border-bottom": "3px solid #454B52",
+      "box-shadow": "6px 6px 0 #ECEEEF",
+      "box-sizing": "border-box"
+    },
+    "image_placeholder": {
+      "display": "block",
+      "width": "100%",
+      "max-width": "100%",
+      "height": "auto",
+      "margin": "0 auto",
+      "border-radius": "0",
+      "box-sizing": "border-box"
+    },
+    "table": {
+      "width": "100%",
+      "margin": "20px 0",
+      "border-collapse": "collapse",
+      "font-size": "15px",
+      "text-align": "left"
+    },
+    "th": {
+      "padding": "9px 10px",
+      "border": "1px solid #AEB3B7",
+      "background-color": "#ECEEEF",
+      "font-weight": "bold"
+    },
+    "td": {
+      "padding": "9px 10px",
+      "border": "1px solid #D2D5D8"
+    }
+  },
+  "image_pool": [],
+  "placeholder_image": {
+    "src": "https://s1.mintiny.com/viya/i/wechat/pub/placeholder.jpg"
+  },
+  "html": [
+    "<section data-article-template=\"{{template_id}}\" style=\"width:100%;box-sizing:border-box;background-color:#FFFFFF\">",
+    "  <section style=\"padding:34px 1em 28px;box-sizing:border-box\">",
+    "    <section style=\"width:30px;height:3px;background:{{accent_color}};margin-bottom:28px\"></section>",
+    "    <section style=\"text-align:justify;{{body_style}}\">{{body}}</section>",
+    "  </section>",
+    "  <section style=\"margin:0 1em;border-top:1px solid #D5D8DA;padding:18px 0 26px;color:{{text_color}}\">",
+    "    <p style=\"margin:0;font-size:14px;line-height:28px;letter-spacing:1px\">认真生活，理性养护</p>",
+    "    <strong style=\"font-size:16px;color:{{accent_color}}\">END</strong>",
+    "  </section>",
+    "</section>"
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "template_id": "article_template_04",
+  "label": "胭脂雅集",
+  "description": "雅致胭脂中式风：细线框景、淡粉章节底色、深红强调，温润而不浮夸。",
+  "style": {
+    "frame": {
+      "accent_color": "#A85B64"
+    },
+    "body": {
+      "color": "#55484A",
+      "font-size": "16px",
+      "line-height": "2em",
+      "letter-spacing": "1px"
+    },
+    "p": {
+      "margin": "0 0 18px",
+      "text-align": "justify"
+    },
+    "strong": {
+      "color": "#984E58",
+      "font-weight": "bold"
+    },
+    "em": {
+      "color": "#82676B",
+      "font-style": "italic"
+    },
+    "h2": {
+      "color": "#8E4650",
+      "font-size": "19px",
+      "font-weight": "bold",
+      "line-height": "1.6em",
+      "margin": "30px 0 18px",
+      "padding": "9px 14px",
+      "text-align": "center",
+      "background-color": "#FBEFF1",
+      "border-top": "1px solid #DDB9BE",
+      "border-bottom": "1px solid #DDB9BE"
+    },
+    "h3": {
+      "color": "#A85B64",
+      "font-size": "17px",
+      "font-weight": "bold",
+      "line-height": "1.6em",
+      "margin": "24px 0 14px",
+      "padding-left": "11px",
+      "border-left": "3px solid #C9828B"
+    },
+    "blockquote": {
+      "color": "#655356",
+      "background-color": "#FFF7F8",
+      "border": "1px solid #E8CDD1",
+      "border-radius": "2px",
+      "margin": "20px 0",
+      "padding": "15px 17px",
+      "line-height": "1.9em"
+    },
+    "hr": {
+      "height": "1px",
+      "margin": "27px 0",
+      "border": "0",
+      "background-color": "#DDB9BE"
+    },
+    "ul": {
+      "margin": "18px 0 22px",
+      "padding": "14px 14px 14px 34px",
+      "line-height": "2em",
+      "background-color": "#FFF9FA",
+      "border": "1px solid #ECD7DA"
+    },
+    "ol": {
+      "margin": "18px 0 22px",
+      "padding": "14px 14px 14px 38px",
+      "line-height": "2em",
+      "background-color": "#FFF9FA",
+      "border": "1px solid #ECD7DA"
+    },
+    "li": {
+      "margin-bottom": "6px",
+      "padding-left": "2px"
+    },
+    "img": {
+      "display": "block",
+      "width": "100%",
+      "max-width": "100%",
+      "height": "auto",
+      "margin": "24px auto",
+      "border-radius": "2px"
+    },
+    "image_placeholder_frame": {
+      "margin": "28px 0",
+      "padding": "7px",
+      "background-color": "#FFF7F8",
+      "border": "1px solid #C9828B",
+      "border-radius": "2px",
+      "box-shadow": "0 0 0 4px #FBEFF1",
+      "box-sizing": "border-box"
+    },
+    "image_placeholder": {
+      "display": "block",
+      "width": "100%",
+      "max-width": "100%",
+      "height": "auto",
+      "margin": "0 auto",
+      "border": "1px solid #E8CDD1",
+      "border-radius": "0",
+      "box-sizing": "border-box"
+    },
+    "table": {
+      "width": "100%",
+      "margin": "20px 0",
+      "border-collapse": "collapse",
+      "font-size": "15px",
+      "text-align": "left"
+    },
+    "th": {
+      "padding": "9px 10px",
+      "border": "1px solid #CF9FA6",
+      "background-color": "#F9E9EC",
+      "font-weight": "bold"
+    },
+    "td": {
+      "padding": "9px 10px",
+      "border": "1px solid #E6C9CD"
+    }
+  },
+  "image_pool": [],
+  "placeholder_image": {
+    "src": "https://s1.mintiny.com/viya/i/wechat/pub/placeholder.jpg"
+  },
+  "html": [
+    "<section data-article-template=\"{{template_id}}\" style=\"width:100%;box-sizing:border-box;background-color:#FFFCFC;padding:8px\">",
+    "  <section style=\"border:1px solid #DDB9BE;padding:6px;box-sizing:border-box\">",
+    "    <section style=\"border:1px solid #F0DDE0;padding:28px 1em;box-sizing:border-box\">",
+    "      <section style=\"text-align:center;margin-bottom:28px\"><span style=\"display:inline-block;width:54px;height:4px;background:{{accent_color}}\"></span></section>",
+    "      <section style=\"text-align:justify;{{body_style}}\">{{body}}</section>",
+    "      <section style=\"text-align:center;margin-top:30px\"><span style=\"display:inline-block;width:54px;height:4px;background:{{accent_color}}\"></span></section>",
+    "    </section>",
+    "  </section>",
+    "  <section style=\"text-align:center;padding:20px 8px 14px;color:{{text_color}}\">",
+    "    <p style=\"margin:0;line-height:32px\">心有从容，四时皆安</p>",
+    "    <strong style=\"color:{{accent_color}};letter-spacing:3px\">完</strong>",
+    "  </section>",
+    "</section>"
+  ]
+}

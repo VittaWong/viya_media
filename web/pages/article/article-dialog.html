@@ -1,0 +1,85 @@
+<el-dialog :title="isEdit ? '编辑文章' : '添加文章'" :visible.sync="dialogVisible" :close-on-click-modal="false" width="820px"
+  top="6vh" @open="onOpen" @closed="onClosed">
+  <div class="viya-page-file" title="article/article-dialog.html">article/article-dialog.html</div>
+  <el-form label-width="70px">
+    <el-form-item label="标题">
+      <el-input v-model="form.title" placeholder="文章标题"></el-input>
+    </el-form-item>
+    <el-form-item label="Markdown">
+      <el-input v-model="form.markdown" type="textarea" :autosize="{ minRows: 14, maxRows: 28 }"
+        placeholder="请输入 Markdown 正文；富文本预览会根据当前文章模板即时生成"></el-input>
+      <div style="margin-top: 6px; color: #909399; font-size: 12px; line-height: 1.5">
+        Markdown 是文章唯一正文源；文章详情仅展示根据当前全局模板生成的只读预览。
+      </div>
+    </el-form-item>
+  </el-form>
+  <div slot="footer">
+    <el-button @click="dialogVisible = false">取消</el-button>
+    <el-button type="primary" :loading="saving" @click="save">保存</el-button>
+  </div>
+</el-dialog>
+<script>
+var api = window.ViyaApi;
+Vue.component('article-dialog', {
+  props: {
+    visible: Boolean,
+    article: { type: Object, default: null }
+  },
+  template: ViyaTemplates.get('article/article-dialog'),
+  data: function () {
+    return {
+      form: { title: '', markdown: '', enabled: true },
+      saving: false
+    };
+  },
+  computed: {
+    dialogVisible: {
+      get: function () {
+        return this.visible;
+      },
+      set: function (value) {
+        this.$emit('update:visible', value);
+      }
+    },
+    isEdit: function () {
+      return !!(this.article && this.article.id);
+    }
+  },
+  methods: {
+    onOpen: function () {
+      this.form = this.article
+        ? {
+          title: this.article.title || '',
+          markdown: this.article.markdown || '',
+          enabled: this.article.enabled !== false
+        }
+        : { title: '', markdown: '', enabled: true };
+    },
+    onClosed: function () { },
+    save: function () {
+      var self = this;
+      if (!this.form.title.trim() || !this.form.markdown.trim()) {
+        this.$message.warning('标题和 Markdown 不能为空');
+        return;
+      }
+      this.saving = true;
+      var payload = {
+        title: this.form.title,
+        markdown: this.form.markdown,
+        enabled: this.form.enabled
+      };
+      var request = this.isEdit
+        ? api.updateArticle(this.article.id, payload)
+        : api.createArticle(payload);
+      request
+        .then(function () {
+          self.$emit('saved');
+          self.dialogVisible = false;
+        })
+        .finally(function () {
+          self.saving = false;
+        });
+    }
+  }
+});
+</script>

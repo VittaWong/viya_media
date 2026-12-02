@@ -1,0 +1,1233 @@
+<div class="workspace-body-inner" :class="{ 'workspace-single': isSingle }">
+  <template v-if="category === '图片提示词'">
+    <div class="workspace-full">
+      <image-table-prompt></image-table-prompt>
+    </div>
+  </template>
+  <template v-else-if="category === '作图设置'">
+    <div class="workspace-full">
+      <image-main-content mode="publish"></image-main-content>
+    </div>
+  </template>
+</div>
+
+<script data-viya-store="image_setting.js">
+/* global ViyaApi, ViyaStoreModules, Vue, ViyaTemplates, ViyaStore, axios */
+(function (global) {
+  var api = global.ViyaApi;
+  global.ViyaStoreModules = global.ViyaStoreModules || {};
+  global.ViyaStoreModules.image_setting = {
+    namespaced: true,
+    state: { setting: null, promptGenerating: false },
+    mutations: {
+      SET_SETTING: function (state, setting) {
+        state.setting = setting;
+      },
+      PATCH_SETTING: function (state, patch) {
+        state.setting = Object.assign({}, state.setting, patch);
+      },
+      SET_LAYERS: function (state, layers) {
+        state.setting = Object.assign({}, state.setting, { text_layers: layers });
+      },
+      SET_DEDUP: function (state, payload) {
+        if (!state.setting) return;
+        var next = Object.assign({}, state.setting);
+        next[payload.key] = payload.value;
+        state.setting = next;
+      },
+      SET_PROMPT_GENERATING: function (state, generating) {
+        state.promptGenerating = !!generating;
+      }
+    },
+    actions: {
+      init: function (ctx) {
+        if (ctx.state.setting) return Promise.resolve(ctx.state.setting);
+        return api.getDefaultImageSetting().then(function (res) {
+          ctx.commit('SET_SETTING', res.data);
+          return res.data;
+        });
+      }
+    }
+  };
+
+  Vue.component('image-tab-rule', {
+    template: ViyaTemplates.get('image/image-tab-rule'),
+
+    data: function () {
+      return { genRule: 'all', saving: false };
+    },
+    computed: {
+      setting: function () {
+        return this.$store.state.image_setting.setting;
+      },
+      options: function () {
+        return this.$store.state.dict.options;
+      },
+      fitModes: function () {
+        return (this.options && this.options.imageFitModes) || [];
+      },
+      formats: function () {
+        return (this.options && this.options.imageFormats) || [];
+      }
+    },
+    watch: {
+      setting: {
+        immediate: true,
+        handler: function (s) {
+          if (!s) return;
+          this.genRule = s.generation_count > 0 ? 'fixed' : 'all';
+        }
+      }
+    },
+    methods: {
+      patch: function () {
+        this.$store.commit('image_setting/PATCH_SETTING', Object.assign({}, this.setting));
+      },
+      onRuleChange: function (v) {
+        if (v === 'all') {
+          this.$store.commit('image_setting/PATCH_SETTING', { generation_count: 0 });
+        } else {
+          this.$store.commit('image_setting/PATCH_SETTING', {
+            generation_count: this.setting.generation_count || 1
+          });
+        }
+      },
+      saveRule: function () {
+        var self = this;
+        var setting = this.setting || {};
+        this.saving = true;
+        this.$store
+          .dispatch('setting/saveAppConfig', {
+            image_rule: {
+              width: setting.width,
+              height: setting.height,
+              fit_mode: setting.fit_mode,
+              export_format: setting.export_format,
+              generation_count: setting.generation_count
+            }
+          })
+          .then(function (res) {
+            var rule = res && res.data && res.data.image_rule;
+            if (rule) self.$store.commit('image_setting/PATCH_SETTING', rule);
+            self.$message.success('作图规则已保存');
+          })
+          .then(function () {
+            self.saving = false;
+          }, function () {
+            self.saving = false;
+          });
+      }
+    }
+  });
+
+  Vue.component('image-tab-template', {
+    template: ViyaTemplates.get('image/image-tab-template'),
+
+    data: function () {
+      return { currentIndex: 0 };
+    },
+    computed: {
+      setting: function () {
+        return this.$store.state.image_setting.setting;
+      },
+      options: function () {
+        return this.$store.state.dict.options;
+      },
+      layers: function () {
+        return (this.setting && this.setting.text_layers) || [];
+      },
+      current: function () {
+        return this.layers[this.currentIndex] || null;
+      },
+      effects: function () {
+        return (this.options && this.options.imageEffects) || [];
+      }
+    },
+    methods: {
+      onSelect: function (row) {
+        var idx = this.layers.indexOf(row);
+        if (idx >= 0) this.currentIndex = idx;
+      },
+      commit: function () {
+        this.$store.commit(
+          'image_setting/SET_LAYERS',
+          this.layers.map(function (l) {
+            return Object.assign({}, l);
+          })
+        );
+      },
+      addLayer: function () {
+        var next = this.layers.concat([
+          {
+            name: '文本层' + (this.layers.length + 1),
+            sample_mode: 'plain',
+            sample_text: '示例文案',
+            font_family: 'STKaiti',
+            font_size: 48,
+            font_color: '#FFFFFF',
+            stroke_size: 2,
+            stroke_color: '#000000',
+            text_position: 'bottom',
+            text_align: 'center',
+            margin_x: 24,
+            margin_y: 50,
+            offset_bottom: 50,
+            offset_center: 0,
+            max_chars_per_line: 12,
+            bold: false,
+            italic: false,
+            effect: 'none'
+          }
+        ]);
+        this.$store.commit('image_setting/SET_LAYERS', next);
+        this.currentIndex = next.length - 1;
+      },
+      removeLayer: function () {
+        if (!this.current) return;
+        var idx = this.currentIndex;
+        var next = this.layers.filter(function (_, i) {
+          return i !== idx;
+        });
+        this.$store.commit('image_setting/SET_LAYERS', next);
+        this.currentIndex = Math.max(0, this.currentIndex - 1);
+      },
+      layerStyle: function (layer) {
+        var pos = layer.text_position || 'bottom';
+        var style = {
+          position: 'absolute',
+          left: '8%',
+          right: '8%',
+          color: layer.font_color || '#fff',
+          fontSize: Math.max(12, Math.min(28, (layer.font_size || 40) / 3)) + 'px',
+          textAlign: layer.text_align || 'center',
+          textShadow: '0 0 ' + (layer.stroke_size || 0) + 'px ' + (layer.stroke_color || '#000')
+        };
+        if (pos === 'top') style.top = '12%';
+        else if (pos === 'center') style.top = '45%';
+        else style.bottom = '12%';
+        return style;
+      }
+    }
+  });
+
+  Vue.component('image-tab-dedup', {
+    template: ViyaTemplates.get('image/image-tab-dedup'),
+
+    data: function () {
+      return { saving: false };
+    },
+    computed: {
+      setting: function () {
+        return this.$store.state.image_setting.setting;
+      },
+      options: function () {
+        return this.$store.state.dict.options;
+      },
+      sections: function () {
+        return (this.options && this.options.imageDedup) || [];
+      }
+    },
+    methods: {
+      onChange: function (key, value) {
+        this.$store.commit('image_setting/SET_DEDUP', { key: key, value: value });
+      },
+      setAll: function (value) {
+        var patch = {};
+        this.sections.forEach(function (sec) {
+          sec.list.forEach(function (item) {
+            if (!item.disabled) patch[item.key] = value;
+          });
+        });
+        this.$store.commit('image_setting/PATCH_SETTING', patch);
+      },
+      saveDedup: function () {
+        var self = this;
+        var flags = {};
+        var setting = this.setting || {};
+        this.sections.forEach(function (sec) {
+          (sec.list || []).forEach(function (item) {
+            var name = item.key || '';
+            flags[name.indexOf('dedup_') === 0 ? name.slice(6) : name] = setting[item.key] ? 1 : 0;
+          });
+        });
+        this.saving = true;
+        this.$store
+          .dispatch('setting/saveAppConfig', { dedup_image: flags })
+          .then(function () {
+            self.$message.success('去重设置已保存');
+          })
+          .then(function () {
+            self.saving = false;
+          }, function () {
+            self.saving = false;
+          });
+      }
+    }
+  });
+
+  Vue.component('image-tab-comfyui', {
+    template: ViyaTemplates.get('image/image-tab-comfyui'),
+
+    data: function () {
+      return {
+        saving: false,
+        comfyuiSetting: {
+          width: 1080,
+          height: 1920,
+          batch_size: 1,
+          comfyui_path: 'F:\\comfyUI\\ComfyUI',
+          output_path: 'H:\\viya_media\\source\\视频图片',
+          create_folder: true
+        }
+      };
+    },
+    computed: {
+      storeComfyuiSetting: function () {
+        return (this.$store.state.setting && this.$store.state.setting.comfyuiSetting) || {};
+      }
+    },
+    watch: {
+      storeComfyuiSetting: {
+        immediate: true,
+        deep: true,
+        handler: function (v) {
+          this.comfyuiSetting = Object.assign(
+            {
+              width: 1080,
+              height: 1920,
+              batch_size: 1,
+              comfyui_path: 'F:\\comfyUI\\ComfyUI',
+              output_path: 'H:\\viya_media\\source\\视频图片',
+              create_folder: true
+            },
+            v || {}
+          );
+        }
+      }
+    },
+    methods: {
+      saveComfyuiSetting: function () {
+        var self = this;
+        this.saving = true;
+        this.$store
+          .dispatch('setting/saveAppConfig', {
+            comfyui_setting: {
+              width: this.comfyuiSetting.width,
+              height: this.comfyuiSetting.height,
+              batch_size: this.comfyuiSetting.batch_size,
+              comfyui_path: this.comfyuiSetting.comfyui_path,
+              output_path: this.comfyuiSetting.output_path,
+              create_folder: this.comfyuiSetting.create_folder
+            }
+          })
+          .then(function () {
+            self.$message.success('生图设置已保存');
+          })
+          .then(function () {
+            self.saving = false;
+          }, function () {
+            self.saving = false;
+          });
+      },
+      resetComfyuiSetting: function () {
+        var self = this;
+        this.$store.dispatch('setting/resetComfyui').then(function () {
+          self.$message.success('已恢复默认生图设置');
+        });
+      }
+    }
+  });
+
+  Vue.component('image-tab-account', {
+    template: ViyaTemplates.get('image/image-tab-account'),
+    data: function () {
+      return {
+        saving: false,
+        openingId: '',
+        savingId: '',
+        currentId: 'default',
+        accounts: []
+      };
+    },
+    computed: {
+      storeXhsAccount: function () {
+        return (this.$store.state.setting && this.$store.state.setting.xhsAccount) || {};
+      }
+    },
+    watch: {
+      storeXhsAccount: {
+        immediate: true,
+        deep: true,
+        handler: function (value) {
+          var setting = value || {};
+          this.accounts = (setting.list || []).map(function (item) {
+            return {
+              id: item.id,
+              name: item.name || '',
+              remark: item.remark || '',
+              logged_in: !!item.logged_in
+            };
+          });
+          if (!this.accounts.length) {
+            this.accounts = [{ id: 'default', name: '默认帐号', remark: '', logged_in: false }];
+          }
+          this.currentId = setting.current_id || this.accounts[0].id;
+        }
+      }
+    },
+    methods: {
+      payload: function () {
+        return {
+          current_id: this.currentId,
+          list: this.accounts.map(function (item) {
+            return {
+              id: item.id,
+              name: item.name,
+              remark: item.remark
+            };
+          })
+        };
+      },
+      addAccount: function () {
+        var index = this.accounts.length + 1;
+        this.accounts.push({
+          id: 'account-' + Date.now(),
+          name: '帐号' + index,
+          remark: '',
+          logged_in: false
+        });
+      },
+      removeAccount: function (row) {
+        if (this.accounts.length <= 1) return;
+        this.accounts = this.accounts.filter(function (item) {
+          return item.id !== row.id;
+        });
+        if (this.currentId === row.id) {
+          this.currentId = this.accounts[0].id;
+        }
+      },
+      saveAccounts: function () {
+        var self = this;
+        this.saving = true;
+        this.$store
+          .dispatch('setting/saveAppConfig', { xhs_account: this.payload() })
+          .then(function () {
+            self.$message.success('帐号设置已保存');
+          })
+          .then(function () {
+            self.saving = false;
+          }, function () {
+            self.saving = false;
+          });
+      },
+      openLogin: function (row) {
+        var self = this;
+        this.openingId = row.id;
+        this.currentId = row.id;
+        this.$store
+          .dispatch('setting/saveAppConfig', { xhs_account: this.payload() })
+          .then(function () {
+            return ViyaApi.openXhsAccountLogin(row.id);
+          })
+          .then(function (res) {
+            self.$message.success((res && res.message) || '已打开登录页');
+          })
+          .then(function () {
+            self.openingId = '';
+          }, function () {
+            self.openingId = '';
+          });
+      },
+      saveLogin: function (row) {
+        var self = this;
+        this.savingId = row.id;
+        ViyaApi.saveXhsAccountLogin(row.id)
+          .then(function (res) {
+            return self.$store.dispatch('setting/load').then(function () {
+              return res;
+            });
+          })
+          .then(function (res) {
+            self.$message.success((res && res.message) || '登录信息已保存');
+          })
+          .then(function () {
+            self.savingId = '';
+          }, function () {
+            self.savingId = '';
+          });
+      }
+    }
+  });
+
+  Vue.component('image-tab-organize', {
+    template: ViyaTemplates.get('image/image-tab-organize'),
+    data: function () {
+      return {
+        organizing: false,
+        organizing2: false,
+        dir: 'H:\\viya_media\\tmp\\content_ai_draw_input_add',
+        dir2: 'H:\\viya_media\\tmp\\content_ai_draw_output',
+        currentNumber: null
+      };
+    },
+    created: function () {
+      this.loadCurrentNumber();
+    },
+    methods: {
+      loadCurrentNumber: function () {
+        var self = this;
+        ViyaApi.http.get('/image/organize_status').then(function (res) {
+          var data = (res && res.data) || {};
+          self.currentNumber = Number(data.current_number) || 0;
+        }, function () {
+          self.currentNumber = '读取失败';
+        });
+      },
+      organize: function () {
+        var self = this;
+        var dir = (this.dir || '').trim();
+        if (!dir) {
+          this.$message.warning('请填写整理目录');
+          return;
+        }
+        this.organizing = true;
+        ViyaApi.http
+          .post('/image/organize', { dir: dir })
+          .then(function (res) {
+            var data = (res && res.data) || {};
+            if (data.end != null) self.currentNumber = Number(data.end);
+            self.$message.success((res && res.message) || '整理完成');
+          })
+          .then(function () {
+            self.organizing = false;
+          }, function () {
+            self.organizing = false;
+            self.loadCurrentNumber();
+          });
+      },
+      organize2: function () {
+        var self = this;
+        var dir = (this.dir2 || '').trim();
+        if (!dir) {
+          this.$message.warning('请填写整理目录2');
+          return;
+        }
+        this.organizing2 = true;
+        ViyaApi.http
+          .post('/image/organize_baidu_pan', { dir: dir }, { timeout: 180000 })
+          .then(function (res) {
+            self.$message.success((res && res.message) || '整理完成');
+          })
+          .then(function () {
+            self.organizing2 = false;
+          }, function () {
+            self.organizing2 = false;
+          });
+      }
+    }
+  });
+
+  Vue.component('image-tab-publish', {
+    template: ViyaTemplates.get('image/image-tab-publish'),
+    data: function () {
+      return {
+        saving: false,
+        imageDir: '',
+        imageExportDir: '',
+        publishDir: ''
+      };
+    },
+    computed: {
+      storePaths: function () {
+        return (this.$store.state.setting && this.$store.state.setting.paths) || {};
+      }
+    },
+    watch: {
+      storePaths: {
+        immediate: true,
+        deep: true,
+        handler: function (paths) {
+          paths = paths || {};
+          this.imageDir = paths.image_dir || '';
+          this.imageExportDir = paths.image_export_dir || '';
+          this.publishDir = paths.publish_dir || '';
+        }
+      }
+    },
+    created: function () {
+      this.$store.dispatch('setting/load');
+    },
+    methods: {
+      openPath: function (path) {
+        if (!path) return;
+        ViyaApi.openDirectory({ path: path });
+      },
+      save: function () {
+        var self = this;
+        this.saving = true;
+        this.$store
+          .dispatch('setting/save', {
+            image_dir: String(this.imageDir || '').trim(),
+            image_export_dir: String(this.imageExportDir || '').trim(),
+            publish_dir: String(this.publishDir || '').trim()
+          })
+          .then(function () {
+            self.$message.success('发布设置已保存');
+          })
+          .then(function () {
+            self.saving = false;
+          }, function () {
+            self.saving = false;
+          });
+      }
+    }
+  });
+
+  Vue.component('image-tab-pan', {
+    template: ViyaTemplates.get('image/image-tab-pan'),
+    data: function () {
+      return {
+        saving: false,
+        cookie: '',
+        pwd: ''
+      };
+    },
+    computed: {
+      storeCookie: function () {
+        return (this.$store.state.setting && this.$store.state.setting.baiduPanCookie) || '';
+      },
+      storePwd: function () {
+        return (this.$store.state.setting && this.$store.state.setting.baiduPanPwd) || '';
+      }
+    },
+    watch: {
+      storeCookie: {
+        immediate: true,
+        handler: function (value) {
+          this.cookie = value || '';
+        }
+      },
+      storePwd: {
+        immediate: true,
+        handler: function (value) {
+          this.pwd = value || '';
+        }
+      }
+    },
+    methods: {
+      saveCookie: function () {
+        var self = this;
+        this.saving = true;
+        this.$store
+          .dispatch('setting/saveAppConfig', {
+            baidu_pan_cookie: String(this.cookie || '').trim(),
+            baidu_pan_pwd: String(this.pwd || '').trim()
+          })
+          .then(function () {
+            self.$message.success('网盘设置已保存');
+          })
+          .then(function () {
+            self.saving = false;
+          }, function () {
+            self.saving = false;
+          });
+      }
+    }
+  });
+
+  var EMPTY_PROMPT_FORM = {
+    title: '',
+    product_name: '',
+    keyword: '',
+    tag: '',
+    content: '',
+    prompt: '',
+    source_path: ''
+  };
+
+  Vue.component('image-prompt-dialog', {
+    props: {
+      visible: Boolean,
+      prompt: { type: Object, default: null },
+      showRecordFields: { type: Boolean, default: false }
+    },
+    template: ViyaTemplates.get('image/image-prompt-dialog'),
+    data: function () {
+      return {
+        form: Object.assign({}, EMPTY_PROMPT_FORM)
+      };
+    },
+    computed: {
+      dialogVisible: {
+        get: function () {
+          return this.visible;
+        },
+        set: function (value) {
+          this.$emit('update:visible', value);
+        }
+      },
+      isEdit: function () {
+        return !!(this.prompt && this.prompt.id);
+      }
+    },
+    methods: {
+      onOpen: function () {
+        var source = this.prompt || {};
+        this.form = {
+          title: source.title || '',
+          product_name: source.product_name || '',
+          keyword: source.keyword || '',
+          tag: source.tag || '',
+          content: source.content || '',
+          prompt: source.prompt || '',
+          source_path: source.source_path || ''
+        };
+      },
+      save: function () {
+        var text = String(this.form.prompt || '').trim();
+        if (!text) {
+          this.$message.warning('图片提示词不能为空');
+          return;
+        }
+        this.$emit('save', {
+          id: this.isEdit ? this.prompt.id : null,
+          title: String(this.form.title || '').trim(),
+          product_name: String(this.form.product_name || '').trim(),
+          keyword: String(this.form.keyword || '').trim(),
+          tag: String(this.form.tag || '').trim(),
+          content: String(this.form.content || '').trim(),
+          prompt: text,
+          source_path: String(this.form.source_path || '').trim()
+        });
+      }
+    }
+  });
+
+  function imagePromptTableOptions(apiNames) {
+    return {
+      template: ViyaTemplates.get(apiNames.template || 'image/image-table-prompt'),
+      data: function () {
+        return {
+          items: [],
+          selectedMap: {},
+          currentPage: 1,
+          pageSize: 500,
+          importing: false,
+          generating: false,
+          publishing: false,
+          uploadingPan: false,
+          generateSource: null,
+          promptVisible: false,
+          editingPrompt: null,
+          addVisible: false,
+          addText: '',
+          adding: false,
+          generatedFilter: 'all',
+          xiaohongshuFilter: 'all',
+          productFilter: 'all',
+          selectIdMin: '',
+          selectIdMax: '',
+          togglingKeys: {},
+          tableHeight: 240
+        };
+      },
+      computed: {
+        showGenerateButton: function () {
+          return !!apiNames.showGenerateButton;
+        },
+        showPublishButton: function () {
+          return !!apiNames.showPublishButton;
+        },
+        showUploadPanButton: function () {
+          return !!apiNames.showUploadPanButton;
+        },
+        showRecordFields: function () {
+          return !!apiNames.showRecordFields;
+        },
+        importDir: function () {
+          return apiNames.importDir || 'template_image_prompt';
+        },
+        importHint: function () {
+          var dirs = apiNames.importDirs || [this.importDir];
+          return '导入项目 ' + dirs.map(function (dir) {
+            return 'tmp/' + dir;
+          }).join('、') + ' 目录中的 TXT 文件';
+        },
+        filteredItems: function () {
+          return this.items;
+        },
+        pagedItems: function () {
+          var start = (this.currentPage - 1) * this.pageSize;
+          return this.filteredItems.slice(start, start + this.pageSize);
+        },
+        selectedRows: function () {
+          var map = this.selectedMap;
+          return Object.keys(map).map(function (id) { return map[id]; }).filter(Boolean);
+        }
+      },
+      watch: {
+        filteredItems: function () {
+          var maxPage = Math.max(1, Math.ceil(this.filteredItems.length / this.pageSize));
+          if (this.currentPage > maxPage) this.currentPage = 1;
+        },
+        pagedItems: function () {
+          this.$nextTick(this.syncPageSelection);
+        }
+      },
+      created: function () {
+        this.load();
+        if (apiNames.listenToolbar) {
+          this.$root.$on('image-prompt-start', this.generateImages);
+          this.$root.$on('image-prompt-stop', this.stopGenerateImages);
+        }
+      },
+      mounted: function () {
+        var self = this;
+        this._measureTable = function () {
+          var panel = self.$el;
+          if (!panel || !panel.clientHeight) return;
+          var toolbar = panel.querySelector('.material-toolbar');
+          var footer = panel.querySelector('.material-footer');
+          var used = (toolbar ? toolbar.offsetHeight : 0) + (footer ? footer.offsetHeight : 0);
+          var next = panel.clientHeight - used;
+          if (next < 120) next = 120;
+          if (self.tableHeight !== next) self.tableHeight = next;
+        };
+        this.$nextTick(this._measureTable);
+        var panelEl = this.$el;
+        if (typeof window.ResizeObserver !== 'undefined' && panelEl) {
+          this._tableResizeObserver = new ResizeObserver(this._measureTable);
+          this._tableResizeObserver.observe(panelEl);
+          var toolbarEl = panelEl.querySelector('.material-toolbar');
+          var footerEl = panelEl.querySelector('.material-footer');
+          if (toolbarEl) this._tableResizeObserver.observe(toolbarEl);
+          if (footerEl) this._tableResizeObserver.observe(footerEl);
+        } else {
+          window.addEventListener('resize', this._measureTable);
+        }
+      },
+      beforeDestroy: function () {
+        if (this._tableResizeObserver) {
+          this._tableResizeObserver.disconnect();
+          this._tableResizeObserver = null;
+        }
+        if (this._measureTable) {
+          window.removeEventListener('resize', this._measureTable);
+        }
+        if (apiNames.listenToolbar) {
+          this.$root.$off('image-prompt-start', this.generateImages);
+          this.$root.$off('image-prompt-stop', this.stopGenerateImages);
+        }
+        this.stopGenerateImages();
+      },
+      methods: {
+        load: function () {
+          var self = this;
+          var filter = apiNames.filterByGenerated
+            ? {
+              generated: this.generatedFilter,
+              xiaohongshu: this.xiaohongshuFilter,
+              product: this.productFilter
+            }
+            : undefined;
+          return ViyaApi[apiNames.list](filter).then(function (res) {
+            self.items = (res.data && res.data.list) || [];
+            self.selectedMap = {};
+            self.currentPage = 1;
+          });
+        },
+        onPageChange: function (page) {
+          this.currentPage = page;
+        },
+        onRowSelect: function (selection, row) {
+          var checked = selection.indexOf(row) !== -1;
+          if (checked) this.$set(this.selectedMap, row.id, row);
+          else this.$delete(this.selectedMap, row.id);
+        },
+        onSelectAll: function (selection) {
+          var self = this;
+          var checked = selection.length > 0;
+          this.pagedItems.forEach(function (row) {
+            if (checked) self.$set(self.selectedMap, row.id, row);
+            else self.$delete(self.selectedMap, row.id);
+          });
+        },
+        syncPageSelection: function () {
+          var self = this;
+          var table = this.$refs.table;
+          if (!table) return;
+          this.pagedItems.forEach(function (row) {
+            table.toggleRowSelection(row, !!self.selectedMap[row.id]);
+          });
+        },
+        onListFilterChange: function () {
+          this.selectedMap = {};
+          this.currentPage = 1;
+          if (this.$refs.table) this.$refs.table.clearSelection();
+          if (apiNames.filterByGenerated) this.load();
+        },
+        onGeneratedFilterChange: function () {
+          this.onListFilterChange();
+        },
+        selectByIdRange: function (selected) {
+          var self = this;
+          var shouldSelect = selected !== false;
+          var minRaw = String(this.selectIdMin || '').trim();
+          var maxRaw = String(this.selectIdMax || '').trim();
+          if (!minRaw && !maxRaw) {
+            this.$message.warning('请填写最小 ID 或最大 ID');
+            return;
+          }
+          if ((minRaw && !/^\d+$/.test(minRaw)) || (maxRaw && !/^\d+$/.test(maxRaw))) {
+            this.$message.warning('ID 只能填写数字');
+            return;
+          }
+          var minId = minRaw ? parseInt(minRaw, 10) : null;
+          var maxId = maxRaw ? parseInt(maxRaw, 10) : null;
+          if (minId !== null && maxId !== null && minId > maxId) {
+            var swap = minId;
+            minId = maxId;
+            maxId = swap;
+          }
+          var matched = (this.filteredItems || []).filter(function (row) {
+            var id = parseInt(String(row.id || ''), 10);
+            if (!Number.isFinite(id)) return false;
+            if (minId !== null && id < minId) return false;
+            if (maxId !== null && id > maxId) return false;
+            return true;
+          });
+          if (!matched.length) {
+            this.$message.info('该 ID 范围内没有可选项');
+            return;
+          }
+          matched.forEach(function (row) {
+            if (shouldSelect) self.$set(self.selectedMap, row.id, row);
+            else self.$delete(self.selectedMap, row.id);
+          });
+          this.$nextTick(this.syncPageSelection);
+        },
+        openPromptDialog: function (row) {
+          this.editingPrompt = row ? {
+            id: row.id,
+            title: row.title || '',
+            product_name: row.product_name || '',
+            keyword: row.keyword || '',
+            tag: row.tag || '',
+            content: row.content || '',
+            prompt: row.prompt || '',
+            source_path: row.source_path || ''
+          } : null;
+          this.promptVisible = true;
+        },
+        onPromptSaved: function (list) {
+          this.items = list || this.items;
+          this.selectedMap = {};
+          this.promptVisible = false;
+          this.editingPrompt = null;
+        },
+        savePrompt: function (payload) {
+          var self = this;
+          var request = payload.id
+            ? ViyaApi[apiNames.update](payload)
+            : ViyaApi[apiNames.create](payload);
+          request.then(function (res) {
+            self.onPromptSaved((res.data && res.data.list) || []);
+            self.$message.success(res.message || (payload.id ? '已更新图片提示词' : '已添加图片提示词'));
+          });
+        },
+        importPrompts: function () {
+          var self = this;
+          this.importing = true;
+          ViyaApi[apiNames.importPrompts]().then(function (res) {
+            self.items = (res.data && res.data.list) || [];
+            self.selectedMap = {};
+            self.currentPage = 1;
+            self.$message.success(res.message || '图片提示词导入完成');
+          }).finally(function () { self.importing = false; });
+        },
+        openAddDialog: function () {
+          this.addText = '';
+          this.addVisible = true;
+        },
+        submitAdd: function () {
+          var self = this;
+          var prompts = String(this.addText || '').split(/\r?\n/)
+            .map(function (line) { return line.trim(); })
+            .filter(Boolean);
+          if (!prompts.length) {
+            this.$message.warning('请输入至少一条图片提示词');
+            return;
+          }
+          this.adding = true;
+          ViyaApi[apiNames.create]({ prompts: prompts }).then(function (res) {
+            self.items = (res.data && res.data.list) || [];
+            self.selectedMap = {};
+            self.currentPage = 1;
+            self.addVisible = false;
+            self.addText = '';
+            self.$message.success(res.message || '已添加图片提示词');
+          }).finally(function () { self.adding = false; });
+        },
+        onBatchCommand: function (command) {
+          if (command === 'generated') return this.setGenerated(true);
+          if (command === 'ungenerated') return this.setGenerated(false);
+          if (command === 'xhs_published') return this.setFlag('xiaohongshu', true);
+          if (command === 'xhs_unpublished') return this.setFlag('xiaohongshu', false);
+          if (command === 'product_published') return this.setFlag('product', true);
+          if (command === 'product_unpublished') return this.setFlag('product', false);
+          if (command === 'publish') return this.publishItems();
+          if (command === 'uploadPan') return this.uploadPan();
+          if (command === 'delete') return this.deletePrompts();
+        },
+        setGenerated: function (generated) {
+          var self = this;
+          ViyaApi[apiNames.setGenerated](
+            this.selectedRows.map(function (row) { return row.id; }),
+            generated
+          ).then(function (res) {
+            self.$message.success(res.message || '状态已更新');
+            return self.load();
+          });
+        },
+        setFlag: function (field, value) {
+          var self = this;
+          if (!apiNames.setFlag) {
+            this.$message.warning('当前列表不支持该标记');
+            return;
+          }
+          ViyaApi[apiNames.setFlag](
+            this.selectedRows.map(function (row) { return row.id; }),
+            field,
+            value
+          ).then(function (res) {
+            self.$message.success(res.message || '状态已更新');
+            return self.load();
+          });
+        },
+        toggleRowGenerated: function (row) {
+          this.toggleStatus(row, 'generated');
+        },
+        toggleRowFlag: function (row, field) {
+          if (!apiNames.setFlag) {
+            this.$message.warning('当前列表不支持该标记');
+            return;
+          }
+          this.toggleStatus(row, field);
+        },
+        toggleStatus: function (row, field) {
+          var self = this;
+          var key = field + ':' + row.id;
+          if (this.togglingKeys[key]) return;
+          var next = !row[field];
+          var request = field === 'generated'
+            ? ViyaApi[apiNames.setGenerated]([row.id], next)
+            : ViyaApi[apiNames.setFlag]([row.id], field, next);
+          this.$set(this.togglingKeys, key, true);
+          this.$set(row, field, next);
+          request.then(function () { }, function () {
+            // 错误提示由全局响应拦截器统一处理
+          }).then(function () {
+            self.$set(self.togglingKeys, key, false);
+            return self.load();
+          });
+        },
+        deletePrompts: function () {
+          var self = this;
+          if (!this.selectedRows.length) return;
+          this.$confirm('确认删除选中的 ' + this.selectedRows.length + ' 条图片提示词？', '提示', {
+            type: 'warning'
+          })
+            .then(function () {
+              return ViyaApi[apiNames.remove](
+                self.selectedRows.map(function (row) { return row.id; })
+              );
+            })
+            .then(function (res) {
+              self.selectedMap = {};
+              self.currentPage = 1;
+              if (self.$refs.table) self.$refs.table.clearSelection();
+              self.$message.success(res.message || '删除成功');
+              return self.load();
+            })
+            .catch(function (error) {
+              if (error !== 'cancel' && error !== 'close') throw error;
+            });
+        },
+        setGenerating: function (generating) {
+          this.generating = generating;
+          if (apiNames.listenToolbar) {
+            this.$store.commit('image_setting/SET_PROMPT_GENERATING', generating);
+          }
+        },
+        stopGenerateImages: function () {
+          if (this.generateSource) {
+            this.generateSource.cancel('已停止作图');
+            this.generateSource = null;
+          }
+          this.setGenerating(false);
+        },
+        generateImages: function () {
+          var self = this;
+          if (this.generating) return;
+          if (!this.selectedRows.length) {
+            this.$message.warning('请先勾选要生成的图片提示词');
+            return;
+          }
+          this.setGenerating(true);
+          this.generateSource = axios.CancelToken.source();
+          var comfyuiStateKey = apiNames.comfyuiState || 'comfyuiSetting';
+          ViyaApi[apiNames.generate](
+            this.selectedRows.map(function (row) { return row.id; }),
+            ViyaStore.state.setting[comfyuiStateKey],
+            { cancelToken: this.generateSource.token }
+          ).then(function (res) {
+            self.$message.success(res.message || 'ComfyUI 生图任务已提交');
+          }).catch(function (error) {
+            if (axios.isCancel(error)) {
+              self.$message.info('已停止作图');
+              return;
+            }
+            throw error;
+          }).finally(function () {
+            self.generateSource = null;
+            self.setGenerating(false);
+          });
+        },
+        publishItems: function () {
+          var self = this;
+          if (this.publishing) return;
+          if (!this.selectedRows.length) {
+            this.$message.warning('请先勾选要发布的素材');
+            return;
+          }
+          if (!apiNames.publish) {
+            this.$message.warning('当前列表不支持发布');
+            return;
+          }
+          this.publishing = true;
+          ViyaApi[apiNames.publish](
+            this.selectedRows.map(function (row) { return row.id; })
+          ).finally(function () {
+            self.publishing = false;
+          });
+        },
+        uploadPan: function () {
+          var self = this;
+          if (this.uploadingPan) return;
+          if (!this.selectedRows.length) {
+            this.$message.warning('请先勾选要获取网盘链接的素材');
+            return;
+          }
+          if (!apiNames.uploadPan) {
+            this.$message.warning('当前列表不支持获取网盘链接');
+            return;
+          }
+          this.uploadingPan = true;
+          ViyaApi[apiNames.uploadPan](
+            this.selectedRows.map(function (row) { return row.id; })
+          ).then(function (res) {
+            self.$message.success(res.message || '已获取网盘链接');
+            return self.load();
+          }).finally(function () {
+            self.uploadingPan = false;
+          });
+        }
+      }
+    };
+  }
+
+  Vue.component('image-table-prompt', imagePromptTableOptions({
+    list: 'listContentAiDraw',
+    importPrompts: 'importContentAiDraw',
+    create: 'createContentAiDraw',
+    update: 'updateContentAiDraw',
+    setGenerated: 'setContentAiDrawGenerated',
+    setFlag: 'setContentAiDrawFlag',
+    remove: 'deleteContentAiDraw',
+    generate: 'generateImagesFromContentAiDraw',
+    publish: 'publishContentAiDraw',
+    uploadPan: 'uploadContentAiDrawPan',
+    listenToolbar: true,
+    showGenerateButton: false,
+    showPublishButton: true,
+    showUploadPanButton: true,
+    showRecordFields: true,
+    importDir: 'content_ai_draw',
+    importDirs: ['content_ai_draw'],
+    filterByGenerated: true
+  }));
+  Vue.component('image-draft-prompt-table', imagePromptTableOptions({
+    template: 'imageDraftPrompt/image-draft-prompt-table',
+    list: 'listVideoDraftImagePrompts',
+    importPrompts: 'importVideoDraftImagePrompts',
+    create: 'createVideoDraftImagePrompt',
+    update: 'updateVideoDraftImagePrompt',
+    setGenerated: 'setVideoDraftImagePromptsGenerated',
+    remove: 'deleteVideoDraftImagePrompts',
+    generate: 'generateImagesFromVideoDraftPrompts',
+    comfyuiState: 'comfyuiDraftSetting',
+    listenToolbar: true,
+    showGenerateButton: true,
+    importDir: 'template_image_draft_prompt'
+  }));
+
+  var DEFAULT_DRAFT_COMFYUI = {
+    width: 1080,
+    height: 1920,
+    batch_size: 1,
+    comfyui_path: 'F:\\comfyUI\\ComfyUI',
+    output_path: 'H:\\viya_media\\tmp\\content_ai_draw_output',
+    create_folder: true
+  };
+
+  Vue.component('image-draft-comfyui', {
+    template: ViyaTemplates.get('imageDraftPrompt/image-draft-comfyui'),
+    data: function () {
+      return {
+        saving: false,
+        activeTab: 'comfyui',
+        setting: Object.assign({}, DEFAULT_DRAFT_COMFYUI)
+      };
+    },
+    computed: {
+      storeSetting: function () {
+        return (this.$store.state.setting && this.$store.state.setting.comfyuiDraftSetting) || {};
+      }
+    },
+    watch: {
+      storeSetting: {
+        immediate: true,
+        deep: true,
+        handler: function (v) {
+          this.setting = Object.assign({}, DEFAULT_DRAFT_COMFYUI, v || {});
+        }
+      }
+    },
+    methods: {
+      save: function () {
+        var self = this;
+        this.saving = true;
+        this.$store.dispatch('setting/saveAppConfig', {
+          comfyui_draft_setting: {
+            width: this.setting.width,
+            height: this.setting.height,
+            batch_size: this.setting.batch_size,
+            comfyui_path: this.setting.comfyui_path,
+            output_path: this.setting.output_path,
+            create_folder: this.setting.create_folder
+          }
+        }).then(function () {
+          self.$message.success('草稿生图设置已保存');
+        }).finally(function () {
+          self.saving = false;
+        });
+      },
+      reset: function () {
+        this.setting = Object.assign({}, DEFAULT_DRAFT_COMFYUI);
+        this.save();
+      }
+    }
+  });
+
+})(window);
+</script>

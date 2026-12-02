@@ -1,0 +1,151 @@
+<div class="material-panel">
+  <div class="viya-page-file" title="music/music-text-table.html">music/music-text-table.html</div>
+  <div class="material-toolbar">
+    <el-tooltip content="导入项目 tmp/content_music_text 目录中的文件到数据库" placement="top">
+      <el-button type="primary" :loading="importingMusicTexts" @click="importMusicTexts">导入</el-button>
+    </el-tooltip>
+    <el-button @click="openMusicTextDialog(null)">添加</el-button>
+    <span class="prompt-id-range">
+      <span class="prompt-id-range-label">ID</span>
+      <span class="prompt-id-range-fields">
+        <el-input v-model="selectIdMin" class="prompt-id-range-input" placeholder="最小"
+          @keyup.enter.native="selectByIdRange(true)"></el-input>
+        <span class="prompt-id-range-sep">-</span>
+        <el-input v-model="selectIdMax" class="prompt-id-range-input" placeholder="最大"
+          @keyup.enter.native="selectByIdRange(true)"></el-input>
+      </span>
+      <el-button type="primary" plain class="prompt-id-range-btn" @click="selectByIdRange(true)">选中</el-button>
+      <el-button plain class="prompt-id-range-btn" @click="selectByIdRange(false)">取消</el-button>
+    </span>
+    <el-dropdown trigger="click" placement="bottom-start" :disabled="!selectedRows.length"
+      popper-class="music-text-batch-menu" @command="onMusicTextBatchCommand">
+      <el-button :disabled="!selectedRows.length">
+        批量操作<i class="el-icon-arrow-down el-icon--right"></i>
+      </el-button>
+      <el-dropdown-menu slot="dropdown">
+        <el-dropdown-item command="delete" icon="el-icon-delete" class="is-danger">删除</el-dropdown-item>
+      </el-dropdown-menu>
+    </el-dropdown>
+  </div>
+  <el-table class="material-data-table" ref="table" v-loading="loading" :data="items" :height="tableHeight" border stripe
+    size="mini" @selection-change="onSelectionChange">
+    <el-table-column type="selection" width="30" align="center"></el-table-column>
+    <el-table-column prop="id" label="ID" width="72" align="center"></el-table-column>
+    <el-table-column prop="name" label="名称" width="240" show-overflow-tooltip>
+      <template slot-scope="scope">
+        <button class="script-title-link" type="button" @click.stop="openMusicTextDialog(scope.row)">{{ scope.row.name
+          }}</button>
+      </template>
+    </el-table-column>
+    <el-table-column prop="content" label="内容" min-width="320" show-overflow-tooltip></el-table-column>
+  </el-table>
+  <div class="material-footer">
+    <span>当前：歌词素材 · {{ counts }} 项</span>
+    <span>已选歌词 {{ currentSelectionKeys.length }}</span>
+  </div>
+  <music-text-dialog :visible.sync="musicTextVisible" :music-text="editingMusicText"
+    @saved="onMusicTextSaved"></music-text-dialog>
+</div>
+
+<script>
+  Vue.component('music-text-table', ViyaMaterialTableOptions('music/music-text-table'));
+</script>
+
+<style>
+  .prompt-id-range {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+    box-sizing: border-box;
+    margin-left: 2px;
+    padding: 0 3px 0 8px;
+    border: 1px solid #d8dee8;
+    border-radius: 4px;
+    background: #f3f6fa;
+  }
+
+  .prompt-id-range-label {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    line-height: 1;
+  }
+
+  .prompt-id-range-fields {
+    display: inline-flex;
+    align-items: stretch;
+    height: 22px;
+    overflow: hidden;
+    border: 1px solid #cfd7e3;
+    border-radius: 3px;
+    background: #fff;
+  }
+
+  .prompt-id-range-sep {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    color: #94a3b8;
+    font-size: 12px;
+    background: #fff;
+  }
+
+  .prompt-id-range-input {
+    width: 48px;
+  }
+
+  .prompt-id-range-input .el-input__inner {
+    height: 20px;
+    line-height: 20px;
+    padding: 0 6px;
+    font-size: 12px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .prompt-id-range-btn.el-button {
+    height: 22px;
+    padding: 0 8px;
+    margin-left: 0;
+    font-size: 12px;
+  }
+
+  .music-text-batch-menu {
+    min-width: 120px;
+    padding: 6px;
+    border: 1px solid #e8ecf1;
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  }
+
+  .music-text-batch-menu .el-dropdown-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    line-height: 1.4;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .music-text-batch-menu .el-dropdown-menu__item i {
+    margin-right: 0;
+    width: 16px;
+    font-size: 14px;
+  }
+
+  .music-text-batch-menu .el-dropdown-menu__item.is-danger,
+  .music-text-batch-menu .el-dropdown-menu__item.is-danger i {
+    color: #f56c6c;
+  }
+
+  .music-text-batch-menu .el-dropdown-menu__item.is-danger:not(.is-disabled):hover {
+    background-color: #fef0f0;
+    color: #f56c6c;
+  }
+</style>

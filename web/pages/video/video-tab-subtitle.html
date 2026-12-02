@@ -1,0 +1,117 @@
+<div class="panel-pad" v-if="setting">
+  <div class="viya-page-file" title="video/video-tab-subtitle.html">video/video-tab-subtitle.html</div>
+  <el-form label-width="100px" size="mini">
+    <el-form-item label="启用字幕">
+      <el-switch v-model="setting.subtitle_enabled" @change="patch"></el-switch>
+    </el-form-item>
+    <el-form-item label="字体">
+      <el-select v-model="setting.font_family" filterable allow-create style="width:100%" @change="patch">
+        <el-option v-for="f in fonts" :key="f" :label="f" :value="f"></el-option>
+      </el-select>
+    </el-form-item>
+    <el-form-item label="字号">
+      <el-input-number v-model="setting.font_size" :min="12" :max="300" @change="patch"></el-input-number>
+    </el-form-item>
+    <el-form-item label="颜色">
+      <el-color-picker v-model="setting.font_color" @change="patch"></el-color-picker>
+      <el-select v-model="setting.font_color" style="width:140px;margin-left:8px" @change="patch">
+        <el-option v-for="c in colors" :key="c" :label="c" :value="c"></el-option>
+      </el-select>
+    </el-form-item>
+    <el-form-item label="样式">
+      <el-checkbox v-model="setting.bold" @change="patch">粗体</el-checkbox>
+      <el-checkbox v-model="setting.italic" @change="patch">斜体</el-checkbox>
+    </el-form-item>
+    <div class="form-grid-2">
+      <el-form-item label="描边">
+        <el-input-number v-model="setting.stroke_size" :min="0" :max="20" @change="patch"></el-input-number>
+      </el-form-item>
+      <el-form-item label="描边色">
+        <el-color-picker v-model="setting.stroke_color" @change="patch"></el-color-picker>
+      </el-form-item>
+    </div>
+    <div class="form-grid-2">
+      <el-form-item label="阴影距离">
+        <el-input-number v-model="setting.shadow_distance" :min="0" :max="40" @change="patch"></el-input-number>
+      </el-form-item>
+      <el-form-item label="阴影色">
+        <el-color-picker v-model="setting.shadow_color" @change="patch"></el-color-picker>
+      </el-form-item>
+    </div>
+    <el-form-item label="边距">
+      <el-input-number v-model="setting.subtitle_margin" :min="0" :max="2000" @change="patch"></el-input-number>
+    </el-form-item>
+    <el-form-item label="垂直位置">
+      <el-select v-model="setting.sub_vertical_position" @change="patch">
+        <el-option v-for="p in positions" :key="p.value" :label="p.label" :value="p.value"></el-option>
+      </el-select>
+    </el-form-item>
+    <el-form-item label="入场效果">
+      <el-select v-model="setting.subtitle_entry_effect" @change="patch">
+        <el-option v-for="e in entryEffects" :key="e" :label="e" :value="e"></el-option>
+      </el-select>
+    </el-form-item>
+    <div class="preview-box" :style="previewStyle">字幕预览 SAMPLE</div>
+  </el-form>
+</div>
+
+<script>
+Vue.component('video-tab-subtitle', {
+  template: ViyaTemplates.get('video/video-tab-subtitle'),
+  computed: {
+    setting: function () { return this.$store.state.video_setting.setting; },
+    options: function () { return this.$store.state.dict.options; },
+    fonts: function () { return (this.options && this.options.fonts) || []; },
+    colors: function () { return (this.options && this.options.colors) || []; },
+    positions: function () { return (this.options && this.options.subtitlePositions) || []; },
+    entryEffects: function () { return (this.options && this.options.subtitleEntryEffects) || ['无']; },
+    previewStyle: function () {
+      var s = this.setting;
+      return {
+        color: s.font_color,
+        fontFamily: s.font_family,
+        fontSize: Math.min(42, s.font_size / 3) + 'px',
+        fontWeight: s.bold ? '700' : '400',
+        fontStyle: s.italic ? 'italic' : 'normal',
+        textShadow: s.shadow_distance + 'px ' + s.shadow_distance + 'px 0 ' + s.shadow_color +
+          ', 0 0 ' + s.stroke_size + 'px ' + s.stroke_color
+      };
+    }
+  },
+  methods: {
+    patch: function () {
+      this.$store.commit('video_setting/PATCH_SETTING', Object.assign({}, this.setting));
+    }
+  }
+});
+</script>
+
+<style>
+.panel-pad {
+  padding: 12px 14px;
+}
+.field-hint {
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+}
+.preview-box {
+  border: 1px dashed #c0c4cc;
+  border-radius: 8px;
+  background: #111827;
+  color: #e5e7eb;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+</style>

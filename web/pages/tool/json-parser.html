@@ -1,0 +1,251 @@
+<div class="json-parser">
+  <div class="json-parser-actions">
+    <el-button type="primary" @click="parseJson">格式化</el-button>
+    <el-button @click="compressJson">压缩</el-button>
+    <el-button @click="parseEscapedJson">解析转义 JSON</el-button>
+    <el-button :disabled="!output" @click="copyOutput">复制结果</el-button>
+    <el-button @click="clearAll">清空</el-button>
+    <el-button :disabled="!output" @click="expandAll">全部展开</el-button>
+    <el-button :disabled="!output" @click="foldAll">全部折叠</el-button>
+  </div>
+  <div class="json-parser-body">
+    <div class="json-parser-pane">
+      <div ref="resultEditor" class="json-parser-editor"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  Vue.component('json-parser', {
+    template: ViyaTemplates.get('tool/json-parser'),
+    data: function () {
+      return { output: '' };
+    },
+    watch: {
+      output: function (value) {
+        if (this.resultEditor && this.resultEditor.getValue() !== value) {
+          this.resultEditor.setValue(value);
+          this.resultEditor.clearHistory();
+        }
+      }
+    },
+    mounted: function () {
+      var self = this;
+      this.editorStylesheet = document.createElement('link');
+      this.editorStylesheet.rel = 'stylesheet';
+      this.editorStylesheet.href = 'css/vendor/codemirror.css?v=' + encodeURIComponent(window.VIYA_ASSET_VERSION || 'dev');
+      this.editorStylesheet.onload = function () {
+        if (self.resultEditor) self.resultEditor.refresh();
+      };
+      document.head.appendChild(this.editorStylesheet);
+      this.loadEditor = function () {
+        if (self.editorDisposed) return;
+        self.initializeEditor();
+      };
+      if (window.CodeMirror) {
+        this.loadEditor();
+      } else {
+        this.editorScript = document.createElement('script');
+        this.editorScript.src = 'js/vendor/codemirror.js?v=' + encodeURIComponent(window.VIYA_ASSET_VERSION || 'dev');
+        this.editorScript.onload = this.loadEditor;
+        this.editorScript.onerror = function () {
+          if (!self.editorDisposed) self.$message.error('JSON 编辑器加载失败，请重新进入页面');
+        };
+        document.head.appendChild(this.editorScript);
+      }
+    },
+    activated: function () {
+      if (this.refreshResultEditor) this.$nextTick(this.refreshResultEditor);
+    },
+    beforeDestroy: function () {
+      this.editorDisposed = true;
+      if (this.editorScript) {
+        this.editorScript.onload = null;
+        this.editorScript.onerror = null;
+        this.editorScript.remove();
+      }
+      this.editorStylesheet.onload = null;
+      this.editorStylesheet.remove();
+      window.removeEventListener('resize', this.refreshResultEditor);
+      if (this.resultEditor) {
+        this.resultEditor.off('change', this.resultEditorChange);
+        this.resultEditor.getWrapperElement().remove();
+        this.resultEditor = null;
+      }
+    },
+    methods: {
+      initializeEditor: function () {
+      var self = this;
+      this.resultEditor = CodeMirror(this.$refs.resultEditor, {
+        value: this.output,
+        mode: { name: 'javascript', json: true },
+        lineNumbers: true,
+        lineWrapping: true,
+        indentUnit: 2,
+        tabSize: 2,
+        foldGutter: true,
+        gutters: ['CodeMirror-linenumbers', 'CodeMirror-foldgutter'],
+        extraKeys: {
+          'Ctrl-Q': function (editor) { editor.foldCode(editor.getCursor()); }
+        }
+      });
+      this.resultEditorChange = function (editor) {
+        self.output = editor.getValue();
+      };
+      this.resultEditor.on('change', this.resultEditorChange);
+      this.refreshResultEditor = function () {
+        if (self.resultEditor) self.resultEditor.refresh();
+      };
+      window.addEventListener('resize', this.refreshResultEditor);
+      this.$nextTick(this.refreshResultEditor);
+      },
+      foldAll: function () {
+        var editor = this.resultEditor;
+        editor.operation(function () {
+          for (var line = editor.firstLine(); line <= editor.lastLine(); line++) {
+            editor.foldCode(CodeMirror.Pos(line, 0), null, 'fold');
+          }
+        });
+      },
+      expandAll: function () {
+        var editor = this.resultEditor;
+        editor.operation(function () {
+          editor.getAllMarks().forEach(function (mark) {
+            if (mark.__isFold) mark.clear();
+          });
+        });
+      },
+      parseJson: function () {
+        var text = (this.output || '').trim();
+        if (!text) {
+          this.$message.warning('请输入 JSON 文本');
+          return;
+        }
+        try {
+          this.output = JSON.stringify(JSON.parse(text), null, 2);
+        } catch (e) {
+          this.$message.error('解析失败：' + ((e && e.message) || e));
+        }
+      },
+      parseEscapedJson: function () {
+        var text = (this.output || '').trim();
+        if (!text) {
+          this.$message.warning('请输入转义的 JSON 字符串');
+          return;
+        }
+        try {
+          var decoded = JSON.parse(text);
+          if (typeof decoded !== 'string') {
+            throw new Error('输入必须是包含 JSON 的字符串（包含外层双引号）');
+          }
+          this.output = JSON.stringify(JSON.parse(decoded), null, 2);
+        } catch (e) {
+          this.$message.error('解析失败：' + ((e && e.message) || e));
+        }
+      },
+      compressJson: function () {
+        var text = (this.output || '').trim();
+        if (!text) {
+          this.$message.warning('请输入 JSON 文本');
+          return;
+        }
+        try {
+          this.output = JSON.stringify(JSON.parse(text));
+        } catch (e) {
+          this.$message.error('解析失败：' + ((e && e.message) || e));
+        }
+      },
+      copyOutput: function () {
+        var self = this;
+        if (!this.output) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(this.output).then(function () {
+            self.$message.success('已复制');
+          }).catch(function () {
+            self.$message.error('复制失败');
+          });
+          return;
+        }
+        this.$message.warning('当前环境不支持复制');
+      },
+      clearAll: function () {
+        this.output = '';
+      }
+    },
+    created: function () {
+      this.$store.dispatch('workspace/switchWorkspace', 'jsonParser');
+    }
+  });
+</script>
+
+<style>
+  .json-parser {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-sizing: border-box;
+  }
+
+  .json-parser-actions {
+    flex-shrink: 0;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .json-parser-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    gap: 12px;
+  }
+
+  .json-parser-pane {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .json-parser-label {
+    flex-shrink: 0;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5a6577;
+  }
+
+  .json-parser-result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+
+  .json-parser-result-header .json-parser-label {
+    margin-bottom: 0;
+  }
+
+  .json-parser-editor {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+  }
+
+  .json-parser-editor .CodeMirror {
+    height: 100%;
+    font-family: Consolas, Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+</style>

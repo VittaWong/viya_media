@@ -1,0 +1,64 @@
+<div class="material-panel">
+  <div class="viya-page-file" title="video/video-table.html">video/video-table.html</div>
+  <div class="material-toolbar">
+    <el-button @click="openDir">打开目录</el-button>
+    <el-dropdown trigger="click" placement="bottom-start" :disabled="!selectedRows.length"
+      popper-class="file-batch-menu" @command="onFileBatchCommand">
+      <el-button :disabled="!selectedRows.length">
+        批量操作<i class="el-icon-arrow-down el-icon--right"></i>
+      </el-button>
+      <el-dropdown-menu slot="dropdown">
+        <el-dropdown-item command="delete" icon="el-icon-delete" class="is-danger">删除</el-dropdown-item>
+      </el-dropdown-menu>
+    </el-dropdown>
+  </div>
+  <el-table class="material-data-table" ref="table" v-loading="loading" :data="items" :height="tableHeight" border stripe
+    size="mini" @selection-change="onSelectionChange">
+    <el-table-column type="selection" width="30" align="center"></el-table-column>
+    <el-table-column prop="name" label="名称" min-width="320" show-overflow-tooltip></el-table-column>
+  </el-table>
+  <div class="material-footer">
+    <span>当前：视频素材 · {{ counts }} 项</span>
+    <span>已选视频 {{ selected.videos.length }}</span>
+  </div>
+</div>
+
+<script>
+  Vue.component('video-table', ViyaMaterialTableOptions('video/video-table'));
+</script>
+
+<style>
+  .file-batch-menu {
+    min-width: 120px;
+    padding: 6px;
+    border: 1px solid #e8ecf1;
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  }
+
+  .file-batch-menu .el-dropdown-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    line-height: 1.4;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .file-batch-menu .el-dropdown-menu__item i {
+    margin-right: 0;
+    width: 16px;
+    font-size: 14px;
+  }
+
+  .file-batch-menu .el-dropdown-menu__item.is-danger,
+  .file-batch-menu .el-dropdown-menu__item.is-danger i {
+    color: #f56c6c;
+  }
+
+  .file-batch-menu .el-dropdown-menu__item.is-danger:not(.is-disabled):hover {
+    background-color: #fef0f0;
+    color: #f56c6c;
+  }
+</style>

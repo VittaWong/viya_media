@@ -1,0 +1,449 @@
+<div class="workspace-body-inner">
+  <div class="workspace-left">
+    <video-text-table v-if="category === '文案素材'"></video-text-table>
+    <video-table v-else-if="category === '视频素材'"></video-table>
+    <music-table v-else-if="category === '音乐素材'"></music-table>
+  </div>
+  <div class="workspace-right">
+    <video-main-content></video-main-content>
+  </div>
+</div>
+
+
+<script data-viya-store="video_setting.js">
+/* global ViyaApi, ViyaStoreModules, Vue, ViyaTemplates */
+(function (global) {
+  var api = global.ViyaApi;
+  global.ViyaStoreModules = global.ViyaStoreModules || {};
+  global.ViyaStoreModules.video_setting = {
+    namespaced: true,
+    state: { setting: null },
+    mutations: {
+      SET_SETTING: function (state, setting) {
+        state.setting = setting;
+      },
+      PATCH_SETTING: function (state, patch) {
+        state.setting = Object.assign({}, state.setting, patch);
+      },
+      SET_DEDUP: function (state, payload) {
+        if (!state.setting) return;
+        var next = Object.assign({}, state.setting);
+        next[payload.key] = payload.value;
+        state.setting = next;
+      },
+      SET_ALL_DEDUP: function (state, options) {
+        if (!state.setting) return;
+        var next = Object.assign({}, state.setting);
+        options.forEach(function (opt) {
+          next[opt.key] = !!opt.value;
+        });
+        state.setting = next;
+      }
+    },
+    actions: {
+      init: function (ctx) {
+        if (ctx.state.setting) return Promise.resolve(ctx.state.setting);
+        return api.getDefaultVideoSetting().then(function (res) {
+          ctx.commit('SET_SETTING', res.data);
+          return res.data;
+        });
+      }
+    }
+  };
+
+  var PREVIEW_TYPES = [
+    '纯文本',
+    '随机文本',
+    '自动取"标题"列',
+    '自动取"文案"列',
+    '图片'
+  ];
+
+  function newVideoLayer(name, defaults) {
+    var layer = {
+      name: name || '图层',
+      preview_type: '纯文本',
+      text: name || '示例文案',
+      font: 'STKaiti',
+      size: 180,
+      max_chars_per_line: 12,
+      color: '#FFFF00',
+      stroke: 3,
+      stroke_color: '#000000',
+      bold: true,
+      italic: false,
+      position: 'bottom',
+      offset_bottom: 200,
+      margin_y: 200,
+      offset_center: 0,
+      text_align: 'center',
+      margin_x: 24,
+      media_paths: [],
+      image_scale: 100
+    };
+    if (defaults) Object.assign(layer, defaults);
+    return layer;
+  }
+
+  function defaultCoverLayers() {
+    return [
+      newVideoLayer('主标题', {
+        preview_type: '自动取"标题"列',
+        text: '自动取文案标题',
+        size: 170,
+        position: 'top',
+        margin_y: 500,
+        offset_bottom: 0,
+        offset_center: 0,
+        color: '#FFFF00',
+        stroke_color: '#000000',
+        stroke: 10
+      }),
+      newVideoLayer('副标题', {
+        preview_type: '自动取"文案"列',
+        text: '自动取文案内容',
+        size: 130,
+        position: 'top',
+        margin_y: 1000,
+        offset_bottom: 0,
+        offset_center: 0,
+        color: '#FFFFFF',
+        stroke_color: '#FF0000',
+        stroke: 10
+      })
+    ];
+  }
+
+  function defaultTemplateLayers() {
+    return [
+      newVideoLayer('主标题文案', {
+        position: 'top',
+        margin_y: 200,
+        size: 180
+      })
+    ];
+  }
+
+  function pathToFileUrl(path) {
+    if (!path) return '';
+    var p = String(path).trim();
+    if (!p) return '';
+    if (/^(https?:|data:|blob:|file:)/i.test(p)) return p;
+    p = p.replace(/\\/g, '/');
+    if (/^[A-Za-z]:/.test(p)) return 'file:///' + p;
+    if (p.charAt(0) === '/') return 'file://' + p;
+    return p;
+  }
+
+  function wrapPreviewText(text, maxChars) {
+    var src = String(text || '');
+    var n = Math.max(1, parseInt(maxChars, 10) || 12);
+    if (!src) return '';
+    var lines = [];
+    var i = 0;
+    while (i < src.length) {
+      lines.push(src.slice(i, i + n));
+      i += n;
+    }
+    return lines.join('\n');
+  }
+
+  window.ViyaVideoLayerEditor = function(kind) {
+    var layersKey = kind === 'cover' ? 'cover_layers' : 'template_layers';
+    var enabledKey = kind === 'cover' ? 'cover_enabled' : 'template_enabled';
+    var mediaKey = kind === 'cover' ? 'cover_media_paths' : 'template_media_paths';
+
+    return {
+      data: function () {
+        return {
+          currentIndex: 0,
+          presets: {},
+          selectedPreset: '',
+          previewTypes: PREVIEW_TYPES
+        };
+      },
+      computed: {
+        setting: function () {
+          return this.$store.state.video_setting.setting;
+        },
+        options: function () {
+          return this.$store.state.dict.options || {};
+        },
+        fonts: function () {
+          return this.options.fonts || ['STKaiti', 'SimSun', 'SimHei', 'Microsoft YaHei', 'KaiTi'];
+        },
+        colors: function () {
+          return (
+            this.options.colors || [
+              '#FFFF00',
+              '#FFFFFF',
+              '#000000',
+              '#FF0000',
+              '#00FF00',
+              '#00FFFF',
+              '#FF00FF',
+              '#FFA500'
+            ]
+          );
+        },
+        layers: function () {
+          return (this.setting && this.setting[layersKey]) || [];
+        },
+        imageLayers: function () {
+          var self = this;
+          var out = [];
+          this.layers.forEach(function (layer, idx) {
+            if (self.isImageLayer(layer) && self.layerMediaUrl(layer)) {
+              out.push({ layer: layer, idx: idx });
+            }
+          });
+          return out;
+        },
+        textLayers: function () {
+          var self = this;
+          var out = [];
+          this.layers.forEach(function (layer, idx) {
+            if (!self.isImageLayer(layer)) {
+              out.push({ layer: layer, idx: idx });
+            }
+          });
+          return out;
+        },
+        current: function () {
+          return this.layers[this.currentIndex] || null;
+        },
+        currentMediaPath: {
+          get: function () {
+            var layer = this.current;
+            if (!layer) return '';
+            var paths = layer.media_paths || [];
+            return paths[0] || '';
+          },
+          set: function (val) {
+            if (!this.current) return;
+            var text = String(val || '').trim();
+            this.$set(this.current, 'media_paths', text ? [text] : []);
+            this.commit();
+          }
+        },
+        canvasW: function () {
+          return Number((this.setting && this.setting.width) || 1080);
+        },
+        canvasH: function () {
+          return Number((this.setting && this.setting.height) || 1920);
+        },
+        canvasStyle: function () {
+          var scale = this.previewScale;
+          return {
+            width: Math.max(1, Math.round(this.canvasW * scale)) + 'px',
+            height: Math.max(1, Math.round(this.canvasH * scale)) + 'px',
+            aspectRatio: this.canvasW + ' / ' + this.canvasH,
+            alignSelf: 'center'
+          };
+        },
+        previewScale: function () {
+          var maxPreviewWidth = 240;
+          var maxPreviewHeight = 250;
+          return Math.min(
+            maxPreviewWidth / Math.max(1, this.canvasW),
+            maxPreviewHeight / Math.max(1, this.canvasH)
+          );
+        }
+      },
+      watch: {
+        setting: {
+          immediate: true,
+          handler: function (s) {
+            if (!s) return;
+            var layers = s[layersKey];
+            if (!Array.isArray(layers) || !layers.length) {
+              var seed =
+                kind === 'cover' ? defaultCoverLayers() : defaultTemplateLayers();
+              var patch = {};
+              patch[layersKey] = seed;
+              if (kind === 'cover' && s.cover_enabled == null) {
+                patch.cover_enabled = true;
+              }
+              this.$store.commit('video_setting/PATCH_SETTING', patch);
+              this.currentIndex = 0;
+              return;
+            }
+            if (this.currentIndex >= layers.length) {
+              this.currentIndex = Math.max(0, layers.length - 1);
+            }
+          }
+        }
+      },
+      methods: {
+        isImageLayer: function (layer) {
+          return layer && String(layer.preview_type || '') === '图片';
+        },
+        displayText: function (layer) {
+          if (!layer) return '';
+          var t = String(layer.preview_type || '');
+          var text = String(layer.text || '');
+          if (t === '自动取"标题"列' && !text) text = '自动取文案标题';
+          if (t === '自动取"文案"列' && !text) text = '自动取文案内容';
+          if (t === '随机文本' && !text) text = '随机文本示例';
+          return wrapPreviewText(text, layer.max_chars_per_line);
+        },
+        layerMediaUrl: function (layer) {
+          var paths = (layer && layer.media_paths) || [];
+          return pathToFileUrl(paths[0] || '');
+        },
+        textLayerStyle: function (layer) {
+          var scale = this.previewScale;
+          var fontPx = Math.max(10, Math.round(Number(layer.size || 40) * scale));
+          var stroke = Math.max(0, Number(layer.stroke || 0) * scale);
+          var strokeColor = layer.stroke_color || '#000';
+          var pos = String(layer.position || 'center');
+          var align = layer.text_align || 'center';
+          var mx = Math.round(Number(layer.margin_x || 24) * scale);
+          var style = {
+            color: layer.color || '#FFFF00',
+            fontFamily: layer.font || 'STKaiti, sans-serif',
+            fontSize: fontPx + 'px',
+            fontWeight: layer.bold ? '700' : '400',
+            fontStyle: layer.italic ? 'italic' : 'normal',
+            textAlign: align,
+            left: mx + 'px',
+            right: mx + 'px',
+            textShadow:
+              stroke > 0
+                ? [
+                    '-' + stroke + 'px 0 ' + strokeColor,
+                    stroke + 'px 0 ' + strokeColor,
+                    '0 -' + stroke + 'px ' + strokeColor,
+                    '0 ' + stroke + 'px ' + strokeColor
+                  ].join(',')
+                : 'none'
+          };
+          if (pos === 'top' || pos === '顶部') {
+            style.top = Math.round(Number(layer.margin_y || 40) * scale) + 'px';
+          } else if (pos === 'bottom' || pos === '底部') {
+            style.bottom = Math.round(Number(layer.offset_bottom || 60) * scale) + 'px';
+          } else {
+            style.top = '50%';
+            style.transform =
+              'translateY(calc(-50% + ' +
+              Math.round(Number(layer.offset_center || 0) * scale) +
+              'px))';
+          }
+          return style;
+        },
+        imageLayerStyle: function (layer) {
+          var scale = this.previewScale;
+          var imgScale = Math.max(10, Number(layer.image_scale || 100)) / 100;
+          var pos = String(layer.position || 'center');
+          var align = layer.text_align || 'center';
+          var mx = Math.round(Number(layer.margin_x || 24) * scale);
+          var style = {
+            width: Math.round(100 * imgScale) + '%',
+            maxHeight: Math.round(100 * imgScale) + '%'
+          };
+          if (align === 'left') {
+            style.left = mx + 'px';
+            style.right = 'auto';
+          } else if (align === 'right') {
+            style.right = mx + 'px';
+            style.left = 'auto';
+          } else {
+            style.left = '50%';
+            style.transform = 'translateX(-50%)';
+          }
+          if (pos === 'top' || pos === '顶部') {
+            style.top = Math.round(Number(layer.margin_y || 40) * scale) + 'px';
+          } else if (pos === 'bottom' || pos === '底部') {
+            style.bottom = Math.round(Number(layer.offset_bottom || 60) * scale) + 'px';
+          } else {
+            style.top = '50%';
+            style.transform =
+              (style.transform ? style.transform + ' ' : '') +
+              'translateY(calc(-50% + ' +
+              Math.round(Number(layer.offset_center || 0) * scale) +
+              'px))';
+          }
+          return style;
+        },
+        commit: function () {
+          var next = this.layers.map(function (l) {
+            return Object.assign({}, l, {
+              media_paths: Array.isArray(l.media_paths) ? l.media_paths.slice() : []
+            });
+          });
+          var patch = {};
+          patch[layersKey] = next;
+          // 汇总媒体路径，兼容旧字段
+          var media = [];
+          next.forEach(function (l) {
+            (l.media_paths || []).forEach(function (p) {
+              if (p && media.indexOf(p) < 0) media.push(p);
+            });
+          });
+          patch[mediaKey] = media;
+          this.$store.commit('video_setting/PATCH_SETTING', patch);
+        },
+        patchSetting: function () {
+          this.$store.commit(
+            'video_setting/PATCH_SETTING',
+            Object.assign({}, this.setting)
+          );
+        },
+        toggleEnabled: function () {
+          var patch = {};
+          patch[enabledKey] = !this.setting[enabledKey];
+          this.$store.commit('video_setting/PATCH_SETTING', patch);
+        },
+        addLayer: function () {
+          var name = '图层' + (this.layers.length + 1);
+          var layer =
+            kind === 'cover'
+              ? newVideoLayer(name, { position: 'center' })
+              : newVideoLayer(name, { position: 'top' });
+          var next = this.layers.concat([layer]);
+          var patch = {};
+          patch[layersKey] = next;
+          this.$store.commit('video_setting/PATCH_SETTING', patch);
+          this.currentIndex = next.length - 1;
+        },
+        removeLayer: function () {
+          if (!this.current) return;
+          var idx = this.currentIndex;
+          var next = this.layers.filter(function (_, i) {
+            return i !== idx;
+          });
+          var patch = {};
+          patch[layersKey] = next;
+          this.$store.commit('video_setting/PATCH_SETTING', patch);
+          this.currentIndex = Math.max(0, idx - 1);
+        },
+        renameLayer: function () {
+          var self = this;
+          if (!this.current) return;
+          this.$prompt('图层名称', '重命名', {
+            inputValue: this.current.name || '',
+            confirmButtonText: '确定',
+            cancelButtonText: '取消'
+          })
+            .then(function (res) {
+              var value = (res.value || '').trim();
+              if (!value) return;
+              self.$set(self.current, 'name', value);
+              self.commit();
+            })
+            .catch(function () {});
+        },
+        onMediaPath: function () {
+          this.commit();
+        },
+        clearMedia: function () {
+          if (!this.current) return;
+          this.$set(this.current, 'media_paths', []);
+          this.commit();
+        }
+      }
+    };
+  }
+
+})(window);
+</script>

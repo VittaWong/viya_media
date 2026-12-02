@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "template_id": "template_03",
+  "label": "03模板",
+  "draft": {
+    "name_prefix": "03模板",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "cover": {
+    "enabled": true,
+    "width": 1080,
+    "height": 1920,
+    "effects": [
+      {
+        "name": "cover_border_effect",
+        "role": "border_effect",
+        "type": "follow",
+        "params": []
+      },
+      {
+        "name": "cover_gold_effect",
+        "role": "gold_effect",
+        "type": "follow",
+        "params": []
+      }
+    ],
+    "layers": [
+      {
+        "name": "封面底图",
+        "type": "image",
+        "enabled": true,
+        "source": {
+          "type": "video_frame",
+          "video_index": 0,
+          "time": 0.0
+        },
+        "fit": "cover",
+        "transform_x": 0.0,
+        "transform_y": 0.0,
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "opacity": 1.0
+      },
+      {
+        "name": "装饰01",
+        "type": "image",
+        "enabled": true,
+        "follow": "main_decor_01",
+        "intro": false
+      },
+      {
+        "name": "封面主标题",
+        "type": "text",
+        "enabled": true,
+        "follow_style": "copywriting",
+        "intro": false,
+        "content": {
+          "type": "script_title"
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "visual_split": "blank_lines",
+    "subtitle_split": "lines",
+    "voiceover": "per_subtitle",
+    "visual_fill": "loop",
+    "fallback_segment_durations": [
+      4.8,
+      4.8
+    ]
+  },
+  "tracks": [
+    {
+      "name": "main",
+      "desc": "主轨图片",
+      "type": "video",
+      "setting": {
+        "volume": 0.0,
+        "scale_x": 1.02,
+        "scale_y": 1.02,
+        "intro": {
+          "type": "random",
+          "duration": 1.0
+        },
+        "transition": {
+          "type": "random",
+          "duration": 1.0
+        }
+      }
+    },
+    {
+      "name": "main_decor_01",
+      "desc": "装饰图",
+      "type": "video",
+      "setting": {
+        "role": "overlay_image",
+        "source": {
+          "type": "local_image",
+          "path": "H:\\viya_media\\web\\static\\template_03\\001.gif"
+        },
+        "fit": "contain",
+        "transform_x": 0.0,
+        "transform_y": 840.0,
+        "scale_x": 0.81,
+        "scale_y": 0.81,
+        "opacity": 1.0,
+        "intro": {
+          "type": "渐显",
+          "duration": 1.0
+        }
+      }
+    },
+    {
+      "name": "border_effect",
+      "desc": "边框特效",
+      "type": "effect",
+      "setting": {
+        "role": "border_effect",
+        "type": "简约边框",
+        "params": []
+      }
+    },
+    {
+      "name": "gold_effect",
+      "desc": "金色特效",
+      "type": "effect",
+      "setting": {
+        "role": "gold_effect",
+        "type": "金粉聚拢",
+        "params": []
+      }
+    },
+    {
+      "name": "voice",
+      "desc": "配音",
+      "type": "audio",
+      "setting": {
+        "volume_db": 12.0,
+        "speaker": "02.晓晓 女声",
+        "speech_rate": -5,
+        "pitch": 2,
+        "retry_count": 3,
+        "request_interval": 0.6
+      }
+    },
+    {
+      "name": "bgm",
+      "desc": "背景音乐",
+      "type": "audio",
+      "setting": {
+        "volume_db": -8.0,
+        "selection": "random"
+      }
+    },
+    {
+      "name": "copywriting",
+      "desc": "文案字幕",
+      "type": "text",
+      "setting": {
+        "font": "新青年体",
+        "intro": {
+          "type": "逐字显影",
+          "duration": 0.8
+        },
+        "size": 28.0,
+        "color": "#ffeb9e",
+        "border": {
+          "color": "#5c1a08",
+          "alpha": 0.95,
+          "width": 38.0
+        },
+        "bold": true,
+        "align": 1,
+        "transform_y": -400.0,
+        "auto_wrapping": true,
+        "max_line_width": 0.8
+      }
+    }
+  ]
+}

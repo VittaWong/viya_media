@@ -1,0 +1,49 @@
+<el-dialog
+  :title="isEdit ? '编辑图片提示词' : '新增图片提示词'"
+  :visible.sync="dialogVisible"
+  :close-on-click-modal="false"
+  append-to-body
+  :width="showRecordFields ? '820px' : '720px'"
+  @open="onOpen"
+>
+  <div class="viya-page-file" title="image/image-prompt-dialog.html">image/image-prompt-dialog.html</div>
+  <el-form label-width="90px">
+    <template v-if="showRecordFields">
+      <el-form-item label="标题">
+        <el-input v-model="form.title" placeholder="小红书标题"></el-input>
+      </el-form-item>
+      <el-form-item label="商品名">
+        <el-input v-model="form.product_name" placeholder="素材/商品名"></el-input>
+      </el-form-item>
+      <el-form-item label="关键词">
+        <el-input v-model="form.keyword" placeholder="逗号分隔，例如：水墨边框，古风底图"></el-input>
+      </el-form-item>
+      <el-form-item label="标签">
+        <el-input v-model="form.tag" placeholder="空格分隔，例如：#古风底图 #水墨竹"></el-input>
+      </el-form-item>
+      <el-form-item label="正文">
+        <el-input
+          v-model="form.content"
+          type="textarea"
+          :autosize="{ minRows: 3, maxRows: 8 }"
+          placeholder="小红书笔记正文"
+        ></el-input>
+      </el-form-item>
+      <el-form-item label="源文件路径">
+        <el-input v-model="form.source_path" placeholder="参考图绝对路径"></el-input>
+      </el-form-item>
+    </template>
+    <el-form-item label="图片提示词">
+      <el-input
+        v-model="form.prompt"
+        type="textarea"
+        :autosize="{ minRows: showRecordFields ? 6 : 8, maxRows: 18 }"
+        placeholder="输入图片提示词"
+      ></el-input>
+    </el-form-item>
+  </el-form>
+  <div slot="footer">
+    <el-button @click="dialogVisible = false">取消</el-button>
+    <el-button type="primary" @click="save">保存</el-button>
+  </div>
+</el-dialog>

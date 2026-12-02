@@ -1,0 +1,596 @@
+<div class="qr-parser">
+  <div class="qr-parser-head">
+    <h3>二维码解析</h3>
+    <p>把含二维码的图片拖到下方，或点击选择、粘贴截图。图片只在本地解析，读出其中的链接。</p>
+  </div>
+  <div class="qr-drop" :class="{ 'is-over': dragging, 'is-busy': parsing }" @dragenter.prevent="onDragEnter"
+    @dragover.prevent="onDragOver" @dragleave.prevent="onDragLeave" @drop.prevent="onDrop" @click="pickFiles">
+    <i class="el-icon-upload"></i>
+    <div class="qr-drop-title">{{ parsing ? status : '拖拽图片到这里' }}</div>
+    <div class="qr-drop-sub">支持 PNG、JPEG、WebP、GIF、BMP，可一次放入多张</div>
+    <input ref="fileInput" class="qr-file" type="file" accept="image/*" multiple @click.stop @change="onPick">
+  </div>
+  <p v-if="loadError" class="qr-error">{{ loadError }}</p>
+  <div class="qr-parser-bar" v-if="results.length">
+    <span>{{ parsing ? status : ('已解析 ' + results.length + ' 张') }}</span>
+    <el-button size="mini" @click="clearAll">清空</el-button>
+  </div>
+  <div class="qr-results" v-if="results.length">
+    <div v-for="item in results" :key="item.id" class="qr-card">
+      <img v-if="item.preview" class="qr-thumb" :src="item.preview" alt="">
+      <div class="qr-card-body">
+        <div class="qr-name">{{ item.name }}</div>
+        <div v-if="item.error" class="qr-error">{{ item.error }}</div>
+        <template v-else>
+          <div v-for="(url, ui) in item.urls" :key="item.id + '-u' + ui" class="qr-url-row">
+            <p style="word-break: break-all;">{{ url }}</p>
+            <el-button size="mini" @click="copyText(url)">复制</el-button>
+          </div>
+          <div v-if="!item.urls.length" class="qr-extra">未解析到链接</div>
+          <div v-for="(text, ti) in item.extras" :key="item.id + '-t' + ti" class="qr-extra">
+            <div class="qr-text">{{ text }}</div>
+            <el-button size="mini" @click="copyText(text)">复制内容</el-button>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  var qrSeq = 1;
+
+  function qrNextId() {
+    qrSeq += 1;
+    return 'qr-' + qrSeq;
+  }
+
+  function qrNextFrame() {
+    return new Promise(function (resolve) {
+      setTimeout(resolve, 16);
+    });
+  }
+
+  function qrIsImage(file) {
+    var type = (file && file.type) || '';
+    if (type.indexOf('image/') === 0) return true;
+    var name = (file && file.name) || '';
+    return /\.(png|jpe?g|gif|webp|bmp)$/i.test(name);
+  }
+
+  function qrCollectUrls(text) {
+    var urls = [];
+    function push(raw) {
+      var url = String(raw || '').trim().replace(/[),.;，。、]+$/g, '');
+      if (!url || urls.indexOf(url) >= 0) return;
+      if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(url)) return;
+      urls.push(url);
+    }
+    var source = String(text || '');
+    var trimmed = source.trim();
+    if (/^[a-z][a-z0-9+.-]*:\/\/\S+$/i.test(trimmed)) push(trimmed);
+    var re = /https?:\/\/[^\s<>"'`]+/gi;
+    var match;
+    while ((match = re.exec(source))) push(match[0]);
+    return urls;
+  }
+
+  var qrJsPromise = null;
+  function qrLoadJsQR() {
+    if (typeof window.jsQR === 'function') return Promise.resolve(window.jsQR);
+    if (qrJsPromise) return qrJsPromise;
+    qrJsPromise = new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = 'js/vendor/jsQR.js?v=1.4.0';
+      script.onload = function () {
+        if (typeof window.jsQR === 'function') resolve(window.jsQR);
+        else reject(new Error('二维码解析库加载失败'));
+      };
+      script.onerror = function () {
+        qrJsPromise = null;
+        script.remove();
+        reject(new Error('二维码解析库加载失败'));
+      };
+      document.head.appendChild(script);
+    });
+    return qrJsPromise;
+  }
+
+  function qrDetectBarcodes(img) {
+    if (typeof window.BarcodeDetector !== 'function') return Promise.resolve([]);
+    var detector;
+    try {
+      detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+    } catch (e) {
+      return Promise.resolve([]);
+    }
+    return detector.detect(img).then(function (codes) {
+      var out = [];
+      (codes || []).forEach(function (code) {
+        var value = code && code.rawValue ? String(code.rawValue) : '';
+        if (value && out.indexOf(value) < 0) out.push(value);
+      });
+      return out;
+    }).catch(function () {
+      return [];
+    });
+  }
+
+  function qrScanDrawn(img, sx, sy, sw, sh, dw, dh) {
+    if (typeof window.jsQR !== 'function') return '';
+    dw = Math.max(1, Math.round(dw));
+    dh = Math.max(1, Math.round(dh));
+    sw = Math.max(1, sw);
+    sh = Math.max(1, sh);
+    var canvas = document.createElement('canvas');
+    canvas.width = dw;
+    canvas.height = dh;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return '';
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh);
+    var imageData;
+    try {
+      imageData = ctx.getImageData(0, 0, dw, dh);
+    } catch (e) {
+      return '';
+    }
+    var code = window.jsQR(imageData.data, dw, dh, { inversionAttempts: 'attemptBoth' });
+    return (code && code.data) || '';
+  }
+
+  function qrScanTiles(img) {
+    var w = img.naturalWidth;
+    var h = img.naturalHeight;
+    var boxes = [
+      [0, 0, w * 0.65, h * 0.65],
+      [w * 0.35, 0, w * 0.65, h * 0.65],
+      [0, h * 0.35, w * 0.65, h * 0.65],
+      [w * 0.35, h * 0.35, w * 0.65, h * 0.65],
+      [w * 0.18, h * 0.18, w * 0.64, h * 0.64]
+    ];
+    var index = 0;
+    function step() {
+      if (index >= boxes.length) return Promise.resolve('');
+      var box = boxes[index];
+      index += 1;
+      var bw = box[2];
+      var bh = box[3];
+      if (bw < 40 || bh < 40) return step();
+      var scale = Math.min(1, 1100 / Math.max(bw, bh));
+      return qrNextFrame().then(function () {
+        var text = qrScanDrawn(img, box[0], box[1], bw, bh, bw * scale, bh * scale);
+        if (text) return text;
+        return step();
+      });
+    }
+    return step();
+  }
+
+  function qrScanScales(img) {
+    var w = img.naturalWidth;
+    var h = img.naturalHeight;
+    if (!w || !h) return Promise.resolve('');
+    var longSide = Math.max(w, h);
+    var maxSides = [1400, 900, 2000, longSide];
+    var seen = {};
+    var index = 0;
+    function step() {
+      if (index >= maxSides.length) {
+        if (longSide < 480) return Promise.resolve('');
+        return qrScanTiles(img);
+      }
+      var maxSide = maxSides[index];
+      index += 1;
+      var scale = Math.min(1, maxSide / longSide);
+      var tw = Math.max(1, Math.round(w * scale));
+      var th = Math.max(1, Math.round(h * scale));
+      var key = tw + 'x' + th;
+      if (seen[key]) return step();
+      seen[key] = true;
+      return qrNextFrame().then(function () {
+        var text = qrScanDrawn(img, 0, 0, w, h, tw, th);
+        if (text) return text;
+        return step();
+      });
+    }
+    return step();
+  }
+
+  function qrDecode(img) {
+    return qrDetectBarcodes(img).then(function (found) {
+      if (found.length) return found;
+      if (typeof window.jsQR !== 'function') return [];
+      return qrScanScales(img).then(function (text) {
+        return text ? [text] : [];
+      });
+    });
+  }
+
+  function qrLoadImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        resolve({ img: img, url: url });
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error('无法读取图片'));
+      };
+      img.src = url;
+    });
+  }
+
+  function qrBuildItem(file, preview, payloads) {
+    var urls = [];
+    var extras = [];
+    (payloads || []).forEach(function (text) {
+      var found = qrCollectUrls(text);
+      found.forEach(function (url) {
+        if (urls.indexOf(url) < 0) urls.push(url);
+      });
+      var trimmed = String(text || '').trim();
+      if (!found.length || found.length !== 1 || found[0] !== trimmed) extras.push(text);
+    });
+    return {
+      id: qrNextId(),
+      name: (file && file.name) || '粘贴的图片',
+      preview: preview || '',
+      urls: urls,
+      extras: extras,
+      error: payloads && payloads.length ? '' : '未识别到二维码'
+    };
+  }
+
+  Vue.component('qr-parser', {
+    template: ViyaTemplates.get('tool/qr-parser'),
+    data: function () {
+      return {
+        dragging: false,
+        dragDepth: 0,
+        picking: false,
+        parsing: false,
+        status: '',
+        loadError: '',
+        results: [],
+        parseToken: 0
+      };
+    },
+    methods: {
+      pickFiles: function () {
+        var input = this.$refs.fileInput;
+        if (!input || this.picking) return;
+        this.picking = true;
+        input.click();
+        var self = this;
+        setTimeout(function () {
+          self.picking = false;
+        }, 400);
+      },
+      onPick: function (event) {
+        var input = event.target;
+        this.parseFiles(input.files);
+        input.value = '';
+      },
+      onDragEnter: function () {
+        this.dragDepth += 1;
+        this.dragging = true;
+      },
+      onDragOver: function () {
+        this.dragging = true;
+      },
+      onDragLeave: function () {
+        this.dragDepth = Math.max(0, this.dragDepth - 1);
+        if (this.dragDepth === 0) this.dragging = false;
+      },
+      onDrop: function (event) {
+        this.dragDepth = 0;
+        this.dragging = false;
+        var files = event.dataTransfer && event.dataTransfer.files;
+        this.parseFiles(files);
+      },
+      onPaste: function (event) {
+        var items = event.clipboardData && event.clipboardData.items;
+        if (!items || !items.length) return;
+        var files = [];
+        var i;
+        for (i = 0; i < items.length; i++) {
+          if (items[i].kind === 'file' && (items[i].type || '').indexOf('image/') === 0) {
+            var file = items[i].getAsFile();
+            if (file) files.push(file);
+          }
+        }
+        if (!files.length) return;
+        event.preventDefault();
+        this.parseFiles(files);
+      },
+      copyText: function (text) {
+        var self = this;
+        function ok() {
+          self.$message.success('已复制');
+        }
+        function fallback() {
+          var area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', 'readonly');
+          area.style.position = 'fixed';
+          area.style.left = '-9999px';
+          document.body.appendChild(area);
+          area.select();
+          var copied = false;
+          try {
+            copied = document.execCommand('copy');
+          } catch (e) {
+            copied = false;
+          }
+          document.body.removeChild(area);
+          if (copied) ok();
+          else self.$message.warning('复制失败，请手动选择链接');
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok).catch(fallback);
+        } else {
+          fallback();
+        }
+      },
+      clearAll: function () {
+        this.parseToken += 1;
+        this.results.forEach(function (item) {
+          if (item.preview) URL.revokeObjectURL(item.preview);
+        });
+        this.results = [];
+        this.parsing = false;
+        this.status = '';
+        this.dragging = false;
+        this.dragDepth = 0;
+      },
+      parseFiles: function (fileList) {
+        var self = this;
+        var files = [];
+        var i;
+        for (i = 0; i < (fileList ? fileList.length : 0); i++) files.push(fileList[i]);
+        if (!files.length) return;
+        var token = this.parseToken + 1;
+        this.parseToken = token;
+        this.parsing = true;
+        this.loadError = '';
+        var chain = qrLoadJsQR().catch(function (err) {
+          if (typeof window.BarcodeDetector === 'function') return null;
+          throw err;
+        });
+        files.forEach(function (file, index) {
+          chain = chain.then(function () {
+            if (token !== self.parseToken) return null;
+            self.status = '正在解析 ' + (index + 1) + ' / ' + files.length + '…';
+            return self.parseOne(file, token);
+          });
+        });
+        chain.then(function () {
+          if (token !== self.parseToken) return;
+          self.parsing = false;
+          self.status = '';
+        }).catch(function (err) {
+          if (token !== self.parseToken) return;
+          self.parsing = false;
+          self.status = '';
+          self.loadError = (err && err.message) || '解析失败';
+        });
+      },
+      parseOne: function (file, token) {
+        var self = this;
+        if (!qrIsImage(file)) {
+          if (token === self.parseToken) {
+            self.results.push({
+              id: qrNextId(),
+              name: (file && file.name) || '文件',
+              preview: '',
+              urls: [],
+              extras: [],
+              error: '请放入图片文件'
+            });
+          }
+          return Promise.resolve();
+        }
+        return qrLoadImage(file).then(function (loaded) {
+          return qrDecode(loaded.img).then(function (payloads) {
+            if (token !== self.parseToken) {
+              URL.revokeObjectURL(loaded.url);
+              return;
+            }
+            var item = qrBuildItem(file, loaded.url, payloads);
+            if (!payloads.length && typeof window.jsQR !== 'function' && typeof window.BarcodeDetector !== 'function') {
+              item.error = '二维码解析库未加载';
+            }
+            self.results.push(item);
+          }).catch(function (err) {
+            URL.revokeObjectURL(loaded.url);
+            throw err;
+          });
+        }).catch(function (err) {
+          if (token !== self.parseToken) return;
+          self.results.push({
+            id: qrNextId(),
+            name: (file && file.name) || '图片',
+            preview: '',
+            urls: [],
+            extras: [],
+            error: (err && err.message) || '无法读取图片'
+          });
+        });
+      }
+    },
+    created: function () {
+      this.$store.dispatch('workspace/switchWorkspace', 'qrParser');
+      var self = this;
+      qrLoadJsQR().catch(function () {
+        if (typeof window.BarcodeDetector !== 'function') {
+          self.loadError = '二维码解析库加载失败';
+        }
+      });
+    },
+    mounted: function () {
+      this._onPaste = this.onPaste.bind(this);
+      window.addEventListener('paste', this._onPaste);
+    },
+    beforeDestroy: function () {
+      window.removeEventListener('paste', this._onPaste);
+      this.clearAll();
+    }
+  });
+</script>
+<style>
+  .qr-parser {
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    padding: 16px 18px 18px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .qr-parser-head {
+    flex-shrink: 0;
+  }
+
+  .qr-parser-head h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .qr-parser-head p {
+    margin: 0 0 14px;
+    color: #606266;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .qr-drop {
+    flex-shrink: 0;
+    min-height: 168px;
+    border: 1px dashed #c0c4cc;
+    border-radius: 10px;
+    background: #fafbfd;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #606266;
+    transition: border-color .15s ease, background .15s ease;
+  }
+
+  .qr-drop.is-over,
+  .qr-drop:hover {
+    border-color: #5b8cff;
+    background: #f3f7ff;
+  }
+
+  .qr-drop.is-busy {
+    cursor: progress;
+  }
+
+  .qr-drop .el-icon-upload {
+    font-size: 40px;
+    color: #8ea0c0;
+    margin-bottom: 6px;
+  }
+
+  .qr-drop-title {
+    font-size: 15px;
+    color: #303133;
+  }
+
+  .qr-drop-sub {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #909399;
+  }
+
+  .qr-file {
+    display: none;
+  }
+
+  .qr-parser-bar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    color: #606266;
+    font-size: 13px;
+  }
+
+  .qr-results {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    margin-top: 10px;
+  }
+
+  .qr-card {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+
+  .qr-thumb {
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+    background: #f5f7fb;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .qr-card-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .qr-name {
+    font-size: 13px;
+    color: #303133;
+    word-break: break-all;
+  }
+
+  .qr-url-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .qr-url {
+    flex: 1;
+    min-width: 0;
+    color: #3a6ff0;
+    font-size: 14px;
+    line-height: 1.5;
+    word-break: break-all;
+  }
+
+  .qr-extra {
+    margin-top: 8px;
+    color: #606266;
+    font-size: 13px;
+  }
+
+  .qr-text {
+    margin-bottom: 6px;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .qr-error {
+    margin-top: 8px;
+    color: #f56c6c;
+    font-size: 13px;
+  }
+</style>

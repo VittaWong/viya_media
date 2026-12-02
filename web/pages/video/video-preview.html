@@ -1,0 +1,103 @@
+<div class="video-preview-canvas" :style="canvasStyle">
+  <div class="viya-page-file" title="video/video-preview.html">video/video-preview.html</div>
+  <div
+    v-if="maskEnabled"
+    class="video-preview-mask"
+    :style="{ opacity: maskOpacity / 100 }"
+  ></div>
+  <div
+    v-for="item in imageLayers"
+    :key="'img-' + item.idx"
+    class="video-preview-image"
+    :style="imageLayerStyle(item.layer)"
+  >
+    <img :src="layerMediaUrl(item.layer)" alt="" />
+  </div>
+  <div
+    v-for="item in textLayers"
+    :key="'txt-' + item.idx"
+    class="video-preview-text"
+    :style="textLayerStyle(item.layer)"
+  >{{ displayText(item.layer) }}</div>
+  <div v-if="!layers.length" class="video-preview-empty">{{ emptyText }}</div>
+</div>
+
+<script>
+Vue.component('video-preview', {
+  template: ViyaTemplates.get('video/video-preview'),
+  props: {
+    canvasStyle: { type: Object, required: true },
+    imageLayers: { type: Array, default: function () { return []; } },
+    textLayers: { type: Array, default: function () { return []; } },
+    layers: { type: Array, default: function () { return []; } },
+    imageLayerStyle: { type: Function, required: true },
+    textLayerStyle: { type: Function, required: true },
+    layerMediaUrl: { type: Function, required: true },
+    displayText: { type: Function, required: true },
+    emptyText: { type: String, default: '预览区' },
+    maskEnabled: { type: Boolean, default: false },
+    maskOpacity: { type: Number, default: 0 }
+  }
+});
+</script>
+
+<style>
+.video-preview-canvas {
+  position: relative;
+  flex: none;
+  max-width: 100%;
+  max-height: 250px;
+  border: 1px solid #637083;
+  border-radius: 4px;
+  background: #343a46;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.video-preview-mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: #000;
+  pointer-events: none;
+  z-index: 1;
+}
+.video-preview-image {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.video-preview-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.video-preview-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  padding: 0 8px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  line-height: 1.25;
+  pointer-events: none;
+}
+.video-preview-empty {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  font-size: 13px;
+  z-index: 0;
+}
+</style>

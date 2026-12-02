@@ -1,0 +1,1655 @@
+<div class="workspace-layout" v-loading="booting || restarting"
+  :element-loading-text="restarting ? '正在重启 Python…' : '初始化中…'">
+  <div class="workspace-top" v-if="!isHome">
+    <div class="workspace-top-back">
+      <el-tooltip content="返回首页" placement="bottom">
+        <el-button icon="el-icon-arrow-left" @click="goHome"></el-button>
+      </el-tooltip>
+    </div>
+    <div class="workspace-top-main">
+      <video-draft-toolbar v-if="workspace === 'videoDraft'"></video-draft-toolbar>
+      <video-toolbar v-else-if="workspace === 'video'"></video-toolbar>
+      <video-ai-toolbar v-else-if="workspace === 'videoAI'"></video-ai-toolbar>
+      <image-toolbar v-else-if="workspace === 'image' || workspace === 'imageMaterial' || workspace === 'imageDraftPrompt'"></image-toolbar>
+      <music-toolbar v-else-if="workspace === 'music'"></music-toolbar>
+      <article-toolbar v-else-if="workspace === 'article'"></article-toolbar>
+      <div v-else-if="toolTitle" class="app-toolbar">工具 / {{ toolTitle }}</div>
+      <setting-toolbar v-else></setting-toolbar>
+    </div>
+    <div class="workspace-top-reload">
+      <el-tooltip content="重启 Python 服务" placement="bottom">
+        <el-button icon="el-icon-refresh" :loading="restarting" @click="restartPython"></el-button>
+      </el-tooltip>
+    </div>
+  </div>
+  <div class="workspace-home-reload" v-if="isHome">
+    <el-tooltip content="重启 Python 服务" placement="bottom">
+      <el-button icon="el-icon-refresh" :loading="restarting" @click="restartPython"></el-button>
+    </el-tooltip>
+  </div>
+  <div class="workspace-body" :class="{ 'has-top': !isHome }">
+    <!-- 始终渲染子路由；booting 仅显示 loading 遮罩，避免卡死空白 -->
+    <router-view></router-view>
+  </div>
+</div>
+
+<script data-viya-store="action.js">
+/* global ELEMENT, ViyaApi, ViyaStoreModules */
+(function (global) {
+  var api = global.ViyaApi;
+  global.ViyaStoreModules = global.ViyaStoreModules || {};
+  global.ViyaStoreModules.action = {
+    namespaced: true,
+    state: {
+      currentActionId: '',
+      kind: '',
+      running: false,
+      progress: 0,
+      message: '',
+      error: '',
+      outputs: [],
+      notifiedActionId: '',
+      pollTimer: null
+    },
+    mutations: {
+      SET_ACTION: function (state, actionData) {
+        if (!actionData) {
+          state.currentActionId = '';
+          state.kind = '';
+          state.running = false;
+          state.progress = 0;
+          state.message = '';
+          state.error = '';
+          state.outputs = [];
+          return;
+        }
+        state.currentActionId = actionData.id || state.currentActionId;
+        state.kind = actionData.kind || state.kind;
+        state.progress = actionData.progress || 0;
+        state.message = actionData.message || '';
+        state.error = actionData.error || '';
+        state.outputs = actionData.outputs || [];
+        state.running = ['pending', 'running'].indexOf(actionData.status) >= 0;
+      },
+      SET_TIMER: function (state, timer) {
+        state.pollTimer = timer;
+      },
+      SET_NOTIFIED_ACTION: function (state, jobId) {
+        state.notifiedActionId = jobId || '';
+      }
+    },
+    actions: {
+      clearPoll: function (ctx) {
+        if (ctx.state.pollTimer) {
+          clearInterval(ctx.state.pollTimer);
+          ctx.commit('SET_TIMER', null);
+        }
+      },
+      poll: function (ctx) {
+        if (!ctx.state.currentActionId) return Promise.resolve();
+        return api
+          .getAction(ctx.state.currentActionId)
+          .then(function (res) {
+            var actionData = res.data;
+            ctx.commit('SET_ACTION', actionData);
+            ctx.commit('workspace/SET_STATUS', actionData.message || actionData.status, { root: true });
+            if (['pending', 'running'].indexOf(actionData.status) < 0) {
+              ctx.dispatch('clearPoll');
+              var shouldNotify = ctx.state.notifiedActionId !== actionData.id;
+              if (shouldNotify) ctx.commit('SET_NOTIFIED_ACTION', actionData.id);
+              if (shouldNotify && actionData.status === 'failed') {
+                var failureText = actionData.error || actionData.message || '任务执行失败';
+                if (global.ELEMENT && global.ELEMENT.Notification) {
+                  global.ELEMENT.Notification({
+                    title: '任务失败',
+                    type: 'error',
+                    message: failureText,
+                    duration: 0,
+                    showClose: true
+                  });
+                } else if (global.ELEMENT && global.ELEMENT.Message) {
+                  global.ELEMENT.Message({
+                    type: 'error',
+                    message: failureText,
+                    duration: 0,
+                    showClose: true
+                  });
+                }
+              }
+              if (shouldNotify && actionData.status === 'success' && actionData.kind === 'draft') {
+                var draftPaths = actionData.outputs || [];
+                var successText = '剪映草稿生成成功，共 ' + draftPaths.length + ' 个';
+                if (draftPaths.length) successText += '\n保存路径：\n' + draftPaths.join('\n');
+                if (global.ELEMENT && global.ELEMENT.Notification) {
+                  global.ELEMENT.Notification({
+                    title: '生成成功',
+                    type: 'success',
+                    message: successText,
+                    duration: 0,
+                    showClose: true
+                  });
+                } else if (global.ELEMENT && global.ELEMENT.Message) {
+                  global.ELEMENT.Message({
+                    type: 'success',
+                    message: successText,
+                    duration: 10000,
+                    showClose: true
+                  });
+                }
+              }
+              if (actionData.status === 'success' && actionData.kind === 'draft') {
+                ctx.dispatch('draft_setting/loadSequence', null, { root: true });
+              }
+              if (actionData.status === 'success' && actionData.kind === 'music') {
+                ctx.dispatch('material/load', '歌曲素材', { root: true });
+              }
+            }
+          })
+          .catch(function (e) {
+            ctx.dispatch('clearPoll');
+            var pollError = (e && e.message) || '无法获取任务状态';
+            ctx.commit('SET_ACTION', {
+              id: ctx.state.currentActionId,
+              kind: ctx.state.kind,
+              status: 'failed',
+              message: pollError,
+              error: pollError,
+              progress: ctx.state.progress,
+              outputs: []
+            });
+            ctx.commit('workspace/SET_STATUS', pollError, { root: true });
+            if (global.ELEMENT && global.ELEMENT.Notification) {
+              global.ELEMENT.Notification({
+                title: '任务状态获取失败',
+                type: 'error',
+                message: pollError,
+                duration: 0,
+                showClose: true
+              });
+            } else if (global.ELEMENT && global.ELEMENT.Message) {
+              global.ELEMENT.Message({
+                type: 'error',
+                message: pollError,
+                duration: 0,
+                showClose: true
+              });
+            }
+          });
+      },
+      startPolling: function (ctx) {
+        ctx.dispatch('clearPoll');
+        var timer = setInterval(function () {
+          ctx.dispatch('poll');
+        }, 1000);
+        ctx.commit('SET_TIMER', timer);
+        ctx.dispatch('poll');
+      },
+      startVideo: function (ctx) {
+        var selection = ctx.rootGetters['material/videoSelection'];
+        var setting = ctx.rootState.video_setting.setting;
+        return api.startVideoAction({ selection: selection, setting: setting }).then(function (res) {
+          ctx.commit('SET_ACTION', res.data);
+          ctx.commit('workspace/SET_STATUS', res.message || '视频合成已启动', { root: true });
+          ctx.dispatch('startPolling');
+          return res.data;
+        });
+      },
+      startDraft: function (ctx) {
+        var currentSelection = ctx.rootGetters['material/videoSelection'];
+        // AI 视频工作台使用独立的剪辑规则配置，其他工作台使用剪映草稿配置
+        var isVideoAi = ctx.rootState.workspace.current === 'videoAI';
+        var selection;
+        var setting;
+        if (isVideoAi) {
+          // 主轨固定使用 tmp/content_video_ai_output/{id}/video/N.mp4，由后端按文案段落解析
+          var aiIds = (ctx.rootState.videoAi.selectedIds || []).slice();
+          if (!aiIds.length) {
+            return Promise.reject(new Error('请先勾选要生成剪映草稿的文案'));
+          }
+          selection = {
+            scripts: aiIds.map(function (id) {
+              return 'db://content_video_ai/' + id;
+            }),
+            videos: [],
+            images: [],
+            draft_images: [],
+            bgms: (currentSelection.bgms || []).slice()
+          };
+          setting = ctx.rootState.videoAi.rule || { template: 'sequence' };
+        } else {
+          var ruleState = ctx.rootState.draft_setting;
+          var draftType = (ruleState.setting || {}).material_type || 'image';
+          selection = {
+            scripts: (currentSelection.scripts || []).slice(),
+            videos: draftType === 'video' ? (currentSelection.videos || []).slice() : [],
+            images: [],
+            draft_images: draftType === 'image' ? (currentSelection.draft_images || []).slice() : [],
+            bgms: (currentSelection.bgms || []).slice()
+          };
+          setting = ruleState.setting || { template: 'sequence' };
+        }
+        return api
+          .startDraftAction({ selection: selection, setting: setting })
+          .then(function (res) {
+            if (!res || !res.data) {
+              throw new Error((res && res.message) || '剪映草稿任务启动失败');
+            }
+            ctx.commit('SET_ACTION', res.data);
+            ctx.commit(
+              'workspace/SET_STATUS',
+              res.message || '剪映草稿任务已启动',
+              { root: true }
+            );
+            ctx.dispatch('startPolling');
+            return res.data;
+          });
+      },
+      startImage: function (ctx) {
+        var selection = ctx.rootGetters['material/imageSelection'];
+        var setting = ctx.rootState.image_setting.setting;
+        return api.startImageAction({ selection: selection, setting: setting }).then(function (res) {
+          ctx.commit('SET_ACTION', res.data);
+          ctx.commit('workspace/SET_STATUS', res.message || '批量作图已启动', { root: true });
+          ctx.dispatch('startPolling');
+          return res.data;
+        });
+      },
+      startMusic: function (ctx, payload) {
+        return api.startMusicAction(payload).then(function (res) {
+          ctx.commit('SET_ACTION', res.data);
+          ctx.commit('workspace/SET_STATUS', res.message || '音乐生成已启动', { root: true });
+          ctx.dispatch('startPolling');
+          return res.data;
+        });
+      },
+      stop: function (ctx) {
+        if (!ctx.state.currentActionId) return Promise.resolve();
+        return api.cancelAction(ctx.state.currentActionId).then(function () {
+          ctx.commit('workspace/SET_STATUS', '正在取消…', { root: true });
+          return ctx.dispatch('poll');
+        });
+      }
+    }
+  };
+})(window);
+</script>
+
+<script data-viya-store="material.js">
+/* global ViyaApi, ViyaStoreModules, Vue, ViyaTemplates */
+(function (global) {
+  var api = global.ViyaApi;
+  var materialRequestSequence = 0;
+  var materialInFlight = {};
+
+  function materialRowKey(item, category) {
+    if (!item) return '';
+    if (
+      category === '文案素材' ||
+      category === '歌词素材' ||
+      category === '视频素材' ||
+      category === '音乐素材' ||
+      category === '歌曲素材' ||
+      category === '图片素材' ||
+      category === '文章素材'
+    ) {
+      return item.id;
+    }
+    // 视频图片素材直接扫描目录取用，以文件路径为键
+    return item.path;
+  }
+
+  function listMaterialsByCategory(category) {
+    if (category === '文案素材') return api.listScripts();
+    if (category === '文章素材') return api.listArticle();
+    if (category === '视频素材') return api.listVideos();
+    if (category === '音乐素材') return api.listMusic();
+    if (category === '歌曲素材') return api.listAudio();
+    if (category === '图片素材') return api.listImages();
+    if (category === '视频图片素材') return api.listVideoImages();
+    if (category === '歌词素材') return api.listMusicTexts();
+    return Promise.reject(new Error('未知素材分类: ' + category));
+  }
+
+  function materialSelectedKey(category) {
+    if (category === '文案素材') return 'scripts';
+    if (category === '视频素材') return 'videos';
+    if (category === '音乐素材') return 'bgms';
+    if (category === '歌曲素材') return 'songs';
+    if (category === '图片素材') return 'images';
+    if (category === '视频图片素材') return 'draft_images';
+    if (category === '文章素材') return 'article';
+    if (category === '歌词素材') return 'musicTexts';
+    return '';
+  }
+
+  global.ViyaStoreModules = global.ViyaStoreModules || {};
+  global.ViyaStoreModules.material = {
+    namespaced: true,
+    state: {
+      category: '文案素材',
+      items: [],
+      selected: {
+        scripts: [],
+        videos: [],
+        images: [],
+        draft_images: [],
+        article: [],
+        musicTexts: [],
+        bgms: [],
+        songs: []
+      },
+      counts: 0,
+      loading: false
+    },
+    getters: {
+      currentSelectionKeys: function (state) {
+        var key = materialSelectedKey(state.category);
+        return key ? state.selected[key] : [];
+      },
+      videoSelection: function (state) {
+        return {
+          scripts: state.selected.scripts,
+          videos: state.selected.videos,
+          images: [],
+          draft_images: state.selected.draft_images,
+          bgms: state.selected.bgms
+        };
+      },
+      imageSelection: function (state) {
+        return {
+          images: state.selected.images,
+          scripts: []
+        };
+      }
+    },
+    mutations: {
+      SET_CATEGORY: function (state, category) {
+        state.category = category;
+      },
+      SET_ITEMS: function (state, payload) {
+        state.items = payload.items || [];
+        state.counts = typeof payload.counts === 'number' ? payload.counts : state.items.length;
+        var existing = {};
+        state.items.forEach(function (item) {
+          var key = materialRowKey(item, state.category);
+          if (key != null && key !== '') existing[key] = true;
+        });
+        var selectedKey = materialSelectedKey(state.category);
+        if (!selectedKey) return;
+        var current = state.selected[selectedKey] || [];
+        var pruned = current.filter(function (path) {
+          return existing[path];
+        });
+        if (pruned.length !== current.length) {
+          state.selected[selectedKey] = pruned;
+        }
+      },
+      SET_LOADING: function (state, loading) {
+        state.loading = loading;
+      },
+      SET_SELECTED_FOR_CATEGORY: function (state, payload) {
+        var selectedKey = materialSelectedKey(payload.category);
+        if (!selectedKey) return;
+        state.selected[selectedKey] = payload.paths;
+      },
+      SELECT_ALL_CURRENT: function (state) {
+        var selectedKey = materialSelectedKey(state.category);
+        if (!selectedKey) return;
+        state.selected[selectedKey] = state.items.map(function (i) {
+          return materialRowKey(i, state.category);
+        });
+      },
+      CLEAR_CURRENT: function (state) {
+        var selectedKey = materialSelectedKey(state.category);
+        if (!selectedKey) return;
+        state.selected[selectedKey] = [];
+      }
+    },
+    actions: {
+      load: function (ctx, payload) {
+        var options =
+          payload && typeof payload === 'object'
+            ? payload
+            : { category: payload };
+        var cat = options.category || ctx.state.category;
+        var forceRefresh = options.forceRefresh === true;
+        var requestKey = cat;
+
+        ctx.commit('SET_CATEGORY', cat);
+        if (
+          !forceRefresh &&
+          materialInFlight[requestKey] &&
+          materialInFlight[requestKey].requestId === materialRequestSequence
+        ) {
+          return materialInFlight[requestKey].promise;
+        }
+
+        var requestId = ++materialRequestSequence;
+        ctx.commit('SET_LOADING', true);
+        var request = listMaterialsByCategory(cat)
+          .then(function (res) {
+            if (requestId !== materialRequestSequence || ctx.state.category !== cat) {
+              return res;
+            }
+            ctx.commit('SET_ITEMS', {
+              items: (res.data && res.data.list) || [],
+              counts: res.data && res.data.counts
+            });
+            ctx.commit('SET_LOADING', false);
+            return res;
+          })
+          .catch(function (e) {
+            if (requestId === materialRequestSequence) {
+              ctx.commit('SET_LOADING', false);
+            }
+            return Promise.reject(e);
+          });
+
+        if (!forceRefresh) {
+          materialInFlight[requestKey] = { requestId: requestId, promise: request };
+          function clearPending() {
+            var pending = materialInFlight[requestKey];
+            if (pending && pending.promise === request) {
+              delete materialInFlight[requestKey];
+            }
+          }
+          request.then(clearPending, clearPending);
+        }
+        return request;
+      }
+    }
+  };
+
+  function materialTableOptions(templateName) {
+    return {
+      template: ViyaTemplates.get(templateName),
+
+      data: function () {
+        return {
+          selectedRows: [],
+          scriptVisible: false,
+          editingScript: null,
+          batchScriptVisible: false,
+          batchEditingScripts: [],
+          continueAdd: false,
+          musicVisible: false,
+          copyVisible: false,
+          importingScripts: false,
+          importingMusicTexts: false,
+          musicTextVisible: false,
+          editingMusicText: null,
+          articleVisible: false,
+          editingArticle: null,
+          syncingSelection: false,
+          selectIdMin: '',
+          selectIdMax: '',
+          tableHeight: 240,
+          togglingEnabled: {},
+          togglingImageGenerated: {},
+          togglingCdnUploaded: {},
+          generatingArticleImages: false,
+          uploadingCdn: false,
+          articleDetailVisible: false,
+          articleDetailLoading: false,
+          articleDetailLoadingId: null,
+          articleDetail: { title: '', rendered_html: '' },
+          previewVisible: false,
+          previewLoading: false,
+          previewItems: [],
+          writeVisible: false,
+          writeLoading: false,
+          writeSubmitting: false,
+          writePersons: [],
+          writePersonId: null,
+          writeRefers: [],
+          writeSelectedRefers: [],
+          writeStreamItems: []
+        };
+      },
+      computed: {
+        category: function () {
+          return this.$store.state.material.category;
+        },
+        items: function () {
+          return this.$store.state.material.items;
+        },
+        counts: function () {
+          return this.$store.state.material.counts;
+        },
+        selected: function () {
+          return this.$store.state.material.selected;
+        },
+        loading: function () {
+          return this.$store.state.material.loading;
+        },
+        workspace: function () {
+          return this.$store.state.workspace.current;
+        },
+        currentSelectionKeys: function () {
+          return this.$store.getters['material/currentSelectionKeys'];
+        },
+        categoryLabel: function () {
+          if (this.category === '歌曲素材') return '音乐素材';
+          return this.category;
+        },
+        selectedMusicCount: function () {
+          if (this.category === '歌曲素材') return (this.selected.songs || []).length;
+          return (this.selected.bgms || []).length;
+        },
+        allSelected: function () {
+          return this.items.length > 0 && this.currentSelectionKeys.length >= this.items.length;
+        }
+      },
+      watch: {
+        items: function () {
+          var self = this;
+          this.$nextTick(function () {
+            self.syncTableSelection();
+          });
+        },
+        category: function () {
+          var self = this;
+          this.$nextTick(function () {
+            self.syncTableSelection();
+          });
+        },
+        articleDetailVisible: function (value) {
+          if (!value) this.destroyArticleDetailEditor();
+        },
+        previewVisible: function (value) {
+          if (!value) this.destroyPreviewEditors();
+        }
+      },
+      mounted: function () {
+        // 与 image/image-table-prompt.html 一致：表格高度 = 面板高度 - 工具栏 - 底栏
+        var self = this;
+        this._measureTable = function () {
+          var panel = self.$el;
+          if (!panel || !panel.clientHeight) return;
+          var toolbar = panel.querySelector('.material-toolbar');
+          var footer = panel.querySelector('.material-footer');
+          var used = (toolbar ? toolbar.offsetHeight : 0) + (footer ? footer.offsetHeight : 0);
+          var next = panel.clientHeight - used;
+          if (next < 120) next = 120;
+          if (self.tableHeight !== next) self.tableHeight = next;
+        };
+        this.$nextTick(this._measureTable);
+        var panelEl = this.$el;
+        if (typeof window.ResizeObserver !== 'undefined' && panelEl) {
+          this._tableResizeObserver = new ResizeObserver(this._measureTable);
+          this._tableResizeObserver.observe(panelEl);
+          var toolbarEl = panelEl.querySelector('.material-toolbar');
+          var footerEl = panelEl.querySelector('.material-footer');
+          if (toolbarEl) this._tableResizeObserver.observe(toolbarEl);
+          if (footerEl) this._tableResizeObserver.observe(footerEl);
+        } else {
+          window.addEventListener('resize', this._measureTable);
+        }
+      },
+      beforeDestroy: function () {
+        this.destroyArticleDetailEditor();
+        this.destroyPreviewEditors();
+        if (this._tableResizeObserver) {
+          this._tableResizeObserver.disconnect();
+          this._tableResizeObserver = null;
+        }
+        if (this._measureTable) {
+          window.removeEventListener('resize', this._measureTable);
+        }
+      },
+      methods: {
+        rowKey: function (row) {
+          if (
+            this.category === '文案素材' ||
+            this.category === '歌词素材' ||
+            this.category === '视频素材' ||
+            this.category === '音乐素材' ||
+            this.category === '歌曲素材' ||
+            this.category === '图片素材' ||
+            this.category === '文章素材'
+          ) {
+            return row && row.id;
+          }
+          // 视频图片素材不入库，直接使用文件路径
+          return row && row.path;
+        },
+        reload: function () {
+          return this.$store.dispatch('material/load', {
+            category: this.category,
+            forceRefresh: true
+          });
+        },
+        openArticleDetail: function (row) {
+          var self = this;
+          if (!row || row.id == null) return;
+          this.articleDetailVisible = true;
+          this.articleDetailLoading = true;
+          this.articleDetailLoadingId = row.id;
+          this.articleDetail = { title: row.title || '', rendered_html: '' };
+          api.getArticle(row.id)
+            .then(function (res) {
+              var data = (res && res.data) || {};
+              self.articleDetail = {
+                title: data.title || row.title || '',
+                rendered_html: data.rendered_html || ''
+              };
+            })
+            .catch(function (error) {
+              if (error && error.message) self.$message.warning(error.message);
+            })
+            .finally(function () {
+              self.articleDetailLoading = false;
+              self.articleDetailLoadingId = null;
+            });
+        },
+        onArticleDetailOpened: function () {
+          var self = this;
+          var editor = this.$refs.articleDetailEditor;
+          if (!editor || !this.articleDetailVisible) return;
+          if (!window.CKEDITOR) {
+            window.ViyaLoadCKEditor().then(function () {
+              if (!self._isDestroyed && !self._isBeingDestroyed && self.articleDetailVisible) self.onArticleDetailOpened();
+            }).catch(function (error) { self.$message.error(error.message); });
+            return;
+          }
+          if (!this._articleDetailEditor) {
+            // 编辑区高度 = 弹窗正文容器高度 - 工具栏/边框占用，确保编辑器恰好铺满、不出外层滚动条
+            var height = editor.parentElement.clientHeight - 100;
+            this._articleDetailEditor = CKEDITOR.replace(editor, {
+              height: Math.max(300, height),
+              allowedContent: true
+            });
+            this._articleDetailEditor.on('instanceReady', function () {
+              self._articleDetailEditor.setData(self.articleDetail.rendered_html || '');
+            });
+          }
+        },
+        destroyArticleDetailEditor: function () {
+          if (this._articleDetailEditor) {
+            this._articleDetailEditor.destroy(true);
+            this._articleDetailEditor = null;
+          }
+          if (window.CKEDITOR) {
+            var staleEditor = CKEDITOR.instances['article-detail-editor'];
+            if (staleEditor) staleEditor.destroy(true);
+          }
+        },
+        openArticlePreview: function () {
+          if (!this.selectedRows.length) return;
+          this.previewArticles(this.selectedRows.slice());
+        },
+        openArticlePreviewRow: function (row) {
+          if (!row || row.id == null) return;
+          this.previewArticles([row]);
+        },
+        previewArticles: function (rows) {
+          var self = this;
+          this.previewVisible = true;
+          this.previewLoading = true;
+          this.previewItems = [];
+          Promise.all(rows.map(function (row) {
+            return api.getArticle(row.id)
+              .then(function (res) {
+                var data = (res && res.data) || {};
+                return {
+                  id: row.id,
+                  title: data.title || row.title || '',
+                  rendered_html: data.rendered_html || ''
+                };
+              })
+              .catch(function (error) {
+                if (error && error.message) self.$message.warning(error.message);
+                return { id: row.id, title: row.title || '', rendered_html: '' };
+              });
+          }))
+            .then(function (items) {
+              self.previewItems = items;
+              self.previewLoading = false;
+              self.$nextTick(self.createPreviewEditors);
+            });
+        },
+        createPreviewEditors: function () {
+          var self = this;
+          if (!this.previewVisible) return;
+          if (!window.CKEDITOR) {
+            window.ViyaLoadCKEditor().then(function () {
+              if (!self._isDestroyed && !self._isBeingDestroyed && self.previewVisible) self.createPreviewEditors();
+            }).catch(function (error) { self.$message.error(error.message); });
+            return;
+          }
+          this.destroyPreviewEditors();
+          this.previewItems.forEach(function (item) {
+            var refs = self.$refs['previewEditor_' + item.id];
+            var textarea = refs && refs[0];
+            if (!textarea) return;
+            var editor = CKEDITOR.replace(textarea, {
+              height: 420,
+              allowedContent: true
+            });
+            self._articlePreviewEditors.push(editor);
+            editor.on('instanceReady', function () {
+              editor.setData(item.rendered_html || '');
+            });
+          });
+        },
+        destroyPreviewEditors: function () {
+          var editors = this._articlePreviewEditors || [];
+          editors.forEach(function (editor) {
+            try {
+              editor.destroy(true);
+            } catch (e) { /* 忽略已销毁实例 */ }
+          });
+          this._articlePreviewEditors = [];
+        },
+        scriptRowClassName: function (rowInfo) {
+          return rowInfo.row && rowInfo.row.enabled ? 'script-row-used' : '';
+        },
+        syncTableSelection: function () {
+          var table = this.$refs.table;
+          if (!table) return;
+          var self = this;
+          this.syncingSelection = true;
+          table.clearSelection();
+          var set = {};
+          this.currentSelectionKeys.forEach(function (p) {
+            set[p] = true;
+          });
+          this.items.forEach(function (row) {
+            if (set[self.rowKey(row)]) table.toggleRowSelection(row, true);
+          });
+          this.$nextTick(function () {
+            self.syncingSelection = false;
+          });
+        },
+        onSelectionChange: function (rows) {
+          var self = this;
+          this.selectedRows = rows;
+          if (this.syncingSelection) return;
+          this.$store.commit('material/SET_SELECTED_FOR_CATEGORY', {
+            category: this.category,
+            paths: rows.map(function (r) {
+              return self.rowKey(r);
+            })
+          });
+        },
+        selectAll: function () {
+          this.$store.commit('material/SELECT_ALL_CURRENT');
+          this.syncTableSelection();
+        },
+        toggleSelection: function () {
+          if (this.allSelected) this.$store.commit('material/CLEAR_CURRENT');
+          else this.$store.commit('material/SELECT_ALL_CURRENT');
+          this.syncTableSelection();
+        },
+        openDir: function () {
+          var self = this;
+          api
+            .openDirectory({ category: this.category })
+            .then(function () {
+              self.$message.success('已请求打开目录');
+            });
+        },
+        generateVideoImages: function () {
+          this.$message.info('本地 ComfyUI 生图接口暂未接入');
+        },
+        importVideoImages: function () {
+          return this.reload().then(function () {
+            this.$message.success('已刷新视频图片素材目录');
+          }.bind(this));
+        },
+        importScripts: function () {
+          var self = this;
+          this.importingScripts = true;
+          api
+            .importScripts()
+            .then(function (response) {
+              return self.reload().then(function () {
+                self.$message.success(response.message || 'tmp/content_video_text 导入完成');
+              });
+            })
+            .finally(function () {
+              self.importingScripts = false;
+            });
+        },
+        importMusicTexts: function () {
+          var self = this;
+          this.importingMusicTexts = true;
+          api
+            .importMusicTexts()
+            .then(function (response) {
+              var importedIds = (response.data && response.data.ids) || [];
+              return self.reload().then(function () {
+                if (importedIds.length) {
+                  var imported = self.items.filter(function (item) {
+                    return importedIds.indexOf(item.id) !== -1;
+                  });
+                  if (imported.length) {
+                    self.$store.commit('material/SET_SELECTED_FOR_CATEGORY', {
+                      category: '歌词素材',
+                      paths: imported.map(function (item) {
+                        return item.id;
+                      })
+                    });
+                    self.selectedRows = imported;
+                    self.$nextTick(function () {
+                      self.syncTableSelection();
+                    });
+                  }
+                }
+                self.$message.success(response.message || 'tmp/content_music_text 导入完成');
+              });
+            })
+            .finally(function () {
+              self.importingMusicTexts = false;
+            });
+        },
+        openMusicTextDialog: function (row) {
+          this.editingMusicText = row
+            ? {
+              id: row.id,
+              name: row.name,
+              content: row.content || ''
+            }
+            : null;
+          this.musicTextVisible = true;
+        },
+        onMusicTextSaved: function (result) {
+          var self = this;
+          var oldId = result && result.oldId;
+          var newId = result && result.id;
+          this.reload().then(function () {
+            if (newId) {
+              var paths = ((self.$store.state.material.selected || {}).musicTexts || []).slice();
+              if (oldId && oldId !== newId) {
+                paths = paths.map(function (path) {
+                  return path === oldId ? newId : path;
+                });
+              }
+              if (paths.indexOf(newId) < 0) paths.push(newId);
+              self.$store.commit('material/SET_SELECTED_FOR_CATEGORY', {
+                category: '歌词素材',
+                paths: paths
+              });
+              self.$nextTick(function () {
+                self.syncTableSelection();
+              });
+            }
+            self.$message.success((result && result.created ? '歌词已新增' : '歌词已保存'));
+          });
+        },
+        removeMusic: function () {
+          var self = this;
+          if (!this.selectedRows.length) return;
+          var noun = this.category === '歌曲素材' ? '首歌曲' : '首音乐';
+          this.$confirm(
+            '确认删除选中的 ' + this.selectedRows.length + ' ' + noun + '？文件将从素材目录中彻底删除。',
+            '提示',
+            { type: 'warning', confirmButtonText: '删除', cancelButtonText: '取消' }
+          )
+            .then(function () {
+              return api.deleteMusic(
+                self.selectedRows.map(function (row) {
+                  return row.id;
+                })
+              );
+            })
+            .then(function (response) {
+              self.$store.commit('material/CLEAR_CURRENT');
+              return self.reload().then(function () {
+                self.$message.success(response.message || '音乐已删除');
+              });
+            })
+            .catch(function () { });
+        },
+        onMusicBatchCommand: function (command) {
+          if (command === 'delete') this.removeMusic();
+        },
+        removeSelectedFiles: function (options) {
+          var self = this;
+          if (!this.selectedRows.length) return;
+          var unit = options.unit || '个文件';
+          this.$confirm(
+            '确认删除选中的 ' + this.selectedRows.length + ' ' + unit + '？文件将从素材目录中彻底删除。',
+            '提示',
+            { type: 'warning', confirmButtonText: '删除', cancelButtonText: '取消' }
+          )
+            .then(function () {
+              var values = self.selectedRows.map(function (row) {
+                return options.byPath ? self.rowKey(row) : row.id;
+              });
+              return options.request(values);
+            })
+            .then(function (response) {
+              self.$store.commit('material/CLEAR_CURRENT');
+              return self.reload().then(function () {
+                self.$message.success((response && response.message) || '文件已删除');
+              });
+            })
+            .catch(function () { });
+        },
+        removeVideos: function () {
+          this.removeSelectedFiles({ unit: '个视频', request: api.deleteVideos });
+        },
+        removeImages: function () {
+          this.removeSelectedFiles({ unit: '张图片', request: api.deleteImages });
+        },
+        removeDraftImages: function () {
+          this.removeSelectedFiles({
+            unit: '张图片',
+            request: api.deleteVideoImages,
+            byPath: true
+          });
+        },
+        onFileBatchCommand: function (command) {
+          if (command !== 'delete') return;
+          if (this.category === '视频素材') return this.removeVideos();
+          if (this.category === '图片素材') return this.removeImages();
+          if (this.category === '视频图片素材') return this.removeDraftImages();
+        },
+        selectByIdRange: function (selected) {
+          var self = this;
+          var shouldSelect = selected !== false;
+          var minRaw = String(this.selectIdMin == null ? '' : this.selectIdMin).trim();
+          var maxRaw = String(this.selectIdMax == null ? '' : this.selectIdMax).trim();
+          if (!minRaw && !maxRaw) {
+            this.$message.warning('请填写最小 ID 或最大 ID');
+            return;
+          }
+          if ((minRaw && !/^\d+$/.test(minRaw)) || (maxRaw && !/^\d+$/.test(maxRaw))) {
+            this.$message.warning('ID 只能填写数字');
+            return;
+          }
+          var minId = minRaw ? parseInt(minRaw, 10) : null;
+          var maxId = maxRaw ? parseInt(maxRaw, 10) : null;
+          if (minId !== null && maxId !== null && minId > maxId) {
+            var swap = minId;
+            minId = maxId;
+            maxId = swap;
+          }
+          var matched = (this.items || []).filter(function (row) {
+            var id = parseInt(String((row && row.id) || ''), 10);
+            if (!Number.isFinite(id)) return false;
+            if (minId !== null && id < minId) return false;
+            if (maxId !== null && id > maxId) return false;
+            return true;
+          });
+          if (!matched.length) {
+            this.$message.info('该 ID 范围内没有可选项');
+            return;
+          }
+          var selectedKey = materialSelectedKey(this.category);
+          var current = selectedKey
+            ? (this.$store.state.material.selected[selectedKey] || []).slice()
+            : [];
+          var matchedKeys = matched.map(function (row) {
+            return self.rowKey(row);
+          });
+          var nextKeys;
+          if (shouldSelect) {
+            nextKeys = current.slice();
+            matchedKeys.forEach(function (key) {
+              if (nextKeys.indexOf(key) < 0) nextKeys.push(key);
+            });
+          } else {
+            nextKeys = current.filter(function (key) {
+              return matchedKeys.indexOf(key) < 0;
+            });
+          }
+          this.$store.commit('material/SET_SELECTED_FOR_CATEGORY', {
+            category: this.category,
+            paths: nextKeys
+          });
+          var rowsByKey = {};
+          this.items.forEach(function (row) {
+            rowsByKey[self.rowKey(row)] = row;
+          });
+          this.selectedRows = nextKeys.map(function (key) {
+            return rowsByKey[key];
+          }).filter(Boolean);
+          this.$nextTick(function () {
+            self.syncTableSelection();
+          });
+          this.$message.success((shouldSelect ? '已选中 ' : '已取消选中 ') + matched.length + ' 项');
+        },
+        onMusicTextBatchCommand: function (command) {
+          if (command === 'delete') this.removeMusicTexts();
+        },
+        removeMusicTexts: function () {
+          var self = this;
+          if (!this.selectedRows.length) return;
+          this.$confirm('确认删除选中的 ' + this.selectedRows.length + ' 首歌词？', '提示', {
+            type: 'warning'
+          })
+            .then(function () {
+              return api.deleteMusicTexts(
+                self.selectedRows.map(function (row) {
+                  return row.id;
+                })
+              );
+            })
+            .then(function (response) {
+              self.$store.commit('material/CLEAR_CURRENT');
+              return self.reload().then(function () {
+                self.$message.success(response.message || '歌词已删除');
+              });
+            })
+            .catch(function () { });
+        },
+        openWriteDialog: function () {
+          this.writeVisible = true;
+        },
+        onWriteDialogOpen: function () {
+          var self = this;
+          this.writePersons = [];
+          this.writeRefers = [];
+          this.writeSelectedRefers = [];
+          this.writeStreamItems = [];
+          this.writePersonId = null;
+          this.writeLoading = true;
+          Promise.all([api.listArticlePersons(), api.listArticleRefers()])
+            .then(function (results) {
+              self.writePersons = (results[0] && results[0].data && results[0].data.list) || [];
+              self.writeRefers = (results[1] && results[1].data && results[1].data.list) || [];
+              // 默认选中第一个人设
+              self.writePersonId = self.writePersons.length ? self.writePersons[0].id : null;
+            })
+            .catch(function (error) {
+              if (error && error.message) self.$message.warning(error.message);
+            })
+            .finally(function () {
+              self.writeLoading = false;
+            });
+        },
+        onWriteSelectionChange: function (rows) {
+          this.writeSelectedRefers = rows;
+        },
+        submitWriteArticles: function () {
+          var self = this;
+          if (!this.writePersonId || !this.writeSelectedRefers.length) return;
+          var person = this.writePersons.filter(function (item) { return item.id === self.writePersonId; })[0];
+          if (!person) { this.$message.warning('请选择人设'); return; }
+          this.writeSubmitting = true;
+          // 先取仿文写作 skill.md 和人设 md 作为提示词，再流式提交生成
+          var pad2 = function (value) {
+            var num = parseInt(value, 10);
+            return isNaN(num) ? String(value || '') : (num < 10 ? '0' + num : String(num));
+          };
+          var personPath = '【content_article_person】人设/人设/'
+            + pad2(person.type_id) + '.' + (person.type_name || '')
+            + '/' + pad2(person.id) + '.' + (person.name || '') + '.md';
+          this.writeSelectedRefers.forEach(function (row) {
+            self.writeStreamItems.push({
+              referId: row.id,
+              referTitle: row.title,
+              articleTitle: '',
+              text: '',
+              status: 'streaming',
+              statusLabel: '排队中'
+            });
+          });
+          var findItem = function (referId) {
+            return self.writeStreamItems.filter(function (item) { return item.referId === referId; })[0];
+          };
+          var scrollStream = function () {
+            self.$nextTick(function () {
+              var box = self.$el.querySelector('.article-write-stream');
+              if (box) box.scrollTop = box.scrollHeight;
+            });
+          };
+          var handleEvent = function (payload) {
+            var type = payload.type;
+            if (type === 'fatal') {
+              self.$message.warning(payload.message || '生成失败');
+              return;
+            }
+            var item = findItem(payload.refer_id);
+            if (!item) return;
+            if (type === 'start') {
+              item.statusLabel = '生成中';
+            } else if (type === 'chunk') {
+              item.text += payload.text || '';
+              scrollStream();
+            } else if (type === 'saved') {
+              item.status = 'saved';
+              item.articleTitle = payload.article_title || '';
+              item.statusLabel = payload.article_id ? ('已保存 #' + payload.article_id) : '已保存';
+              scrollStream();
+            } else if (type === 'error') {
+              item.status = 'error';
+              item.error = payload.message || '未知错误';
+              item.statusLabel = '失败';
+              scrollStream();
+            } else if (type === 'done') {
+              self.$message.success('已生成 ' + (payload.imported || 0) + ' 篇'
+                + (payload.failed ? '，失败 ' + payload.failed + ' 篇' : ''));
+              setTimeout(function () {
+                self.writeVisible = false;
+                self.writeStreamItems = [];
+              }, 600);
+              self.reload();
+            }
+          };
+          Promise.all([
+            api.getSkillPrompt('【content_article_refer】仿文/skill.md'),
+            api.getSkillPrompt(personPath)
+          ])
+            .then(function (results) {
+              var skillPrompt = (results[0] && results[0].data && results[0].data.skill_prompt) || '';
+              var personPrompt = (results[1] && results[1].data && results[1].data.skill_prompt) || '';
+              if (!personPrompt) throw new Error('人设提示词读取失败：' + personPath);
+              return api.writeArticlesByReferStream(
+                self.writeSelectedRefers.map(function (row) { return row.id; }),
+                skillPrompt,
+                personPrompt,
+                handleEvent
+              );
+            })
+            .catch(function (error) {
+              if (error && error.message) self.$message.warning(error.message);
+            })
+            .finally(function () {
+              self.writeSubmitting = false;
+            });
+        },
+        openArticleDialog: function (row) {
+          this.editingArticle = row
+            ? {
+              id: row.id,
+              title: row.title,
+              markdown: row.markdown || '',
+              enabled: row.enabled
+            }
+            : null;
+          this.articleVisible = true;
+        },
+        editSelectedArticle: function () {
+          if (this.selectedRows.length === 1) this.openArticleDialog(this.selectedRows[0]);
+        },
+        previewArticle: function (row) {
+          this.$store.commit('article/SET_CURRENT', row || null);
+        },
+        onArticleSaved: function () {
+          var self = this;
+          var currentId = this.$store.state.article.current && this.$store.state.article.current.id;
+          this.reload().then(function () {
+            if (currentId) {
+              var updated = self.items.find(function (item) {
+                return item.id === currentId;
+              });
+              self.$store.commit('article/SET_CURRENT', updated || null);
+            }
+            self.$message.success('文章已保存');
+          });
+        },
+        removeArticle: function (row) {
+          var self = this;
+          if (row && row.id != null) {
+            this.$confirm('确认删除该篇文章？', '提示', { type: 'warning' })
+              .then(function () {
+                return api.deleteArticle(row.id);
+              })
+              .then(function () {
+                self.$store.commit('material/CLEAR_CURRENT');
+                self.$store.commit('article/SET_CURRENT', null);
+                return self.reload();
+              })
+              .then(function () {
+                self.$message.success('文章已删除');
+              })
+              .catch(function () { });
+            return;
+          }
+          if (!this.selectedRows.length) return;
+          this.$confirm('确认删除选中的 ' + this.selectedRows.length + ' 篇文章？', '提示', {
+            type: 'warning'
+          })
+            .then(function () {
+              return Promise.all(
+                self.selectedRows.map(function (row) {
+                  return api.deleteArticle(row.id);
+                })
+              );
+            })
+            .then(function () {
+              self.$store.commit('material/CLEAR_CURRENT');
+              self.$store.commit('article/SET_CURRENT', null);
+              return self.reload();
+            })
+            .then(function () {
+              self.$message.success('文章已删除');
+            })
+            .catch(function () { });
+        },
+        toggleRowImageGenerated: function (row) {
+          var self = this;
+          if (!row || row.id == null || this.togglingImageGenerated[row.id]) return;
+          var next = !row.image_generated;
+          this.$set(this.togglingImageGenerated, row.id, true);
+          api
+            .setArticleImageGenerated([row.id], next)
+            .then(function () {
+              return self.reload();
+            })
+            .then(function () {
+              self.$message.success(next ? '已标记为已生成图片' : '已标记为未生成图片');
+            })
+            .finally(function () {
+              self.$set(self.togglingImageGenerated, row.id, false);
+            });
+        },
+        toggleRowCdnUploaded: function (row) {
+          var self = this;
+          if (!row || row.id == null || this.togglingCdnUploaded[row.id]) return;
+          var next = !row.cdn_uploaded;
+          this.$set(this.togglingCdnUploaded, row.id, true);
+          api
+            .setArticleCdnUploaded([row.id], next)
+            .then(function () {
+              return self.reload();
+            })
+            .then(function () {
+              self.$message.success(next ? '已标记为已上传CDN' : '已标记为未上传CDN');
+            })
+            .finally(function () {
+              self.$set(self.togglingCdnUploaded, row.id, false);
+            });
+        },
+        generateArticleImages: function () {
+          var self = this;
+          if (!this.selectedRows.length || this.generatingArticleImages) return;
+          var items = this.selectedRows.map(function (row) {
+            return {
+              id: row.id,
+              image_prompts: (row.image_prompts || []).filter(function (prompt) {
+                return prompt && String(prompt).trim() !== '';
+              })
+            };
+          }).filter(function (item) {
+            return item.image_prompts.length > 0;
+          });
+          if (!items.length) {
+            this.$message.warning('所选文章正文没有【图N:提示词】图片标记，无法生成图片');
+            return;
+          }
+          this.generatingArticleImages = true;
+          api
+            .generateArticleImages(items)
+            .then(function (response) {
+              self.$message.success(response.message || '已提交 ComfyUI 生图任务');
+              return self.reload();
+            })
+            .catch(function () { })
+            .finally(function () {
+              self.generatingArticleImages = false;
+            });
+        },
+        uploadArticleCdn: function () {
+          var self = this;
+          if (!this.selectedRows.length || this.uploadingCdn) return;
+          var ids = this.selectedRows.map(function (row) { return row.id; });
+          this.uploadingCdn = true;
+          api
+            .uploadArticleCdn(ids)
+            .then(function (response) {
+              self.$message.success(response.message || '配图已上传 CDN');
+              return self.reload();
+            })
+            .catch(function () { })
+            .finally(function () {
+              self.uploadingCdn = false;
+            });
+        },
+        openScriptDialog: function (row, isAdd) {
+          this.continueAdd = !!isAdd;
+          if (isAdd) {
+            this.editingScript = null;
+          } else if (row) {
+            this.editingScript = {
+              id: row.id,
+              title: row.title,
+              content: row.content,
+              voiceover: row.voiceover,
+              comment: row.comment || '',
+              subtitle1: row.subtitle1 || '',
+              subtitle2: row.subtitle2 || ''
+            };
+          } else if (this.selectedRows[0]) {
+            var r = this.selectedRows[0];
+            this.editingScript = {
+              id: r.id,
+              title: r.title,
+              content: r.content,
+              voiceover: r.voiceover,
+              comment: r.comment || '',
+              subtitle1: r.subtitle1 || '',
+              subtitle2: r.subtitle2 || ''
+            };
+          } else {
+            this.editingScript = null;
+          }
+          this.scriptVisible = true;
+        },
+        onScriptSaved: function () {
+          var self = this;
+          this.reload().then(function () {
+            self.$message.success('文案已保存');
+          });
+        },
+        openBatchScriptDialog: function () {
+          this.batchEditingScripts = this.selectedRows.map(function (row) {
+            return {
+              id: row.id,
+              title: row.title,
+              content: row.content,
+              voiceover: row.voiceover,
+              comment: row.comment || '',
+              subtitle1: row.subtitle1 || '',
+              subtitle2: row.subtitle2 || ''
+            };
+          });
+          this.batchScriptVisible = true;
+        },
+        onBatchScriptsSaved: function (count) {
+          var self = this;
+          this.reload().then(function () {
+            self.$message.success('已保存 ' + count + ' 条文案');
+          });
+        },
+        toggleRowEnabled: function (row) {
+          var self = this;
+          if (!row || row.id == null || this.togglingEnabled[row.id]) return;
+          var next = !row.enabled;
+          this.$set(this.togglingEnabled, row.id, true);
+          api
+            .setScriptsEnabled([row.id], next)
+            .then(function () {
+              return self.reload();
+            })
+            .then(function () {
+              self.$message.success(next ? '已设为已使用' : '已设为未使用');
+            })
+            .finally(function () {
+              self.$set(self.togglingEnabled, row.id, false);
+            });
+        },
+        setSelectedEnabled: function (command) {
+          var self = this;
+          if (!this.selectedRows.length) return;
+          if (command === 'delete') {
+            this.removeScripts();
+            return;
+          }
+          if (command === 'batch-edit') {
+            this.openBatchScriptDialog();
+            return;
+          }
+          var enabled = command === 'enable';
+          api
+            .setScriptsEnabled(
+              this.selectedRows.map(function (row) {
+                return row.id;
+              }),
+              enabled
+            )
+            .then(function () {
+              return self.reload();
+            })
+            .then(function () {
+              self.$message.success('已批量设为' + (enabled ? '启用' : '不启用'));
+            });
+        },
+        removeScripts: function () {
+          var self = this;
+          if (!this.selectedRows.length) return;
+          this.$confirm('确认删除选中的 ' + this.selectedRows.length + ' 条文案？', '提示', {
+            type: 'warning'
+          })
+            .then(function () {
+              var chain = Promise.resolve();
+              self.selectedRows.forEach(function (row) {
+                chain = chain.then(function () {
+                  return api.deleteScript(row.id);
+                });
+              });
+              return chain;
+            })
+            .then(function () {
+              self.$store.commit('material/CLEAR_CURRENT');
+              return self.reload();
+            })
+            .then(function () {
+              self.$message.success('已删除');
+            })
+            .catch(function () { });
+        }
+      }
+    };
+  }
+
+  // 表格页面各自注册组件；共享选项仍依赖本模块的 API 和分类 helper。
+  global.ViyaMaterialTableOptions = materialTableOptions;
+})(window);
+</script>
+
+
+<style>
+  .workspace-layout {
+    position: relative;
+    --workspace-top-h: 48px;
+    height: 100%;
+    background: #eef1f6;
+  }
+
+  .workspace-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    min-height: var(--workspace-top-h);
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .workspace-top-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .workspace-top-main .app-toolbar {
+    border-bottom: none;
+  }
+
+  .workspace-top-back {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 4px 0 12px;
+  }
+
+  .workspace-top-back .el-button {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .workspace-top-reload {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 12px 0 4px;
+  }
+
+  .workspace-top-reload .el-button {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .workspace-home-reload {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    z-index: 20;
+  }
+
+  .workspace-home-reload .el-button {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .workspace-body {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    box-sizing: border-box;
+    overflow: auto;
+  }
+
+  .workspace-body.has-top {
+    top: calc(var(--workspace-top-h) + 10px);
+  }
+
+  /* 勿用 display:contents：Qt WebEngine 下会导致子页面高度塌陷成空白 */
+  /* 必须用 height:100% 锁死，不能用 min-height:100%：
+     否则表格像素高度会反向撑大本层，ResizeObserver 测量形成递增死循环 */
+  .workspace-body-inner {
+    height: 100%;
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    gap: 10px;
+  }
+
+  .workspace-left {
+    width: 42%;
+    min-width: 360px;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .workspace-left>* {
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    display: block;
+    overflow: hidden;
+  }
+
+  .workspace-single {
+    gap: 0;
+  }
+
+  .workspace-full {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .workspace-full>* {
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    display: block;
+    overflow: hidden;
+  }
+
+  .workspace-right {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .workspace-right>* {
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .workspace-right .settings-panel,
+  .workspace-full .settings-panel {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .workspace-right .settings-tabs,
+  .workspace-full .settings-tabs {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .workspace-right .settings-tabs>.el-tabs__header,
+  .workspace-full .settings-tabs>.el-tabs__header {
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  .workspace-right .settings-tabs>.el-tabs__content,
+  .workspace-right .el-tabs__content,
+  .workspace-full .settings-tabs>.el-tabs__content,
+  .workspace-full .el-tabs__content {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 0;
+  }
+
+  @media (max-width: 1100px) {
+    .workspace-body-inner {
+      min-width: 730px;
+      flex-direction: row;
+    }
+
+    .workspace-left {
+      flex: 0 0 360px;
+      width: 360px;
+      min-width: 360px;
+      max-width: 360px;
+    }
+
+    .workspace-right {
+      flex: 1 0 360px;
+      min-width: 360px;
+    }
+  }
+</style>

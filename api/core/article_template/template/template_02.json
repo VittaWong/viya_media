@@ -1,0 +1,145 @@
+{
+  "template_id": "article_template_02",
+  "label": "绿色通栏",
+  "description": "绿色主题无外围边框版：通栏排版、深绿层次标题、绿色强调字、胶囊式 END 结尾，整体字号更大。",
+  "style": {
+    "frame": {
+      "accent_color": "#b7d4b4"
+    },
+    "body": {
+      "color": "#3f4540",
+      "font-size": "18px",
+      "line-height": "2.1em",
+      "letter-spacing": "1px"
+    },
+    "p": {
+      "margin": "0 0 20px",
+      "text-align": "justify"
+    },
+    "strong": {
+      "color": "#3d8b4f",
+      "font-weight": "bold"
+    },
+    "em": {
+      "color": "#3d8b4f",
+      "font-style": "italic",
+      "font-weight": "600"
+    },
+    "h2": {
+      "color": "#4f7f58",
+      "font-size": "21px",
+      "font-weight": "bold",
+      "line-height": "1.6em",
+      "margin": "32px 0 18px",
+      "padding": "10px 14px",
+      "border-left": "5px solid #8fb793",
+      "background-color": "#f2f7f1",
+      "border-radius": "0 8px 8px 0"
+    },
+    "h3": {
+      "color": "#2e6b3c",
+      "font-size": "19px",
+      "font-weight": "bold",
+      "line-height": "1.6em",
+      "margin": "26px 0 14px",
+      "padding-bottom": "6px",
+      "border-bottom": "2px solid #cfe0cd"
+    },
+    "blockquote": {
+      "color": "#4c5a4f",
+      "background-color": "#f5f8f3",
+      "border-left": "4px solid #9fbea1",
+      "border-radius": "4px",
+      "margin": "20px 0",
+      "padding": "14px 16px",
+      "line-height": "1.9em"
+    },
+    "hr": {
+      "height": "1px",
+      "margin": "24px 0",
+      "border": "0",
+      "background-color": "#b7d4b4"
+    },
+    "ul": {
+      "margin": "18px 0 22px",
+      "padding": "14px 14px 14px 34px",
+      "line-height": "2.1em",
+      "background-color": "#fbfcfa",
+      "border": "1px solid #e1ebe0",
+      "border-radius": "8px"
+    },
+    "ol": {
+      "margin": "18px 0 22px",
+      "padding": "14px 14px 14px 38px",
+      "line-height": "2.1em",
+      "background-color": "#fbfcfa",
+      "border": "1px solid #e1ebe0",
+      "border-radius": "8px"
+    },
+    "li": {
+      "margin-bottom": "6px",
+      "padding-left": "2px"
+    },
+    "img": {
+      "display": "block",
+      "width": "100%",
+      "max-width": "100%",
+      "height": "auto",
+      "margin": "22px auto",
+      "border-radius": "8px"
+    },
+    "image_placeholder_frame": {
+      "margin": "26px 0",
+      "padding": "8px",
+      "background-color": "#f2f7f1",
+      "border": "1px solid #b7d4b4",
+      "border-left": "5px solid #8fb793",
+      "border-radius": "10px",
+      "box-shadow": "0 5px 16px #dfe9de",
+      "box-sizing": "border-box"
+    },
+    "image_placeholder": {
+      "display": "block",
+      "width": "100%",
+      "max-width": "100%",
+      "height": "auto",
+      "margin": "0 auto",
+      "border": "1px solid #d7e5d5",
+      "border-radius": "6px",
+      "box-sizing": "border-box"
+    },
+    "table": {
+      "width": "100%",
+      "margin": "20px 0",
+      "border-collapse": "collapse",
+      "font-size": "16px",
+      "text-align": "left"
+    },
+    "th": {
+      "padding": "8px 10px",
+      "border": "1px solid #b7d4b4",
+      "background-color": "#eef5ed",
+      "font-weight": "bold"
+    },
+    "td": {
+      "padding": "8px 10px",
+      "border": "1px solid #d9e7d7"
+    }
+  },
+  "image_pool": [],
+  "placeholder_image": {
+    "src": "https://s1.mintiny.com/viya/i/wechat/pub/placeholder.jpg"
+  },
+  "html": [
+    "<section data-article-template=\"{{template_id}}\" style=\"width:100%;box-sizing:border-box\">",
+    "  <section style=\"width:100%;box-sizing:border-box;text-align:justify;{{body_style}}\">",
+    "    {{body}}",
+    "  </section>",
+    "  <section style=\"margin:26px auto 12px;text-align:center\">",
+    "    <section style=\"width:100%;height:1px;background:{{accent_color}}\"></section>",
+    "    <p style=\"line-height:36px;color:{{text_color}};letter-spacing:1.5px;margin:18px 0 12px;font-size:17px\">愿每一次阅读，都能带来温柔与力量。</p>",
+    "    <span style=\"display:inline-block;padding:4px 34px;border:1px solid {{accent_color}};border-radius:20px;color:{{accent_color}};font-size:16px;font-weight:bold;letter-spacing:6px\">END</span>",
+    "  </section>",
+    "</section>"
+  ]
+}

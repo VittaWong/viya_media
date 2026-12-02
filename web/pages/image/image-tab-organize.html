@@ -1,0 +1,45 @@
+<div class="panel-pad">
+  <div class="viya-page-file" title="image/image-tab-organize.html">image/image-tab-organize.html</div>
+  <p class="field-hint" style="margin-bottom:16px">
+    把新增目录里的图片按文件名排序后，移动到 H:\viya_media\tmp\content_ai_draw_input，接着已有最大序号编号（例如已有 36.jpg，则从 37.jpg 开始），不改动或覆盖原有图片。
+  </p>
+  <el-form label-width="90px" size="mini" @submit.native.prevent>
+    <el-form-item label="整理目录">
+      <el-input v-model="dir" placeholder="例如 H:\viya_media\tmp\content_ai_draw_input_add" clearable></el-input>
+    </el-form-item>
+    <el-form-item label="当前序号">
+      <span class="current-number">{{ currentNumber === null ? '读取中…' : currentNumber }}</span>
+    </el-form-item>
+    <el-form-item>
+      <el-button type="primary" :loading="organizing" @click="organize">整理</el-button>
+    </el-form-item>
+    <p class="field-hint organize-hint">
+      把整理目录2 里按编号分子文件夹的图片复制到 tmp/content_ai_draw_output_baidu_pan，不删除原文件。
+      例如 content_ai_draw_output\00484\orgin_00484_01.jpg 会整理成 content_ai_draw_output_baidu_pan\00484\00484\00484_01.jpg。
+    </p>
+    <el-form-item label="整理目录2">
+      <el-input v-model="dir2" placeholder="例如 H:\viya_media\tmp\content_ai_draw_output" clearable></el-input>
+    </el-form-item>
+    <el-form-item>
+      <el-button type="primary" :loading="organizing2" @click="organize2">整理</el-button>
+    </el-form-item>
+  </el-form>
+</div>
+
+<style>
+.panel-pad {
+  padding: 12px 14px;
+}
+.field-hint {
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.organize-hint {
+  margin: 8px 0 12px;
+}
+.current-number {
+  color: #409eff;
+  font-weight: 600;
+}
+</style>

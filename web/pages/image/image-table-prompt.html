@@ -1,0 +1,395 @@
+<div class="material-panel">
+  <div class="material-toolbar">
+    <el-tooltip :content="importHint" placement="top">
+      <el-button type="primary" :loading="importing" @click="importPrompts">导入</el-button>
+    </el-tooltip>
+    <el-button @click="openPromptDialog(null)">添加</el-button>
+    <span class="prompt-id-range">
+      <span class="prompt-id-range-label">ID</span>
+      <span class="prompt-id-range-fields">
+        <el-input v-model="selectIdMin" class="prompt-id-range-input" placeholder="最小"
+          @keyup.enter.native="selectByIdRange(true)"></el-input>
+        <span class="prompt-id-range-sep">-</span>
+        <el-input v-model="selectIdMax" class="prompt-id-range-input" placeholder="最大"
+          @keyup.enter.native="selectByIdRange(true)"></el-input>
+      </span>
+      <el-button type="primary" plain class="prompt-id-range-btn" @click="selectByIdRange(true)">选中</el-button>
+      <el-button plain class="prompt-id-range-btn" @click="selectByIdRange(false)">取消</el-button>
+    </span>
+    <el-popover placement="bottom-start" width="220" trigger="click" popper-class="prompt-filter-popper">
+      <div class="prompt-filter-panel">
+        <div class="prompt-filter-row">
+          <span class="prompt-filter-label">是否生成</span>
+          <el-select v-model="generatedFilter" size="mini" class="prompt-filter-select" @change="onListFilterChange">
+            <el-option label="全部" value="all"></el-option>
+            <el-option label="未生成" value="0"></el-option>
+            <el-option label="已生成" value="1"></el-option>
+          </el-select>
+        </div>
+        <div v-if="showRecordFields" class="prompt-filter-row">
+          <span class="prompt-filter-label">小红书</span>
+          <el-select v-model="xiaohongshuFilter" size="mini" class="prompt-filter-select" @change="onListFilterChange">
+            <el-option label="全部" value="all"></el-option>
+            <el-option label="否" value="0"></el-option>
+            <el-option label="是" value="1"></el-option>
+          </el-select>
+        </div>
+        <div v-if="showRecordFields" class="prompt-filter-row">
+          <span class="prompt-filter-label">商品</span>
+          <el-select v-model="productFilter" size="mini" class="prompt-filter-select" @change="onListFilterChange">
+            <el-option label="全部" value="all"></el-option>
+            <el-option label="否" value="0"></el-option>
+            <el-option label="是" value="1"></el-option>
+          </el-select>
+        </div>
+      </div>
+      <el-button slot="reference" size="mini">
+        筛选<i class="el-icon-arrow-down el-icon--right"></i>
+      </el-button>
+    </el-popover>
+    <el-dropdown trigger="click" placement="bottom-start" :disabled="!selectedRows.length"
+      popper-class="prompt-batch-menu" @command="onBatchCommand">
+      <el-button :disabled="!selectedRows.length" :loading="publishing || uploadingPan">
+        批量操作<i class="el-icon-arrow-down el-icon--right"></i>
+      </el-button>
+      <el-dropdown-menu slot="dropdown">
+        <el-dropdown-item command="generated" icon="el-icon-circle-check" class="is-success">标记为已生成</el-dropdown-item>
+        <el-dropdown-item command="ungenerated" icon="el-icon-circle-close" class="is-muted">标记为未生成</el-dropdown-item>
+        <el-dropdown-item v-if="showRecordFields" command="xhs_published" icon="el-icon-circle-check"
+          class="is-success">标记小红书已发布</el-dropdown-item>
+        <el-dropdown-item v-if="showRecordFields" command="xhs_unpublished" icon="el-icon-circle-close"
+          class="is-muted">标记小红书未发布</el-dropdown-item>
+        <el-dropdown-item v-if="showRecordFields" command="product_published" icon="el-icon-circle-check"
+          class="is-success">标记商品已发布</el-dropdown-item>
+        <el-dropdown-item v-if="showRecordFields" command="product_unpublished" icon="el-icon-circle-close"
+          class="is-muted">标记商品未发布</el-dropdown-item>
+        <el-dropdown-item v-if="showPublishButton" command="publish" icon="el-icon-s-promotion" class="is-warning"
+          :disabled="publishing">发布小红书</el-dropdown-item>
+        <el-dropdown-item v-if="showUploadPanButton" command="uploadPan" icon="el-icon-link" class="is-primary"
+          :disabled="uploadingPan">获取网盘链接</el-dropdown-item>
+        <el-dropdown-item command="delete" icon="el-icon-delete" divided class="is-danger">删除</el-dropdown-item>
+      </el-dropdown-menu>
+    </el-dropdown>
+  </div>
+  <el-table class="material-data-table prompt-data-table" ref="table" :data="pagedItems" :height="tableHeight"
+    row-key="id" border stripe size="mini" @select="onRowSelect" @select-all="onSelectAll">
+    <el-table-column type="selection" width="30" align="center"></el-table-column>
+    <el-table-column prop="id" label="id" width="60" align="center"></el-table-column>
+    <el-table-column label="是否生成" width="70" align="center">
+      <template slot-scope="scope">
+        <el-tag :type="scope.row.generated ? 'success' : 'info'" size="mini" class="prompt-status-tag"
+          :class="{ 'is-toggling': togglingKeys['generated:' + scope.row.id] }"
+          @click.stop="toggleRowGenerated(scope.row)">{{ scope.row.generated ? '是' : '否' }}</el-tag>
+      </template>
+    </el-table-column>
+    <el-table-column v-if="showRecordFields" label="小红书" width="70" align="center">
+      <template slot-scope="scope">
+        <el-tag :type="scope.row.xiaohongshu ? 'success' : 'info'" size="mini" class="prompt-status-tag"
+          :class="{ 'is-toggling': togglingKeys['xiaohongshu:' + scope.row.id] }"
+          @click.stop="toggleRowFlag(scope.row, 'xiaohongshu')">{{ scope.row.xiaohongshu ? '是' : '否' }}</el-tag>
+      </template>
+    </el-table-column>
+    <el-table-column v-if="showRecordFields" label="商品" width="70" align="center">
+      <template slot-scope="scope">
+        <el-tag :type="scope.row.product ? 'success' : 'info'" size="mini" class="prompt-status-tag"
+          :class="{ 'is-toggling': togglingKeys['product:' + scope.row.id] }"
+          @click.stop="toggleRowFlag(scope.row, 'product')">{{ scope.row.product ? '是' : '否' }}</el-tag>
+      </template>
+    </el-table-column>
+    <el-table-column v-if="showRecordFields" prop="title" label="标题" min-width="200" class-name="cell-wrap">
+      <template slot-scope="scope">
+        <button class="script-title-link script-title-link-wrap" type="button"
+          @click.stop="openPromptDialog(scope.row)">{{ scope.row.title ||
+          '未填写标题' }}</button>
+      </template>
+    </el-table-column>
+    <el-table-column v-if="showRecordFields" prop="source_path" label="源文件路径" min-width="300"
+      class-name="cell-wrap"></el-table-column>
+    <el-table-column v-if="showRecordFields" prop="disk_url" label="网盘链接" width="400"
+      show-overflow-tooltip></el-table-column>
+    <el-table-column v-if="showRecordFields" prop="product_name" label="商品名" min-width="250"
+      class-name="cell-wrap"></el-table-column>
+    <el-table-column v-if="showRecordFields" prop="keyword" label="关键词" min-width="300"
+      class-name="cell-wrap"></el-table-column>
+    <el-table-column v-if="showRecordFields" prop="tag" label="标签" min-width="300"
+      class-name="cell-wrap"></el-table-column>
+    <el-table-column v-if="showRecordFields" prop="content" label="正文" min-width="180"
+      show-overflow-tooltip></el-table-column>
+    <el-table-column prop="prompt" label="图片提示词" min-width="220" show-overflow-tooltip>
+      <template slot-scope="scope">
+        <button class="script-title-link" type="button" @click.stop="openPromptDialog(scope.row)">{{ scope.row.prompt
+          }}</button>
+      </template>
+    </el-table-column>
+  </el-table>
+  <div class="material-footer prompt-footer">
+    <span class="prompt-footer-left">
+      <el-pagination class="prompt-pagination" small background layout="total, prev, pager, next, jumper"
+        :total="filteredItems.length" :page-size="pageSize" :current-page="currentPage"
+        @current-change="onPageChange"></el-pagination>
+      <span class="prompt-footer-selected">已选 {{ selectedRows.length }} 条</span>
+    </span>
+    <span class="viya-page-file prompt-footer-file"
+      title="image/image-table-prompt.html">image/image-table-prompt.html</span>
+  </div>
+  <image-prompt-dialog :visible.sync="promptVisible" :prompt="editingPrompt" :show-record-fields="showRecordFields"
+    @save="savePrompt"></image-prompt-dialog>
+</div>
+
+<style>
+  .prompt-footer {
+    justify-content: flex-start;
+    padding-right: 10px;
+  }
+
+  .prompt-footer-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .prompt-footer-selected {
+    font-size: 12px;
+    color: #6b7280;
+    white-space: nowrap;
+  }
+
+  .prompt-footer-file.viya-page-file {
+    position: static;
+    margin-left: auto;
+    z-index: auto;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .prompt-pagination {
+    flex: 0 0 auto;
+    font-weight: 400;
+  }
+
+  .prompt-pagination .el-pager li,
+  .prompt-pagination button {
+    min-width: 24px;
+    height: 24px;
+    line-height: 24px;
+  }
+
+  .prompt-status-tag {
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .prompt-status-tag:hover {
+    opacity: 0.85;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+  }
+
+  .prompt-status-tag:active {
+    transform: scale(0.92);
+  }
+
+  .prompt-status-tag.is-toggling {
+    cursor: wait;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .prompt-filter-popper {
+    padding: 10px 12px;
+    border: 1px solid #e8ecf1;
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  }
+
+  .prompt-filter-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .prompt-filter-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .prompt-filter-label {
+    flex: 0 0 56px;
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  .prompt-filter-select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .prompt-id-range {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+    box-sizing: border-box;
+    margin-left: 2px;
+    padding: 0 3px 0 8px;
+    border: 1px solid #d8dee8;
+    border-radius: 4px;
+    background: #f3f6fa;
+  }
+
+  .prompt-id-range-label {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    line-height: 1;
+  }
+
+  .prompt-id-range-fields {
+    display: inline-flex;
+    align-items: stretch;
+    height: 22px;
+    overflow: hidden;
+    border: 1px solid #cfd7e3;
+    border-radius: 3px;
+    background: #fff;
+  }
+
+  .prompt-id-range-sep {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    color: #94a3b8;
+    font-size: 12px;
+    background: #fff;
+  }
+
+  .prompt-id-range-input {
+    width: 48px;
+  }
+
+  .prompt-id-range-input .el-input__inner {
+    height: 20px;
+    line-height: 20px;
+    padding: 0 6px;
+    font-size: 12px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .prompt-id-range-btn.el-button {
+    height: 22px;
+    padding: 0 8px;
+    margin-left: 0;
+    font-size: 12px;
+  }
+
+  .prompt-batch-menu {
+    min-width: 176px;
+    padding: 6px;
+    border: 1px solid #e8ecf1;
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 1px 0;
+    padding: 8px 12px;
+    line-height: 1.4;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item i {
+    margin-right: 0;
+    width: 16px;
+    font-size: 14px;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item--divided {
+    margin-top: 6px;
+    border-top: 1px solid #eef0f4;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item--divided:before {
+    display: none;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item.is-success,
+  .prompt-batch-menu .el-dropdown-menu__item.is-success i {
+    color: #15803d;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item.is-success:not(.is-disabled):hover {
+    background: #f0fdf4;
+    color: #166534;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item.is-success:not(.is-disabled):hover i {
+    color: #166534;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item.is-muted,
+  .prompt-batch-menu .el-dropdown-menu__item.is-muted i {
+    color: #64748b;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item.is-muted:not(.is-disabled):hover {
+    background: #f8fafc;
+    color: #475569;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item.is-muted:not(.is-disabled):hover i {
+    color: #475569;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item.is-warning,
+  .prompt-batch-menu .el-dropdown-menu__item.is-warning i {
+    color: #d97706;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item.is-warning:not(.is-disabled):hover {
+    background: #fffbeb;
+    color: #b45309;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item.is-warning:not(.is-disabled):hover i {
+    color: #b45309;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item.is-primary,
+  .prompt-batch-menu .el-dropdown-menu__item.is-primary i {
+    color: #2563eb;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item.is-primary:not(.is-disabled):hover {
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item.is-primary:not(.is-disabled):hover i {
+    color: #1d4ed8;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item.is-danger,
+  .prompt-batch-menu .el-dropdown-menu__item.is-danger i {
+    color: #dc2626;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item.is-danger:not(.is-disabled):hover {
+    background: #fef2f2;
+    color: #b91c1c;
+  }
+
+  .prompt-batch-menu .el-dropdown-menu__item.is-danger:not(.is-disabled):hover i {
+    color: #b91c1c;
+  }
+</style>

@@ -1,0 +1,150 @@
+{
+  "template_id": "article_template_01",
+  "label": "绿色边框",
+  "description": "源自旧版绿色排版：双侧细边框、绿色标题、橙色小标题、END 与阅读引导。",
+  "style": {
+    "frame": {
+      "accent_color": "#b7d4b4"
+    },
+    "body": {
+      "color": "#4f5550",
+      "font-size": "16px",
+      "line-height": "2em",
+      "letter-spacing": "1px"
+    },
+    "p": {
+      "margin": "0 0 18px",
+      "text-align": "justify"
+    },
+    "strong": {
+      "color": "#4f7f58",
+      "font-weight": "bold"
+    },
+    "em": {
+      "color": "#7b6f52",
+      "font-style": "italic"
+    },
+    "h2": {
+      "color": "#4f7f58",
+      "font-size": "19px",
+      "font-weight": "bold",
+      "line-height": "1.6em",
+      "margin": "30px 0 18px",
+      "padding": "9px 14px",
+      "border-left": "5px solid #8fb793",
+      "background-color": "#f2f7f1",
+      "border-radius": "0 8px 8px 0"
+    },
+    "h3": {
+      "color": "#d17a45",
+      "font-size": "17px",
+      "font-weight": "bold",
+      "line-height": "1.6em",
+      "margin": "24px 0 14px",
+      "padding-bottom": "6px",
+      "border-bottom": "1px solid #ead7c7"
+    },
+    "blockquote": {
+      "color": "#59645b",
+      "background-color": "#f5f8f3",
+      "border-left": "4px solid #9fbea1",
+      "border-radius": "4px",
+      "margin": "20px 0",
+      "padding": "14px 16px",
+      "line-height": "1.9em"
+    },
+    "hr": {
+      "height": "1px",
+      "margin": "24px 0",
+      "border": "0",
+      "background-color": "#b7d4b4"
+    },
+    "ul": {
+      "margin": "18px 0 22px",
+      "padding": "14px 14px 14px 34px",
+      "line-height": "2em",
+      "background-color": "#fbfcfa",
+      "border": "1px solid #e1ebe0",
+      "border-radius": "8px"
+    },
+    "ol": {
+      "margin": "18px 0 22px",
+      "padding": "14px 14px 14px 38px",
+      "line-height": "2em",
+      "background-color": "#fbfcfa",
+      "border": "1px solid #e1ebe0",
+      "border-radius": "8px"
+    },
+    "li": {
+      "margin-bottom": "6px",
+      "padding-left": "2px"
+    },
+    "img": {
+      "display": "block",
+      "width": "100%",
+      "max-width": "100%",
+      "height": "auto",
+      "margin": "22px auto",
+      "border-radius": "8px"
+    },
+    "image_placeholder_frame": {
+      "margin": "26px 0",
+      "padding": "8px",
+      "background-color": "#f2f7f1",
+      "border": "1px solid #b7d4b4",
+      "border-left": "5px solid #8fb793",
+      "border-radius": "10px",
+      "box-shadow": "0 5px 16px #dfe9de",
+      "box-sizing": "border-box"
+    },
+    "image_placeholder": {
+      "display": "block",
+      "width": "100%",
+      "max-width": "100%",
+      "height": "auto",
+      "margin": "0 auto",
+      "border": "1px solid #d7e5d5",
+      "border-radius": "6px",
+      "box-sizing": "border-box"
+    },
+    "table": {
+      "width": "100%",
+      "margin": "20px 0",
+      "border-collapse": "collapse",
+      "font-size": "15px",
+      "text-align": "left"
+    },
+    "th": {
+      "padding": "8px 10px",
+      "border": "1px solid #b7d4b4",
+      "background-color": "#eef5ed",
+      "font-weight": "bold"
+    },
+    "td": {
+      "padding": "8px 10px",
+      "border": "1px solid #d9e7d7"
+    }
+  },
+  "image_pool": [],
+  "placeholder_image": {
+    "src": "https://s1.mintiny.com/viya/i/wechat/pub/placeholder.jpg"
+  },
+  "html": [
+    "<br><section data-article-template=\"{{template_id}}\" style=\"width:100%;box-sizing:border-box\">",
+    "  <section style=\"margin:12px auto 0;text-align:center;box-sizing:border-box\">",
+    "    <section style=\"width:100%;height:1px;background:{{accent_color}};margin-bottom:-12px\"></section>",
+    "    <section style=\"border-left:1px solid {{accent_color}};border-right:1px solid {{accent_color}};padding:34px 1em;margin:0 10px;box-sizing:border-box\">",
+    "      <section style=\"text-align:justify;{{body_style}}\">",
+    "        {{body}}",
+    "      </section>",
+    "    </section>",
+    "    <section style=\"width:100%;height:1px;background:{{accent_color}};margin-top:-12px\"></section>",
+    "    <span style=\"display:block;width:35px;height:6px;background:{{accent_color}};margin:-3px auto 0\"></span>",
+    "  </section>",
+    "  <section style=\"margin:20px auto;text-align:center;color:{{accent_color}};letter-spacing:1.5px\">",
+    "    <p style=\"line-height:36px;color:{{text_color}}\">愿每一次阅读，都能带来温柔与力量。</p>",
+    "    <strong style=\"font-size:19px\">END</strong>",
+    "  </section>",
+    "</section>"
+  ]
+}

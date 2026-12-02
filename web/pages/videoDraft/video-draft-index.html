@@ -1,0 +1,303 @@
+<div class="workspace-body-inner">
+  <div class="workspace-left">
+    <video-text-table v-if="category === '文案素材'"></video-text-table>
+    <video-table v-else-if="category === '视频素材'"></video-table>
+    <music-table v-else-if="category === '音乐素材'"></music-table>
+    <video-draft-image-table v-else-if="category === '视频图片素材'"></video-draft-image-table>
+  </div>
+  <div class="workspace-right">
+    <video-draft-main-content></video-draft-main-content>
+  </div>
+</div>
+
+<script>
+Vue.component('video-draft-index', {
+  template: ViyaTemplates.get('videoDraft/video-draft-index'),
+  computed: {
+    category: function () {
+      return this.$store.state.material.category;
+    }
+  },
+  created: function () {
+    this.$store.dispatch('workspace/switchWorkspace', 'videoDraft');
+    this.$store.dispatch('draft_setting/init');
+  }
+});
+</script>
+
+
+<script data-viya-store="draft_setting.js">
+/* global ViyaApi, ViyaStoreModules, Vue, ViyaTemplates */
+(function (global) {
+  var api = global.ViyaApi;
+  global.ViyaStoreModules = global.ViyaStoreModules || {};
+  global.ViyaStoreModules.draft_setting = {
+    namespaced: true,
+    state: {
+      setting: {
+        template: 'sequence',
+        material_type: 'image'
+      },
+      sequence: null
+    },
+    mutations: {
+      SET_SETTING: function (state, setting) {
+        state.setting = Object.assign({}, state.setting, setting || {});
+      },
+      SET_SEQUENCE: function (state, sequence) {
+        state.sequence = sequence || null;
+      },
+      PATCH_SETTING: function (state, patch) {
+        state.setting = Object.assign({}, state.setting, patch || {});
+      }
+    },
+    actions: {
+      loadSequence: function (ctx, materialType) {
+        return api.getDraftTemplateSequence(materialType).then(function (res) {
+          ctx.commit('SET_SEQUENCE', res.data);
+          return res.data;
+        });
+      },
+      setSequence: function (ctx, payload) {
+        var template = payload && payload.template !== undefined ? payload.template : payload;
+        var materialType = payload && payload.material_type;
+        return api.setDraftTemplateSequence(template, materialType).then(function (res) {
+          ctx.commit('SET_SEQUENCE', res.data);
+          return res.data;
+        });
+      },
+      init: function (ctx) {
+        if (!ctx.state.setting || !ctx.state.setting.template) {
+          ctx.commit('SET_SETTING', { template: 'sequence', material_type: 'image' });
+        }
+        return ctx.dispatch('loadSequence').then(function () {
+          return ctx.state.setting;
+        });
+      }
+    }
+  };
+
+  var FALLBACK_OPTIONS = [
+    { value: 'random', label: '随机', hint: '每次从全部可用模板中随机选择' },
+    { value: 'sequence', label: '按模板顺序', hint: '每成功生成一个草稿后切换到下一个模板，末尾循环' },
+    { value: 'template_01', label: '模板01', hint: '使用模板01生成剪映草稿' }
+  ];
+
+  Vue.component('video-draft-preview', {
+    template: ViyaTemplates.get('videoDraft/video-draft-preview'),
+    props: {
+      preview: { type: Object, default: null },
+      emptyTitle: { type: String, default: '随机模板' },
+      emptyDescription: { type: String, default: '生成时随机选择预览样式' }
+    },
+    computed: {
+      previewScale: function () {
+        if (!this.preview) return 1;
+        return Math.min(
+          170 / Math.max(1, Number(this.preview.width || 1080)),
+          250 / Math.max(1, Number(this.preview.height || 1920))
+        );
+      },
+      canvasStyle: function () {
+        if (!this.preview) return {};
+        return {
+          width: Math.round(Number(this.preview.width || 1080) * this.previewScale) + 'px',
+          height: Math.round(Number(this.preview.height || 1920) * this.previewScale) + 'px'
+        };
+      }
+    },
+    methods: {
+      layerCenterStyle: function (layer) {
+        var x = Number(layer.x || 0) * 50;
+        var y = Number(layer.y || 0) * 50;
+        return {
+          left: 50 + x + '%',
+          top: 50 - y + '%'
+        };
+      },
+      imageLayerStyle: function (layer) {
+        var style = this.layerCenterStyle(layer);
+        style.width = Math.round(Number(this.preview.width || 1080) * this.previewScale) + 'px';
+        style.height = Math.round(Number(this.preview.height || 1920) * this.previewScale) + 'px';
+        style.opacity = Number(layer.opacity == null ? 1 : layer.opacity);
+        style.transform = 'translate(-50%, -50%)';
+        style.zIndex = 2;
+        return style;
+      },
+      imageStyle: function (layer) {
+        var scaleX = Number(layer.scale_x == null ? 1 : layer.scale_x);
+        var scaleY = Number(layer.scale_y == null ? 1 : layer.scale_y);
+        return {
+          objectFit: layer.fit || 'contain',
+          transform: 'scale(' + scaleX + ', ' + scaleY + ')'
+        };
+      },
+      textLayerStyle: function (layer) {
+        var style = this.layerCenterStyle(layer);
+        var fontSize = Math.max(1, Number(layer.size || 40) * this.previewScale * 5);
+        var stroke = Math.max(0, Number(layer.border_width || 0) * this.previewScale * 0.08);
+        var alignments = ['left', 'center', 'right'];
+        if (layer.width != null && layer.width !== '') {
+          style.width = Math.round(Number(layer.width) * 100 / Math.max(1, Number(this.preview.width || 1080))) + '%';
+          if (layer.auto_wrapping === false) {
+            style.whiteSpace = 'nowrap';
+            style.wordBreak = 'normal';
+          }
+        } else if (layer.auto_wrapping === false) {
+          style.width = 'auto';
+          style.maxWidth = '96%';
+          style.whiteSpace = 'nowrap';
+          style.wordBreak = 'normal';
+        } else {
+          style.width = Math.max(20, Math.min(100, Number(layer.max_line_width || 0.82) * 100)) + '%';
+        }
+        style.color = layer.color || '#ffffff';
+        style.fontFamily = layer.font || 'Microsoft YaHei';
+        style.fontSize = fontSize + 'px';
+        style.fontWeight = layer.bold ? '700' : '400';
+        style.textAlign = alignments[Number(layer.align)] || 'center';
+        style.opacity = Number(layer.opacity == null ? 1 : layer.opacity);
+        style.transform = 'translate(-50%, -50%)';
+        style.textShadow = stroke > 0
+          ? [
+            '-' + stroke + 'px 0 ' + layer.border_color,
+            stroke + 'px 0 ' + layer.border_color,
+            '0 -' + stroke + 'px ' + layer.border_color,
+            '0 ' + stroke + 'px ' + layer.border_color
+          ].join(',')
+          : 'none';
+        return style;
+      }
+    }
+  });
+
+  Vue.component('video-draft-tab-rules', {
+    template: ViyaTemplates.get('videoDraft/video-draft-tab-rules'),
+    data: function () {
+      return { sequenceSaving: false };
+    },
+    computed: {
+      setting: function () {
+        return this.$store.state.draft_setting.setting;
+      },
+      sequence: function () {
+        return this.$store.state.draft_setting.sequence;
+      },
+      running: function () {
+        return this.$store.state.action.running;
+      },
+      concreteTemplateOptions: function () {
+        var mt = (this.setting && this.setting.material_type) || 'image';
+        return this.templateOptions.filter(function (item) {
+          if (item.value === 'random' || item.value === 'sequence' || item.error) return false;
+          return !item.material_type || item.material_type === mt;
+        });
+      },
+      templateOptions: function () {
+        var dict = this.$store.state.dict.options;
+        return dict && Array.isArray(dict.draftTemplates) && dict.draftTemplates.length
+          ? dict.draftTemplates
+          : FALLBACK_OPTIONS;
+      },
+      selectableTemplateOptions: function () {
+        return this.templateOptions.filter(function (item) {
+          return item.value === 'random' || item.value === 'sequence';
+        }).concat(this.concreteTemplateOptions);
+      },
+      selectedTemplateOption: function () {
+        var key = this.setting && this.setting.template;
+        return this.selectableTemplateOptions.find(function (item) {
+          return item.value === key;
+        }) || null;
+      },
+      selectedTemplatePreview: function () {
+        if (this.setting && this.setting.template === 'sequence') return null;
+        return (this.selectedTemplateOption && this.selectedTemplateOption.cover_preview) || null;
+      },
+      templateHint: function () {
+        return (this.selectedTemplateOption && this.selectedTemplateOption.hint) || '';
+      },
+      previewEmptyTitle: function () {
+        if (this.selectedTemplateOption && this.selectedTemplateOption.error) return '模板加载失败';
+        var template = this.setting && this.setting.template;
+        if (template === 'sequence') return '顺序模板';
+        if (template === 'random') return '随机模板';
+        return '';
+      },
+      previewEmptyDescription: function () {
+        if (this.selectedTemplateOption && this.selectedTemplateOption.error) {
+          return this.selectedTemplateOption.error;
+        }
+        return this.setting && this.setting.template === 'sequence'
+          ? '生成时按顺序选择预览样式'
+          : '生成时随机选择预览样式';
+      }
+    },
+    created: function () {
+      var self = this;
+      this.$store.dispatch('dict/load').then(function () {
+        if (this.setting && !this.setting.material_type) {
+          this.$set(this.setting, 'material_type', 'image');
+          this.patch();
+        }
+        var current = self.setting && self.setting.template;
+        var exists = self.templateOptions.some(function (item) {
+          return item.value === current && !item.error;
+        });
+        if (!exists && self.setting) {
+          self.setting.template = 'sequence';
+          self.patch();
+        }
+      });
+    },
+    methods: {
+      sequenceOptionLabel: function (item) {
+        var index = this.concreteTemplateOptions.indexOf(item);
+        return (index + 1) + '/' + this.concreteTemplateOptions.length + ' · ' + item.label;
+      },
+      changeSequence: function (template) {
+        var self = this;
+        this.sequenceSaving = true;
+        this.$store.dispatch('draft_setting/setSequence', {
+          template: template,
+          material_type: this.setting.material_type
+        }).then(
+          function () {
+            self.sequenceSaving = false;
+            self.$message.success('当前模板顺序已更新');
+          },
+          function () {
+            self.sequenceSaving = false;
+          }
+        );
+      },
+      patch: function () {
+        var self = this;
+        var previousType = this.$store.state.draft_setting.setting &&
+          this.$store.state.draft_setting.setting.material_type;
+        var newType = this.setting.material_type || 'image';
+        this.$store.commit(
+          'draft_setting/PATCH_SETTING',
+          Object.assign({}, this.setting)
+        );
+        // 切换素材类型时，把该类型的当前顺序重置到第一个模板
+        if (previousType && previousType !== newType) {
+          var first = this.concreteTemplateOptions[0];
+          if (first) {
+            this.$store.dispatch('draft_setting/setSequence', {
+              template: first.value,
+              material_type: newType
+            });
+          } else {
+            this.$store.dispatch('draft_setting/loadSequence', newType);
+          }
+        }
+      },
+      openTemplateDir: function () {
+        api.openDraftTemplateDir();
+      }
+    }
+  });
+
+})(window);
+</script>

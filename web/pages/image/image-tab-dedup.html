@@ -1,0 +1,31 @@
+<div class="panel-pad" v-if="setting">
+  <div class="viya-page-file" title="image/image-tab-dedup.html">image/image-tab-dedup.html</div>
+  <p class="field-hint">降低批量出图相似度。文本类可能轻微改变排版；底图 / 文件类不影响文字清晰度。</p>
+  <div style="margin-bottom:10px">
+    <el-button @click="setAll(true)">全勾选</el-button>
+    <el-button @click="setAll(false)">全取消</el-button>
+    <el-button type="primary" :loading="saving" @click="saveDedup">保存</el-button>
+  </div>
+  <div v-for="section in sections" :key="section.section">
+    <div class="dedup-section">{{ section.section }}</div>
+    <div v-for="item in section.list" :key="item.key" style="margin:4px 0">
+      <el-checkbox :value="!!setting[item.key]" :disabled="!!item.disabled" @change="onChange(item.key, $event)">{{ item.label }}</el-checkbox>
+    </div>
+  </div>
+</div>
+
+<style>
+.panel-pad {
+  padding: 12px 14px;
+}
+.field-hint {
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.dedup-section {
+  font-weight: 700;
+  margin: 10px 0 6px;
+  color: #374151;
+}
+</style>

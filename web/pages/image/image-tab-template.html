@@ -1,0 +1,82 @@
+<div class="panel-pad" v-if="setting">
+  <div class="viya-page-file" title="image/image-tab-template.html">image/image-tab-template.html</div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <div style="flex:1;min-width:260px">
+      <div style="margin-bottom:8px">
+        <el-button size="mini" type="primary" @click="addLayer">新增图层</el-button>
+        <el-button size="mini" :disabled="!current" @click="removeLayer">删除图层</el-button>
+      </div>
+      <el-table :data="layers" size="mini" highlight-current-row height="220" @current-change="onSelect">
+        <el-table-column prop="name" label="图层"></el-table-column>
+        <el-table-column prop="sample_text" label="示例" show-overflow-tooltip></el-table-column>
+      </el-table>
+      <el-form v-if="current" label-width="90px" size="mini" style="margin-top:12px">
+        <el-form-item label="名称">
+          <el-input v-model="current.name" @change="commit"></el-input>
+        </el-form-item>
+        <el-form-item label="示例文案">
+          <el-input v-model="current.sample_text" type="textarea" :rows="2" @change="commit"></el-input>
+        </el-form-item>
+        <el-form-item label="字体">
+          <el-input v-model="current.font_family" @change="commit"></el-input>
+        </el-form-item>
+        <el-form-item label="字号">
+          <el-input-number v-model="current.font_size" :min="8" :max="400" @change="commit"></el-input-number>
+        </el-form-item>
+        <el-form-item label="颜色">
+          <el-color-picker v-model="current.font_color" @change="commit"></el-color-picker>
+        </el-form-item>
+        <el-form-item label="描边">
+          <el-input-number v-model="current.stroke_size" :min="0" :max="20" @change="commit"></el-input-number>
+          <el-color-picker v-model="current.stroke_color" style="margin-left:8px" @change="commit"></el-color-picker>
+        </el-form-item>
+        <el-form-item label="位置">
+          <el-select v-model="current.text_position" @change="commit">
+            <el-option label="顶部" value="top"></el-option>
+            <el-option label="居中" value="center"></el-option>
+            <el-option label="底部" value="bottom"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="对齐">
+          <el-select v-model="current.text_align" @change="commit">
+            <el-option label="左" value="left"></el-option>
+            <el-option label="中" value="center"></el-option>
+            <el-option label="右" value="right"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="动效">
+          <el-select v-model="current.effect" @change="commit">
+            <el-option v-for="e in effects" :key="e.value" :label="e.label" :value="e.value"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="每行字数">
+          <el-input-number v-model="current.max_chars_per_line" :min="1" :max="100" @change="commit"></el-input-number>
+        </el-form-item>
+      </el-form>
+    </div>
+    <div style="flex:1;min-width:220px">
+      <image-preview
+        :width="setting.width"
+        :height="setting.height"
+        :layers="layers"
+        :layer-style="layerStyle"
+      ></image-preview>
+    </div>
+  </div>
+</div>
+
+<style>
+.panel-pad {
+  padding: 12px 14px;
+}
+.field-hint {
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+}
+</style>

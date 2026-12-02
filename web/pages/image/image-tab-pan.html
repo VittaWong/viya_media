@@ -1,0 +1,50 @@
+<div class="panel-pad">
+  <div class="viya-page-file" title="image/image-tab-pan.html">image/image-tab-pan.html</div>
+  <p class="field-hint" style="margin-bottom:16px">
+    填写百度网盘登录 Cookie 与提取码，保存后用于「获取网盘链接」。可从浏览器开发者工具中复制整段 Cookie。提取码为空时使用随机码。
+  </p>
+  <p class="pan-url">https://pan.baidu.com/disk/main#/index?category=all</p>
+  <el-form label-width="90px" size="mini" @submit.native.prevent>
+    <el-form-item label="Cookie">
+      <el-input
+        type="textarea"
+        v-model="cookie"
+        :rows="10"
+        placeholder="例如 BDUSS=...; STOKEN=...; BAIDUID=..."
+      ></el-input>
+    </el-form-item>
+    <el-form-item label="提取码">
+      <el-input
+        v-model="pwd"
+        maxlength="4"
+        placeholder="留空则随机生成"
+        style="max-width:160px"
+      ></el-input>
+    </el-form-item>
+    <el-form-item>
+      <el-button type="primary" :loading="saving" @click="saveCookie">保存</el-button>
+    </el-form-item>
+  </el-form>
+</div>
+
+<style>
+.panel-pad {
+  padding: 12px 14px;
+}
+.field-hint {
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.pan-url {
+  margin: 0 0 16px;
+  padding: 8px 10px;
+  color: #334155;
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: break-all;
+  background: #f8fafc;
+  border: 1px solid #e8ecf1;
+  border-radius: 6px;
+}
+</style>

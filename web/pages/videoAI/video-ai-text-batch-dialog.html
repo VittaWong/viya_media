@@ -1,0 +1,204 @@
+<el-dialog title="批量编辑AI视频文案" :visible.sync="dialogVisible" :close-on-click-modal="false" width="960px" top="5vh"
+  @open="onOpen">
+  <div class="viya-page-file" title="videoAI/video-ai-text-batch-dialog.html">videoAI/video-ai-text-batch-dialog.html
+  </div>
+  <div class="script-batch-editor">
+    <el-alert type="info" :closable="false" :title="'已选择 ' + forms.length + ' 条文案，可从上往下依次修改后统一保存'"></el-alert>
+    <div v-for="(form, index) in forms" :key="form.id" class="script-batch-editor__item">
+      <div class="script-batch-editor__heading">第 {{ index + 1 }} 条</div>
+      <el-form label-width="80px" size="small">
+        <el-form-item label="标题">
+          <el-input v-model="form.title" placeholder="文案标题"></el-input>
+        </el-form-item>
+        <el-row :gutter="16">
+          <el-col :span="12">
+            <el-form-item label="小标题1">
+              <el-input v-model="form.subtitle1" placeholder="小标题1"></el-input>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="小标题2">
+              <el-input v-model="form.subtitle2" placeholder="小标题2"></el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
+
+        <div v-for="(seg, segIndex) in form.segments" :key="segIndex" class="ai-segment ai-segment--batch">
+          <div class="ai-segment__head">
+            <span class="ai-segment__title">第 {{ segIndex + 1 }} 段</span>
+            <span class="ai-segment__actions">
+              <el-button type="text" size="mini" :disabled="segIndex === 0"
+                @click="moveSegment(form, segIndex, -1)">上移</el-button>
+              <el-button type="text" size="mini" :disabled="segIndex === form.segments.length - 1"
+                @click="moveSegment(form, segIndex, 1)">下移</el-button>
+              <el-button type="text" size="mini" class="is-danger" :disabled="form.segments.length <= 1"
+                @click="removeSegment(form, segIndex)">删除</el-button>
+            </span>
+          </div>
+          <el-form-item label="文案">
+            <el-input v-model="seg.text" type="textarea" autosize placeholder="该段文案/配音"></el-input>
+          </el-form-item>
+          <el-form-item label="图片提示词">
+            <el-input v-model="seg.image_prompt" type="textarea" autosize placeholder="图片提示词"></el-input>
+          </el-form-item>
+          <el-form-item label="视频提示词">
+            <el-input v-model="seg.video_prompt" type="textarea" autosize placeholder="视频提示词"></el-input>
+          </el-form-item>
+        </div>
+
+        <el-form-item>
+          <el-button type="primary" plain size="mini" icon="el-icon-plus" @click="addSegment(form)">添加一段</el-button>
+        </el-form-item>
+      </el-form>
+    </div>
+  </div>
+  <div slot="footer">
+    <el-button @click="dialogVisible = false">取消</el-button>
+    <el-button type="primary" :loading="saving" @click="saveAll">保存全部</el-button>
+  </div>
+</el-dialog>
+
+<script>
+  var api = ViyaApi;
+  var emptySegment = ViyaVideoAi.emptySegment;
+  var normalizeSegments = ViyaVideoAi.normalizeSegments;
+
+  Vue.component('video-ai-text-batch-dialog', {
+    props: {
+      visible: Boolean,
+      scripts: { type: Array, default: function () { return []; } }
+    },
+    template: ViyaTemplates.get('videoAI/video-ai-text-batch-dialog'),
+    data: function () {
+      return {
+        forms: [],
+        saving: false
+      };
+    },
+    computed: {
+      dialogVisible: {
+        get: function () {
+          return this.visible;
+        },
+        set: function (value) {
+          this.$emit('update:visible', value);
+        }
+      }
+    },
+    methods: {
+      emptySegment: emptySegment,
+      onOpen: function () {
+        this.forms = this.scripts.map(function (script) {
+          var segs = normalizeSegments(script.content);
+          return {
+            id: script.id,
+            title: script.title || '',
+            subtitle1: script.subtitle1 || '',
+            subtitle2: script.subtitle2 || '',
+            segments: segs.length ? segs : [emptySegment()]
+          };
+        });
+      },
+      addSegment: function (form) {
+        form.segments.push(emptySegment());
+      },
+      removeSegment: function (form, index) {
+        form.segments.splice(index, 1);
+        if (!form.segments.length) form.segments.push(emptySegment());
+      },
+      moveSegment: function (form, index, offset) {
+        var target = index + offset;
+        if (target < 0 || target >= form.segments.length) return;
+        var moved = form.segments.splice(index, 1)[0];
+        form.segments.splice(target, 0, moved);
+      },
+      saveAll: function () {
+        var self = this;
+        for (var i = 0; i < this.forms.length; i++) {
+          var form = this.forms[i];
+          if (!form.title.trim()) {
+            this.$message.warning('第 ' + (i + 1) + ' 条的标题不能为空');
+            return;
+          }
+          if (!form.segments.length) {
+            this.$message.warning('第 ' + (i + 1) + ' 条至少需要一个段落');
+            return;
+          }
+          for (var j = 0; j < form.segments.length; j++) {
+            if (!(form.segments[j].text || '').trim()) {
+              this.$message.warning('第 ' + (i + 1) + ' 条第 ' + (j + 1) + ' 段的文案不能为空');
+              return;
+            }
+          }
+        }
+        this.saving = true;
+        Promise.all(
+          this.forms.map(function (form) {
+            return api.updateVideoAiScript(form.id, {
+              title: form.title,
+              subtitle1: form.subtitle1,
+              subtitle2: form.subtitle2,
+              content: JSON.stringify(form.segments)
+            });
+          })
+        )
+          .then(function () {
+            self.$emit('saved', self.forms.length);
+            self.dialogVisible = false;
+          })
+          .finally(function () {
+            self.saving = false;
+          });
+      }
+    }
+  });
+
+</script>
+
+<style>
+  .script-batch-editor {
+    max-height: 72vh;
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+
+  .script-batch-editor__item {
+    margin-top: 16px;
+    padding: 16px 16px 2px;
+    border: 1px solid #dcdfe6;
+    border-radius: 8px;
+    background: #fafbfc;
+  }
+
+  .script-batch-editor__heading {
+    margin-bottom: 12px;
+    color: #303133;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .ai-segment--batch {
+    margin: 0 0 10px;
+    padding: 10px 10px 0;
+    border: 1px solid #e4e7ed;
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  .ai-segment__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .ai-segment__title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #303133;
+  }
+
+  .ai-segment__actions .el-button.is-danger {
+    color: #f56c6c;
+  }
+</style>

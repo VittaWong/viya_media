@@ -1,0 +1,284 @@
+<div class="panel-pad layer-editor" v-if="setting">
+  <div class="viya-page-file" title="video/video-tab-template.html">video/video-tab-template.html</div>
+  <div class="layer-editor-left">
+    <el-button
+      class="layer-enable-btn"
+      :type="setting.template_enabled ? 'primary' : 'danger'"
+      size="mini"
+      @click="toggleEnabled"
+    >{{ setting.template_enabled ? '已启用' : '已停用' }}</el-button>
+
+    <video-preview
+      :canvas-style="canvasStyle"
+      :image-layers="imageLayers"
+      :text-layers="textLayers"
+      :layers="layers"
+      :image-layer-style="imageLayerStyle"
+      :text-layer-style="textLayerStyle"
+      :layer-media-url="layerMediaUrl"
+      :display-text="displayText"
+      empty-text="模板预览区"></video-preview>
+    <div class="field-hint">画布 {{ canvasW }}×{{ canvasH }} · 全程叠加</div>
+
+    <div class="layer-toolbar">
+      <el-button size="mini" type="primary" @click="addLayer">添加</el-button>
+      <el-button size="mini" :disabled="!current" @click="renameLayer">重命名</el-button>
+      <el-button size="mini" type="danger" plain :disabled="!current" @click="removeLayer">删除</el-button>
+    </div>
+    <div class="layer-list">
+      <div
+        v-for="(layer, idx) in layers"
+        :key="idx"
+        class="layer-list-item"
+        :class="{ active: idx === currentIndex }"
+        @click="currentIndex = idx"
+      >{{ idx + 1 }}. {{ layer.name || ('图层' + (idx + 1)) }}</div>
+      <div v-if="!layers.length" class="layer-list-empty">暂无图层，点击「添加」</div>
+    </div>
+
+    <div class="layer-preset-bar">
+      <el-select v-model="selectedPreset" clearable placeholder="预设模板" size="mini" style="width:100%" @change="loadPreset">
+        <el-option v-for="(v, name) in presets" :key="name" :label="name" :value="name"></el-option>
+      </el-select>
+      <div style="margin-top:6px;display:flex;gap:6px">
+        <el-button size="mini" style="flex:1" @click="savePreset">保存</el-button>
+        <el-button size="mini" type="danger" plain style="flex:1" :disabled="!selectedPreset" @click="removePreset">删除</el-button>
+      </div>
+    </div>
+  </div>
+
+  <div class="layer-editor-right" v-if="current">
+    <el-form label-width="90px" size="mini">
+      <el-form-item label="文本类型">
+        <el-select v-model="current.preview_type" style="width:100%" @change="commit">
+          <el-option v-for="t in previewTypes" :key="t" :label="t" :value="t"></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item v-if="isImageLayer(current)" label="媒体路径">
+        <el-input v-model="currentMediaPath" placeholder="本地图片完整路径" @change="onMediaPath">
+          <el-button slot="append" @click="clearMedia">清空</el-button>
+        </el-input>
+      </el-form-item>
+      <el-form-item v-if="isImageLayer(current)" label="缩放">
+        <el-slider v-model="current.image_scale" :min="10" :max="300" show-input @change="commit"></el-slider>
+      </el-form-item>
+      <el-form-item v-if="!isImageLayer(current)" label="文字">
+        <el-input v-model="current.text" type="textarea" :rows="3" placeholder="预览用示例文字" @change="commit"></el-input>
+      </el-form-item>
+      <el-form-item v-if="!isImageLayer(current)" label="字体">
+        <el-select v-model="current.font" filterable allow-create default-first-option style="width:100%" @change="commit">
+          <el-option v-for="f in fonts" :key="f" :label="f" :value="f"></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item v-if="!isImageLayer(current)" label="字号">
+        <el-input-number v-model="current.size" :min="8" :max="400" @change="commit"></el-input-number>
+      </el-form-item>
+      <el-form-item v-if="!isImageLayer(current)" label="每行字数">
+        <el-input-number v-model="current.max_chars_per_line" :min="1" :max="200" @change="commit"></el-input-number>
+      </el-form-item>
+      <el-form-item v-if="!isImageLayer(current)" label="文字颜色">
+        <el-color-picker v-model="current.color" @change="commit"></el-color-picker>
+        <el-select v-model="current.color" size="mini" style="width:140px;margin-left:8px" @change="commit">
+          <el-option v-for="c in colors" :key="c" :label="c" :value="c"></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item v-if="!isImageLayer(current)" label="描边">
+        <el-input-number v-model="current.stroke" :min="0" :max="30" @change="commit"></el-input-number>
+        <el-color-picker v-model="current.stroke_color" style="margin-left:8px" @change="commit"></el-color-picker>
+      </el-form-item>
+      <el-form-item v-if="!isImageLayer(current)" label="字体风格">
+        <el-checkbox v-model="current.bold" @change="commit">粗体</el-checkbox>
+        <el-checkbox v-model="current.italic" @change="commit">斜体</el-checkbox>
+      </el-form-item>
+      <el-form-item label="垂直位置">
+        <el-select v-model="current.position" style="width:100%" @change="commit">
+          <el-option label="顶部" value="top"></el-option>
+          <el-option label="居中" value="center"></el-option>
+          <el-option label="底部" value="bottom"></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item v-if="current.position === 'top'" label="距顶部">
+        <el-input-number v-model="current.margin_y" :min="0" :max="2000" @change="commit"></el-input-number>
+      </el-form-item>
+      <el-form-item v-if="current.position === 'bottom'" label="距底部">
+        <el-input-number v-model="current.offset_bottom" :min="0" :max="2000" @change="commit"></el-input-number>
+      </el-form-item>
+      <el-form-item v-if="current.position === 'center'" label="居中偏移">
+        <el-input-number v-model="current.offset_center" :min="-2000" :max="2000" @change="commit"></el-input-number>
+      </el-form-item>
+      <el-form-item label="水平对齐">
+        <el-select v-model="current.text_align" style="width:100%" @change="commit">
+          <el-option label="居中" value="center"></el-option>
+          <el-option label="左对齐" value="left"></el-option>
+          <el-option label="右对齐" value="right"></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item label="左右边距">
+        <el-input-number v-model="current.margin_x" :min="0" :max="1000" @change="commit"></el-input-number>
+      </el-form-item>
+    </el-form>
+  </div>
+  <div class="layer-editor-right layer-editor-empty" v-else>
+    <div class="field-hint">请选择或添加图层进行编辑</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var templateDef = window.ViyaVideoLayerEditor('template');
+  Vue.component('video-tab-template', {
+    template: ViyaTemplates.get('video/video-tab-template'),
+    data: templateDef.data,
+    computed: templateDef.computed,
+    watch: templateDef.watch,
+    created: function () {
+      this.loadPresets();
+    },
+    methods: Object.assign({}, templateDef.methods, {
+      loadPresets: function () {
+        var self = this;
+        ViyaApi.getVideoDraftTemplate().then(function (res) {
+          var data = (res && res.data) || res || {};
+          self.presets = data.template || {};
+        });
+      },
+      loadPreset: function (name) {
+        if (!name || !this.presets[name]) return;
+        this.$store.commit(
+          'video_setting/SET_SETTING',
+          Object.assign({}, this.setting, this.presets[name])
+        );
+        this.currentIndex = 0;
+        this.$message.success('已加载模板：' + name);
+      },
+      savePreset: function () {
+        var self = this;
+        this.$prompt('模板名称', '保存视频编辑模板', {
+          inputValue: this.selectedPreset || '默认模板',
+          confirmButtonText: '保存',
+          cancelButtonText: '取消'
+        })
+          .then(function (res) {
+            var value = res.value;
+            if (!value) return;
+            var next = Object.assign({}, self.presets);
+            next[value] = Object.assign({}, self.setting);
+            return ViyaApi.saveVideoDraftTemplate(next).then(function () {
+              self.presets = next;
+              self.selectedPreset = value;
+              self.$message.success('模板已保存');
+            });
+          })
+          .catch(function () {});
+      },
+      removePreset: function () {
+        var self = this;
+        if (!this.selectedPreset) return;
+        var next = Object.assign({}, this.presets);
+        delete next[this.selectedPreset];
+        ViyaApi.saveVideoDraftTemplate(next).then(function () {
+          self.presets = next;
+          self.selectedPreset = '';
+          self.$message.success('模板已删除');
+        });
+      }
+    })
+  });
+})();
+</script>
+
+<style>
+.panel-pad {
+  padding: 12px 14px;
+}
+.field-hint {
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+}
+.layer-editor {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  /* 不设 min-height，避免把右侧面板撑出整页纵向滚动 */
+  min-height: 0;
+}
+.layer-editor-left {
+  width: 240px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.layer-editor-right {
+  flex: 1;
+  min-width: 0;
+  padding-right: 4px;
+}
+.layer-editor-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+.layer-enable-btn {
+  width: 100%;
+  font-weight: 600;
+}
+.layer-toolbar {
+  display: flex;
+  gap: 6px;
+}
+.layer-toolbar .el-button {
+  flex: 1;
+}
+.layer-list {
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  padding: 3px;
+}
+.layer-list-item {
+  height: 30px;
+  line-height: 30px;
+  padding: 0 8px;
+  margin: 1px 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 5px;
+  background: #f9fafb;
+  color: #374151;
+  font-size: 13px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.layer-list-item:hover {
+  border-color: #93c5fd;
+}
+.layer-list-item.active {
+  background: #dbeafe;
+  border-color: #60a5fa;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+.layer-list-empty {
+  padding: 16px 8px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 12px;
+}
+.layer-preset-bar {
+  margin-top: 4px;
+}
+</style>

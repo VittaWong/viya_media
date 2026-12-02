@@ -1,0 +1,131 @@
+<div class="json-parser">
+  <div class="json-parser-actions">
+    <el-button type="primary" @click="encode">Base64 编码</el-button>
+    <el-button @click="decode">Base64 解码</el-button>
+    <el-button @click="clearAll">清空</el-button>
+  </div>
+  <div v-if="error" class="json-parser-error">{{ error }}</div>
+  <div class="json-parser-body">
+    <div class="json-parser-pane">
+      <div class="json-parser-label">输入</div>
+      <el-input v-model="input" type="textarea" resize="none" placeholder="输入文本或 Base64 内容"></el-input>
+    </div>
+    <div class="json-parser-pane">
+      <div class="json-parser-label">结果（可选择复制）</div>
+      <el-input :value="output" type="textarea" resize="none" readonly placeholder="编码或解码结果"></el-input>
+    </div>
+  </div>
+</div>
+
+<script>
+  Vue.component('base64-tool', {
+    template: ViyaTemplates.get('tool/base64-tool'),
+    data: function () {
+      return { input: '', output: '', error: '' };
+    },
+    methods: {
+      encode: function () {
+        var text = this.input || '';
+        if (!text) {
+          this.error = '请输入要编码的文本';
+          this.output = '';
+          return;
+        }
+        try {
+          this.output = btoa(unescape(encodeURIComponent(text)));
+          this.error = '';
+        } catch (e) {
+          this.output = '';
+          this.error = '编码失败：' + ((e && e.message) || e);
+        }
+      },
+      decode: function () {
+        var text = (this.input || '').trim();
+        if (!text) {
+          this.error = '请输入要解码的 Base64 文本';
+          this.output = '';
+          return;
+        }
+        try {
+          this.output = decodeURIComponent(escape(atob(text.replace(/\s/g, ''))));
+          this.error = '';
+        } catch (e) {
+          this.output = '';
+          this.error = '解码失败：不是有效的 Base64 文本';
+        }
+      },
+      clearAll: function () {
+        this.input = '';
+        this.output = '';
+        this.error = '';
+      }
+    },
+    created: function () {
+      this.$store.dispatch('workspace/switchWorkspace', 'base64Tool');
+    }
+  });
+</script>
+
+<style>
+  .json-parser {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-sizing: border-box;
+  }
+
+  .json-parser-actions {
+    flex-shrink: 0;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .json-parser-error {
+    flex-shrink: 0;
+    margin-bottom: 10px;
+    padding: 6px 10px;
+    color: #f56c6c;
+    background: #fef0f0;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  .json-parser-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    gap: 12px;
+  }
+
+  .json-parser-pane {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .json-parser-label {
+    flex-shrink: 0;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5a6577;
+  }
+
+  .json-parser-pane .el-textarea {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .json-parser-pane .el-textarea__inner {
+    height: 100% !important;
+    font-family: Consolas, Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+</style>

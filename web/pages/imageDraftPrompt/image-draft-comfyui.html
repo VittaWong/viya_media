@@ -1,0 +1,91 @@
+<div class="settings-panel">
+  <div class="viya-page-file" title="imageDraftPrompt/image-draft-comfyui.html">
+    imageDraftPrompt/image-draft-comfyui.html</div>
+  <el-tabs v-model="activeTab" class="settings-tabs">
+    <el-tab-pane label="生图设置" name="comfyui">
+      <div class="draft-comfyui-scroll">
+        <p class="field-hint">草稿生图使用的独立 ComfyUI 配置，保存后写入本地配置，不影响批量作图。</p>
+        <el-form label-width="96px" size="mini">
+          <div class="form-grid-2">
+            <el-form-item label="图片宽度">
+              <el-input-number v-model="setting.width" :min="1" :step="64" controls-position="right"></el-input-number>
+            </el-form-item>
+            <el-form-item label="图片高度">
+              <el-input-number v-model="setting.height" :min="1" :step="64" controls-position="right"></el-input-number>
+            </el-form-item>
+            <el-form-item label="批量数量">
+              <el-input-number v-model="setting.batch_size" :min="1" :max="100"
+                controls-position="right"></el-input-number>
+            </el-form-item>
+          </div>
+          <el-form-item label="ComfyUI目录">
+            <el-input v-model="setting.comfyui_path" placeholder="例如 F:\comfyUI\ComfyUI"></el-input>
+          </el-form-item>
+          <el-form-item label="输出目录">
+            <el-input v-model="setting.output_path"
+              placeholder="例如 H:\viya_media\tmp\content_ai_draw_output"></el-input>
+          </el-form-item>
+          <el-form-item label="创建文件夹">
+            <el-switch v-model="setting.create_folder"></el-switch>
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" :loading="saving" @click="save">保存生图设置</el-button>
+            <el-button @click="reset">恢复默认</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-tab-pane>
+  </el-tabs>
+</div>
+
+<style>
+  .settings-panel {
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .settings-tabs {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .settings-tabs>.el-tabs__header {
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  .settings-tabs>.el-tabs__content {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .draft-comfyui-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 12px 14px;
+    box-sizing: border-box;
+  }
+
+  .field-hint {
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0 0 16px;
+  }
+
+  .form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+  }
+</style>

@@ -1,0 +1,88 @@
+<div class="panel-pad" v-if="setting">
+  <div class="viya-page-file" title="video/video-tab-voice.html">video/video-tab-voice.html</div>
+  <el-form label-width="96px" size="mini">
+    <el-form-item label="配音员">
+      <el-select v-model="setting.speaker" filterable style="width:100%" @change="patch">
+        <el-option v-for="s in speakers" :key="s.label" :label="s.hint ? s.label + ' · ' + s.hint : s.label" :value="s.label"></el-option>
+      </el-select>
+    </el-form-item>
+    <el-form-item label="语速">
+      <el-slider v-model="setting.speech_rate" :min="-50" :max="50" show-input @change="patch"></el-slider>
+    </el-form-item>
+    <el-form-item label="音调">
+      <el-slider v-model="setting.pitch" :min="-50" :max="50" show-input @change="patch"></el-slider>
+    </el-form-item>
+    <el-form-item label="自动配音">
+      <el-switch v-model="setting.auto_voice" @change="patch"></el-switch>
+    </el-form-item>
+    <div class="form-grid-2">
+      <el-form-item label="片头停顿">
+        <el-input-number v-model="setting.pause_head" :min="0" :max="5" :step="0.1" :precision="1" @change="patch"></el-input-number>
+      </el-form-item>
+      <el-form-item label="片尾停顿">
+        <el-input-number v-model="setting.pause_tail" :min="0" :max="5" :step="0.1" :precision="1" @change="patch"></el-input-number>
+      </el-form-item>
+    </div>
+    <el-form-item label="段间停顿">
+      <el-input-number v-model="setting.pause_para" :min="0" :max="5" :step="0.1" :precision="1" @change="patch"></el-input-number>
+    </el-form-item>
+    <el-form-item label="试听文本">
+      <el-input v-model="setting.preview_text" type="textarea" :rows="4" @change="patch"></el-input>
+    </el-form-item>
+    <el-form-item>
+      <el-button type="primary" :loading="previewing" @click="doPreview">试听</el-button>
+    </el-form-item>
+    <audio v-if="audioUrl" :src="audioUrl" controls style="width:100%"></audio>
+  </el-form>
+</div>
+
+<script>
+Vue.component('video-tab-voice', {
+  template: ViyaTemplates.get('video/video-tab-voice'),
+  data: function () { return { previewing: false, audioUrl: '' }; },
+  computed: {
+    setting: function () { return this.$store.state.video_setting.setting; },
+    options: function () { return this.$store.state.dict.options; },
+    speakers: function () { return (this.options && this.options.speakers) || []; }
+  },
+  methods: {
+    patch: function () {
+      this.$store.commit('video_setting/PATCH_SETTING', Object.assign({}, this.setting));
+    },
+    doPreview: function () {
+      var self = this;
+      var text = (this.setting.preview_text || '').trim();
+      if (!text) {
+        this.$message.warning('请填写试听文本');
+        return;
+      }
+      this.previewing = true;
+      ViyaApi.previewVoice({
+        text: text,
+        speaker: this.setting.speaker,
+        speech_rate: this.setting.speech_rate,
+        pitch: this.setting.pitch,
+        volume: this.setting.voice_volume
+      }).then(function (res) {
+        self.audioUrl = 'data:' + res.data.mime + ';base64,' + res.data.base64;
+      }).finally(function () { self.previewing = false; });
+    }
+  }
+});
+</script>
+
+<style>
+.panel-pad {
+  padding: 12px 14px;
+}
+.field-hint {
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+}
+</style>

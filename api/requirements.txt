@@ -1,0 +1,23 @@
+# 读取视频/音频时长 + 合成用 ffmpeg 二进制
+imageio-ffmpeg>=0.4.9
+
+# 文案配音：仅 Edge-TTS（微软在线神经语音，需联网）
+# 7.2.7+ 修复 Sec-MS-GEC 鉴权导致的 403
+edge-tts>=7.2.7
+
+# 批量做图：文案叠底图
+zai-sdk==0.2.3
+
+# 前后端分离 API（Vue2 前端对接）
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.0.0
+requests>=2.31.0
+playwright==1.47.0
+
+# Markdown 文章转换
+Markdown>=3.6.0
+
+# 剪映草稿生成（video_draft 工作台）
+pyJianYingDraft==0.3.0
+lunardate==0.3.0
