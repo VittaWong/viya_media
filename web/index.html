@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Viya 批量创作</title>
+  <title>工作台</title>
   <link rel="stylesheet" href="css/vendor/element_ui.css?v=__ASSET_VERSION__" />
   <link rel="stylesheet" href="css/element-icons.css?v=__ASSET_VERSION__" />
   <link rel="stylesheet" href="css/app.css?v=__ASSET_VERSION__" />
@@ -16,6 +17,7 @@
     }
   </script>
 </head>
+
 <body>
   <noscript>请启用 JavaScript 以运行本应用。</noscript>
   <div id="app">
@@ -29,7 +31,11 @@
   <script src="js/vendor/axios.js"></script>
   <script src="js/vendor/element_ui.js"></script>
 
+  <!-- 离线资源包：内置模板与业务脚本，file:// 直开时无需 XHR -->
+  <script src="js/offline-bundle.js"></script>
+
   <!-- 基础业务 + 模板加载（结构在 web/pages/*.html） -->
   <script src="js/start.js?v=__ASSET_VERSION__"></script>
 </body>
+
 </html>

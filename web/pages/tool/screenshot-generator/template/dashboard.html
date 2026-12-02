@@ -1,0 +1,465 @@
+<div class="mock-dashboard">
+  <div class="dash-header">
+    <shot-status-bar :status-bar="statusBar"></shot-status-bar>
+    <shot-title text="流量主服务助手"></shot-title>
+    <shot-capsule></shot-capsule>
+    <div class="dash-account">账户：{{ account }} <span>›</span></div>
+    <div class="dash-income-line"><span>昨日收入（元）</span><span class="dash-detail">明细</span></div>
+    <div class="dash-income">{{ summary.yesterdayIncome }}</div>
+    <div class="dash-stats">
+      <div class="dash-stat"><span>日环比</span><b>{{ summary.dayOverDay }}</b></div>
+      <div class="dash-stat"><span>周同比</span><b>{{ summary.weekOverWeek }}</b></div>
+      <div class="dash-stat"><span>本月收入（元）</span><b>{{ summary.monthIncome }}</b></div>
+    </div>
+    <div class="dash-tabs">
+      <div class="dash-tab is-active">全部广告</div>
+      <div class="dash-tab">智能广告</div>
+    </div>
+  </div>
+
+  <div class="dash-warning">
+    <img class="dash-warn-icon" src="pages/tool/screenshot-generator/static/dashboard/ico1.png" alt="" />
+    <span>智能广告位发生变化，请及时更新</span>
+    <span class="dash-warn-arrow">›</span>
+  </div>
+
+  <div class="dash-content">
+    <div class="dash-section-head">
+      <h4>指标趋势</h4>
+      <div class="dash-dates"><span class="is-active">{{ rangeLabel }}</span><span>近30日</span><span>自定义 ▾</span></div>
+    </div>
+    <div class="dash-filters">
+      <div class="dash-filter-row"><span class="dash-filter-label">广告位</span><span class="dash-chip is-active">所有</span><span class="dash-chip">Banner</span><span class="dash-chip">激励</span><span class="dash-chip">插屏</span><span class="dash-chip">视频</span></div>
+      <div class="dash-filter-row dash-filter-row-indent"><span class="dash-chip">贴片</span><span class="dash-chip">格子</span><span class="dash-chip">封面</span><span class="dash-chip">原生模板</span></div>
+      <div class="dash-filter-row dash-filter-row-indent"><span class="dash-chip">支付后底部</span><span class="dash-chip">支付后优惠券</span></div>
+      <div class="dash-filter-row"><span class="dash-filter-label">指标</span><span class="dash-chip is-active">收入</span></div>
+    </div>
+
+    <div class="dash-chart">
+      <svg viewBox="0 0 486 190" aria-hidden="true">
+        <defs>
+          <linearGradient id="dash-area-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="150">
+            <stop offset="0%" stop-color="#56be69" stop-opacity="0.32"></stop>
+            <stop offset="55%" stop-color="#56be69" stop-opacity="0.10"></stop>
+            <stop offset="100%" stop-color="#56be69" stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+        <path class="dash-grid" :d="chart.gridPath"></path>
+        <path class="dash-area" fill="url(#dash-area-gradient)" :d="chart.areaPath"></path>
+        <polyline class="dash-line" :points="chart.points"></polyline>
+        <g class="dash-axis">
+          <path class="dash-axis-tick" fill="none" stroke="#dcdcdc" stroke-width="1" :d="chart.tickPath"></path>
+          <text v-for="tick in chart.yTicks" :key="'y-' + tick.label" x="472" :y="tick.y + 4">{{ tick.label }}</text>
+          <text v-for="tick in chart.xTicks" :key="'x-' + tick.label" :x="tick.x" y="172">{{ tick.label }}</text>
+        </g>
+      </svg>
+    </div>
+    <div class="dash-detail-link">数据明细 <img class="dash-detail-icon" src="pages/tool/screenshot-generator/static/dashboard/ico3.png" alt="" /></div>
+  </div>
+
+  <div class="dash-more">
+    <span class="dash-more-label">查看更多数据</span>
+    <span class="dash-more-link">
+      WE分析
+      <img class="dash-more-icon" src="pages/tool/screenshot-generator/static/dashboard/ico2.png" alt="" />
+    </span>
+  </div>
+
+  <div class="dash-nav">
+    <div class="dash-nav-item is-active">
+      <img class="dash-nav-icon" src="pages/tool/screenshot-generator/static/dashboard/bottom_ico1.png" alt="" />
+      <span>数据</span>
+    </div>
+    <div class="dash-nav-item">
+      <img class="dash-nav-icon" src="pages/tool/screenshot-generator/static/dashboard/bottom_ico2.png" alt="" />
+      <span>智能变现</span>
+    </div>
+    <div class="dash-nav-item">
+      <img class="dash-nav-icon" src="pages/tool/screenshot-generator/static/dashboard/bottom_ico3.png" alt="" />
+      <span>账户</span>
+    </div>
+  </div>
+</div>
+<script>
+  Vue.component('shot-tpl-dashboard', {
+    template: ViyaTemplates.get('tool/screenshot-generator/template/dashboard'),
+    data: function () {
+      var shot = window.ShotMockData;
+      var daily = shot.dailyIncome.slice(-7);
+      var peak = daily.reduce(function (m, item) { return Math.max(m, item.income); }, 0);
+      var max = Math.max(0.8, Math.ceil(peak * 1.1 * 10) / 10);
+      var xs = [51, 112, 174, 235, 296, 358, 419];
+      var toY = function (value) {
+        return Math.round((150 - (value / max) * 126) * 10) / 10;
+      };
+      var points = daily.map(function (item, i) {
+        return xs[i] + ',' + toY(item.income);
+      });
+      var yTicks = [max, max * 0.75, max * 0.5, max * 0.25, 0].map(function (value) {
+        return { label: value ? value.toFixed(1) : '0', y: toY(value) };
+      });
+      var topY = yTicks[0].y;
+      var gridParts = yTicks.map(function (tick) {
+        return 'M20 ' + tick.y + ' H450';
+      });
+      var gridXs = [20];
+      for (var i = 1; i < xs.length; i++) {
+        gridXs.push((xs[i - 1] + xs[i]) / 2);
+      }
+      gridXs.push(450);
+      gridXs.forEach(function (x) {
+        gridParts.push('M' + x + ' ' + topY + ' V150');
+      });
+      return {
+        account: shot.account,
+        rangeLabel: shot.rangeLabel,
+        statusBar: shot.statusBar,
+        summary: shot.summary,
+        chart: {
+          points: points.join(' '),
+          areaPath: 'M' + points.join(' L') + ' L' + xs[xs.length - 1] + ' 150 L' + xs[0] + ' 150 Z',
+          gridPath: gridParts.join(' '),
+          tickPath: xs.map(function (x) { return 'M' + x + ' 150 V146'; }).join(' '),
+          yTicks: yTicks,
+          xTicks: daily.map(function (item, i) {
+            return { label: item.date.slice(5), x: xs[i] };
+          })
+        }
+      };
+    }
+  });
+</script>
+<style>
+  .mock-dashboard {
+    position: relative;
+    width: 486px;
+    height: 1080px;
+    margin: 0;
+    background: #fafafa;
+    overflow: hidden;
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    color: #303133;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .dash-header {
+    position: relative;
+    height: 372px;
+    background: linear-gradient(90deg, #0bbf60, #58be6a);
+    color: #fff;
+  }
+
+  .dash-account {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 106px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+  }
+
+  .dash-account span {
+    margin-left: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    vertical-align: -1px;
+  }
+
+  .dash-income-line {
+    position: absolute;
+    left: 24px;
+    top: 148px;
+    height: 22px;
+    line-height: 22px;
+    font-size: 16px;
+  }
+
+  .dash-detail {
+    margin-left: 10px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .dash-income {
+    position: absolute;
+    left: 24px;
+    top: 180px;
+    height: 44px;
+    line-height: 44px;
+    font-family: "Tencent Sans SC", "腾讯体", "Helvetica Neue", "Segoe UI Light", Arial, sans-serif;
+    font-size: 36px;
+    font-weight: bold;
+    letter-spacing: -0.5px;
+  }
+
+  .dash-stats {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    top: 236px;
+    display: flex;
+  }
+
+  .dash-stat {
+    flex: 1;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .dash-stat + .dash-stat {
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+    padding-left: 16px;
+  }
+
+  .dash-stat b {
+    display: block;
+    margin-top: 8px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .dash-tabs {
+    position: absolute;
+    left: 24px;
+    top: 310px;
+    display: flex;
+    width: 438px;
+  }
+
+  .dash-tab {
+    width: 219px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+  }
+
+  .dash-tab.is-active {
+    width: 216px;
+    border-radius: 6px;
+    background: #4ea964;
+    color: #fff;
+  }
+
+  .dash-warning {
+    height: 48px;
+    box-sizing: border-box;
+    padding: 0 24px;
+    background: #fbf8f1;
+    color: #5a4a2e;
+    font-size: 14px;
+    font-weight: 300;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dash-warn-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+
+  .dash-warn-arrow {
+    margin-left: auto;
+    color: #b8b2a8;
+    font-size: 20px;
+  }
+
+  .dash-content {
+    box-sizing: border-box;
+    padding: 18px 24px 18px 24px;
+    background: #fff;
+  }
+
+  .dash-section-head {
+    display: flex;
+    align-items: center;
+    height: 34px;
+  }
+
+  .dash-section-head h4 {
+    margin: 0;
+    color: #303133;
+    font-size: 16px;
+    font-weight: normal;
+  }
+
+  .dash-dates {
+    margin-left: auto;
+    display: flex;
+    gap: 16px;
+    color: #606266;
+    font-size: 14px;
+  }
+
+  .dash-dates .is-active {
+    color: #56be69;
+  }
+
+  .dash-filters {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dash-filter-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dash-filter-row-indent {
+    padding-left: 58px;
+  }
+
+  .dash-filter-label {
+    width: 50px;
+    color: #303133;
+    font-size: 14px;
+  }
+
+  .dash-chip {
+    height: 28px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border-radius: 14px;
+    background: #f5f5f7;
+    color: #606266;
+    font-size: 13px;
+    line-height: 28px;
+    white-space: nowrap;
+  }
+
+  .dash-chip.is-active {
+    background: #eaf7ee;
+    color: #4caf50;
+  }
+
+  .dash-chart {
+    margin-top: 24px;
+    height: 190px;
+  }
+
+  .dash-chart svg {
+    width: 100%;
+    height: 190px;
+  }
+
+  .dash-grid {
+    fill: none;
+    stroke: #ececec;
+    stroke-width: 1;
+  }
+
+  .dash-area {
+    fill: url(#dash-area-gradient);
+  }
+
+  .dash-line {
+    fill: none;
+    stroke: #56be69;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .dash-axis-tick {
+    fill: none;
+    stroke: #dcdcdc;
+    stroke-width: 1;
+  }
+
+  .dash-axis text {
+    fill: #a6a6a6;
+    font-size: 11px;
+    text-anchor: middle;
+  }
+
+  .dash-detail-link {
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px solid #f2f2f2;
+    color: #909399;
+    font-size: 14px;
+    text-align: right;
+  }
+
+  .dash-detail-icon {
+    height: 12px;
+    margin-left: 8px;
+    position: relative;
+    top: 1px;
+  }
+
+  .dash-more {
+    margin-top: 12px;
+    box-sizing: border-box;
+    height: 80px;
+    padding: 0 24px;
+    background: #fff;
+    border-top: 1px solid #efefef;
+    border-bottom: 1px solid #efefef;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #303133;
+  }
+
+  .dash-more-label {
+    font-size: 14px;
+  }
+
+  .dash-more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #909399;
+    font-size: 14px;
+  }
+
+  .dash-more-icon {
+    height: 14px;
+    margin-left: 2px;
+    position: relative;
+    top: 1px;
+  }
+
+  .dash-nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 70px;
+    box-sizing: border-box;
+    border-top: 1px solid #f2f2f2;
+    background: #fff;
+    display: flex;
+    align-items: center;
+  }
+
+  .dash-nav-item {
+    flex: 1;
+    color: #9aa0a6;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .dash-nav-item.is-active {
+    color: #56be69;
+  }
+
+  .dash-nav-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    margin: 0 auto 6px;
+    object-fit: contain;
+  }
+</style>

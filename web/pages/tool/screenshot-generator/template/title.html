@@ -1,0 +1,20 @@
+<div class="shot-title">{{ text }}</div>
+<script>
+  Vue.component('shot-title', {
+    props: ['text'],
+    template: ViyaTemplates.get('tool/screenshot-generator/template/title')
+  });
+</script>
+<style>
+  .shot-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 52px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    color: #fff;
+    font-size: 16px;
+  }
+</style>

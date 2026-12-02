@@ -90,6 +90,14 @@
     'tool/file-converter',
     'tool/batch-rename',
     'tool/qr-parser',
+    'tool/screenshot-generator/screenshot-generator',
+    'tool/screenshot-generator/template/status-bar',
+    'tool/screenshot-generator/template/title',
+    'tool/screenshot-generator/template/capsule',
+    'tool/screenshot-generator/template/dashboard',
+    'tool/screenshot-generator/template/cover-income',
+    'tool/screenshot-generator/template/native-income',
+    'tool/screenshot-generator/template/incentive-income',
     // setting
     'setting/setting-toolbar',
     'setting/setting-index'
@@ -97,7 +105,8 @@
 
   var GLOBAL_SCRIPTS = [
     'js/dict.js',
-    'js/vendor/base64.js'
+    'js/vendor/base64.js',
+    'pages/tool/screenshot-generator/template/shot-data.js'
   ];
 
   var API_SCRIPTS = [
@@ -219,6 +228,12 @@
 
   function loadTemplate(name) {
     if (templateCache[name]) return Promise.resolve(templateCache[name]);
+    var embedded = global.__VIYA_TEMPLATES__;
+    if (embedded && Object.prototype.hasOwnProperty.call(embedded, name)) {
+      var embeddedHtml = normalizeTemplate(embedded[name], name);
+      templateCache[name] = embeddedHtml;
+      return Promise.resolve(embeddedHtml);
+    }
     var url = pageBase() + name + '.html?v=' + encodeURIComponent(assetVersion());
     return fetchTextOnce(url, false).then(function (text) {
       if (!text && location.protocol === 'file:') {
@@ -292,7 +307,7 @@
         '<p style="color:#6b7280">当前地址：' +
         location.href +
         '</p>' +
-        '<p style="color:#6b7280">请确认本地 API（8787）正常，然后重启程序。</p>' +
+        '<p style="color:#6b7280">纯前端模式请确认 js/offline-bundle.js 存在；API 模式请确认本地服务（8787）正常。</p>' +
         '</div>';
     }
     console.error(err);
@@ -406,7 +421,12 @@
     if (isStore && !Object.prototype.hasOwnProperty.call(storeScripts, storeName)) {
       return Promise.reject(new Error('内联 store 脚本未找到: ' + storeName));
     }
-    var codePromise = isStore ? Promise.resolve(storeScripts[storeName]) : fetchText(src);
+    var embeddedScripts = global.__VIYA_SCRIPTS__;
+    var codePromise = isStore
+      ? Promise.resolve(storeScripts[storeName])
+      : embeddedScripts && Object.prototype.hasOwnProperty.call(embeddedScripts, src)
+        ? Promise.resolve(embeddedScripts[src])
+        : fetchText(src);
     return codePromise.then(function (code) {
       if (!code || !String(code).trim()) {
         throw new Error('脚本为空: ' + src);

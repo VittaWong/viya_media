@@ -95,6 +95,11 @@
             component: { template: '<qr-parser></qr-parser>' }
           },
           {
+            path: 'screenshotGenerator',
+            name: 'screenshotGenerator',
+            component: { template: '<screenshot-generator></screenshot-generator>' }
+          },
+          {
             path: 'setting',
             name: 'setting',
             component: { template: '<setting-index></setting-index>' }

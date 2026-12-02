@@ -100,7 +100,8 @@
               { key: 'redBase64', name: 'RedBase64' },
               { key: 'fileConverter', name: '文件格式转换' },
               { key: 'batchRename', name: '批量重命名' },
-              { key: 'qrParser', name: '二维码解析' }
+              { key: 'qrParser', name: '二维码解析' },
+              { key: 'screenshotGenerator', name: '截图生成' }
             ]
           },
           {
@@ -287,7 +288,8 @@
           redBase64: 'RedBase64',
           fileConverter: '文件格式转换',
           batchRename: '批量重命名',
-          qrParser: '二维码解析'
+          qrParser: '二维码解析',
+          screenshotGenerator: '截图生成'
         };
         return titles[this.workspace] || '';
       }
@@ -361,6 +363,12 @@
       var self = this;
       var finished = false;
 
+      // 直接打开 index.html（file://）时走纯前端模式，不请求后端 API
+      if (location.protocol === 'file:' && !global.VIYA_API_FORCE) {
+        this.booting = false;
+        return;
+      }
+
       function finishBoot(err) {
         if (finished) return;
         finished = true;
@@ -414,7 +422,7 @@
           if (routeName === 'article') {
             return self.$store.dispatch('workspace/switchWorkspace', 'article');
           }
-          if (routeName === 'jsonParser' || routeName === 'base64Tool' || routeName === 'redBase64' || routeName === 'fileConverter' || routeName === 'batchRename' || routeName === 'qrParser') {
+          if (routeName === 'jsonParser' || routeName === 'base64Tool' || routeName === 'redBase64' || routeName === 'fileConverter' || routeName === 'batchRename' || routeName === 'qrParser' || routeName === 'screenshotGenerator') {
             return self.$store.dispatch('workspace/switchWorkspace', routeName);
           }
           return self.$store.dispatch('workspace/switchWorkspace', 'setting');

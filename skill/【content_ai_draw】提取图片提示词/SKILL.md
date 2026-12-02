@@ -7,7 +7,7 @@ description: 循环读取 tmp/content_ai_draw_input 中的全部参考图，按�
 
 ## 执行规则
 
-当用户仅发送、粘贴、引用或 `@skill/【content_ai_draw】提取参考图提示词`，且没有附加其他要求时，视为“立即提取 `H:/viya_media/tmp/content_ai_draw_input` 中的全部图片”。必须先读取`H:/viya/viya_skill/图片/提取图片提示词/知识库/参考例子.md`，再逐张读图并生成数据。不得反问用户想做什么，不得只回复“已读取”。
+当用户仅发送、粘贴、引用或 `@skill/【content_ai_draw】提取参考图提示词`，且没有附加其他要求时，视为“立即提取 `H:/viya_media/tmp/content_ai_draw_input` 中的全部图片”。必须先读取`H:/viya/viya_skill/图片/03.提取图片提示词/知识库/参考例子.md`，再逐张读图并生成数据。不得反问用户想做什么，不得只回复“已读取”。
 
 **没校验全，就不能说完成。** 本批输入图的每一张，都必须在 `tmp/content_ai_draw` 里有一条 `source_path` 对得上的 txt，或在 `notes.md` 标了 `SKIP`。缺任何一张，本轮继续压、读、写，禁止把部分结果交给用户。
 
@@ -33,18 +33,18 @@ description: 循环读取 tmp/content_ai_draw_input 中的全部参考图，按�
 | `prompt` | 是 | 英文提示词，只写元素和画风，不写布局、朝向、镜头。约 120—360 字符。 |
 | `source_path` | 是 | 这张参考图的绝对路径，写入数据库字段 `source_path`。与当前处理的文件一一对应，不写别的图。 |
 
-句式对照见`H:/viya/viya_skill/图片/提取图片提示词/知识库/参考例子.md`。
+句式对照见`H:/viya/viya_skill/图片/03.提取图片提示词/知识库/参考例子.md`。
 
 ## 提取流程
 
-1. 读取`H:/viya/viya_skill/图片/提取图片提示词/知识库/参考例子.md`，只学字段句式，不抄例子里的画面。例子里的青瓷、金框小窗、花瓶茶壶、竹影、霓虹，都不是本批图片的默认主体。写某条之前，先忘掉例子里的物件。
+1. 读取`H:/viya/viya_skill/图片/03.提取图片提示词/知识库/参考例子.md`，只学字段句式，不抄例子里的画面。例子里的青瓷、金框小窗、花瓶茶壶、竹影、霓虹，都不是本批图片的默认主体。写某条之前，先忘掉例子里的物件。
 2. 列出 `H:/viya_media/tmp/content_ai_draw_input` 中的全部图片。扩展名包含 `.jpg`、`.jpeg`、`.png`、`.webp`、`.gif`。按文件名排序后处理。目录为空则说明没有可提取的图片并停止，不要编造记录。用户已经用 `@` 给出该目录或具体文件时，那些路径就是输入，禁止再要求用户把图片贴进对话。
 3. **先压预览，再看清再写，小批推进。** 读图工具对大约超过 128KB 的文件会直接失败（`selected content size exceeds the limit`），不会给出画面。因此每一小批在读图之前，先用本技能脚本把原图压成 JPEG 预览，再读预览，不要先拿原图去试。
    - 预览目录：`H:/viya/tmp/_image_prompt_preview/`。文件名与原图相同，扩展名一律 `.jpg`。只覆盖这个目录，不改 `content_ai_draw_input` 里的原图。
    - 命令（在仓库根目录执行，一次最多 7 张，路径按本批替换）：
 
 ```text
-python "H:/viya/viya_skill/图片/提取图片提示词/scripts/make_preview.py" "H:/viya_media/tmp/content_ai_draw_input/1.jpg" "H:/viya_media/tmp/content_ai_draw_input/2.jpg"
+python "H:/viya/viya_skill/图片/03.提取图片提示词/scripts/make_preview.py" "H:/viya_media/tmp/content_ai_draw_input/1.jpg" "H:/viya_media/tmp/content_ai_draw_input/2.jpg"
 ```
 
    - 脚本把长边缩到不超过 768，质量降到预览小于约 110KB。stdout 每一行是 `原文件名`、预览绝对路径、字节数。某一行带 `WARN` 或字节数仍超过 128KB 时，不要读这一张，先单独重跑脚本；仍然过大则只跳过这一张并在交付里说明。
@@ -177,12 +177,12 @@ source_path：...
 - 禁止把 `Binary file - content not provided`、空返回、被清空的读图结果当成已看过，然后继续落盘。
 - 禁止先读完全部图片、隔一批再写。读图结果一旦不在当前上下文里，又没有写进 `notes.md`，这条就必须重读后才能写。进度文件里已有这一张的画面时，按进度写，不要为了“再看一次”重读。
 - 禁止在用户已经给出图片目录后，再要求把图片贴进对话。真正读到的画面才是依据；没读到就重读，不是改让用户贴图。
-- 禁止不经预览直接读超过约 128KB 的原图。读图超限后应跑 `H:/viya/viya_skill/图片/提取图片提示词/scripts/make_preview.py`，再读 `tmp/_image_prompt_preview` 里的对应文件。
+- 禁止不经预览直接读超过约 128KB 的原图。读图超限后应跑 `H:/viya/viya_skill/图片/03.提取图片提示词/scripts/make_preview.py`，再读 `tmp/_image_prompt_preview` 里的对应文件。
 - 禁止把预览路径写进 `source_path`，或改写、覆盖 `content_ai_draw_input` 原图。
 - 禁止用像素采样、平均色、亮度图、轮廓描边、ASCII 明暗图来判断画面主体。压缩预览只为让读图工具看见图，不能代替读图。
-- 禁止为压缩另写一次性脚本。只用`H:/viya/viya_skill/图片/提取图片提示词/scripts/make_preview.py`。
+- 禁止为压缩另写一次性脚本。只用`H:/viya/viya_skill/图片/03.提取图片提示词/scripts/make_preview.py`。
 - 禁止漏图、把多张图合成一条，或生成数量超过图片数量。写完前几张就结束、只回报进度、等用户追问后半截，都算漏图。看清了却没写入 `notes.md` 就去读下一批，也算漏记，下一批不得开始。
-- 禁止文案主体和参考图对不上，或照抄 `H:/viya/viya_skill/图片/提取图片提示词/知识库/参考例子.md` 的句子。
+- 禁止文案主体和参考图对不上，或照抄 `H:/viya/viya_skill/图片/03.提取图片提示词/知识库/参考例子.md` 的句子。
 - 禁止类型是底图/边框，却把中心画满、无处放字（若参考图本身就是满铺，应改判为壁纸或插画）。
 - 禁止 `tag` 不是 4 个，或缺少 `#`。
 - 禁止 `content` 写成四五句以上的长段。
@@ -195,7 +195,7 @@ source_path：...
 
 ## 交付前自检
 
-- 是否先读了 `H:/viya/viya_skill/图片/提取图片提示词/知识库/参考例子.md`，且没有把例子里的器物写进本批？
+- 是否先读了 `H:/viya/viya_skill/图片/03.提取图片提示词/知识库/参考例子.md`，且没有把例子里的器物写进本批？
 - 是否每张都先压到 `tmp/_image_prompt_preview` 再读预览？返回若是超限、二进制占位、空内容或已被清空，有没有重压再读而不是照写？
 - 有没有哪条的主体只来自文件名、参考例子或像素统计？有就作废重读。说不出这张图一个例子里没有的具体物件，也作废。
 - 有没有先读完一大批、等画面不在上下文后再补写？有就停，重读后再写。
@@ -207,6 +207,6 @@ source_path：...
 - `content` 是否三四句话，点明素材、说清主题、欢迎自取，且没有「AI作图」？
 - `keyword`、`tag` 是否写画面检索词，且没有「可商用/自取」？
 - `prompt` 是否英文，只写了元素、材质和画风，且没有布局、朝向、镜头？
-- 文件是否用写文件工具直接写入 `H:/viya_media/tmp/content_ai_draw` 并回读成功？除 `H:/viya/viya_skill/图片/提取图片提示词/scripts/make_preview.py` 外，是否没有用 Python/shell 生成 txt？
+- 文件是否用写文件工具直接写入 `H:/viya_media/tmp/content_ai_draw` 并回读成功？除 `H:/viya/viya_skill/图片/03.提取图片提示词/scripts/make_preview.py` 外，是否没有用 Python/shell 生成 txt？
 - 是否做过全量校验：每一张输入图都能在某条 `source_path` 里搜到，或已标 `SKIP`？输入图数是否等于 txt 数加 SKIP 数？最后一张是否在内？有缺口就补，不要交付。
 - `notes.md` 里已看清的每一行，是否都已经有 txt？有画面、没 txt 的，先写完再交付。
