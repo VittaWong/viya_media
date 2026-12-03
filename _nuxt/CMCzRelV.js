@@ -15824,7 +15824,7 @@ function defineNuxtLink(options) {
     }
   });
 }
-const __nuxt_component_0$1 = /* @__PURE__ */ defineNuxtLink(nuxtLinkDefaults);
+const __nuxt_component_0$2 = /* @__PURE__ */ defineNuxtLink(nuxtLinkDefaults);
 function applyTrailingSlashBehavior(to, trailingSlash) {
   if (trailingSlash !== "append" && trailingSlash !== "remove") {
     return to;
@@ -19624,8 +19624,8 @@ var badge_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
 });
 var badge_default = badge_vue_vue_type_script_setup_true_lang_default;
 const ElBadge = withInstall(badge_default);
-const _hoisted_1$W = ["id"];
-const _hoisted_2$E = ["innerHTML"];
+const _hoisted_1$V = ["id"];
+const _hoisted_2$D = ["innerHTML"];
 var message_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElMessage",
   __name: "message",
@@ -19752,7 +19752,7 @@ var message_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ define
           }, [renderSlot(_ctx.$slots, "default", {}, () => [createTextVNode(toDisplayString(__props.message), 1)])], 2)) : (openBlock(), createElementBlock(Fragment, { key: 3 }, [createCommentVNode(" Caution here, message could've been compromised, never use user's input as message "), createBaseVNode("p", {
             class: normalizeClass(unref(ns).e("content")),
             innerHTML: __props.message
-          }, null, 10, _hoisted_2$E)], 2112)),
+          }, null, 10, _hoisted_2$D)], 2112)),
           __props.showClose ? (openBlock(), createBlock(unref(ElIcon), {
             key: 4,
             class: normalizeClass(unref(ns).e("closeBtn")),
@@ -19761,7 +19761,7 @@ var message_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ define
             default: withCtx(() => [createVNode(unref(Close))]),
             _: 1
           }, 8, ["class"])) : createCommentVNode("v-if", true)
-        ], 46, _hoisted_1$W), [[vShow, visible.value]])]),
+        ], 46, _hoisted_1$V), [[vShow, visible.value]])]),
         _: 3
       }, 8, ["name", "onBeforeLeave"]);
     };
@@ -20123,9 +20123,9 @@ const progressProps = buildProps({
     default: (percentage) => `${percentage}%`
   }
 });
-const _hoisted_1$V = ["aria-valuenow"];
-const _hoisted_2$D = { viewBox: "0 0 100 100" };
-const _hoisted_3$w = [
+const _hoisted_1$U = ["aria-valuenow"];
+const _hoisted_2$C = { viewBox: "0 0 100 100" };
+const _hoisted_3$v = [
   "d",
   "stroke",
   "stroke-linecap",
@@ -20265,7 +20265,7 @@ var progress_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defin
           height: `${__props.width}px`,
           width: `${__props.width}px`
         })
-      }, [(openBlock(), createElementBlock("svg", _hoisted_2$D, [createBaseVNode("path", {
+      }, [(openBlock(), createElementBlock("svg", _hoisted_2$C, [createBaseVNode("path", {
         class: normalizeClass(unref(ns).be("circle", "track")),
         d: trackPath.value,
         stroke: `var(${unref(ns).cssVarName("fill-color-light")}, #e5e9f2)`,
@@ -20273,7 +20273,7 @@ var progress_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defin
         "stroke-width": relativeStrokeWidth.value,
         fill: "none",
         style: normalizeStyle(trailPathStyle.value)
-      }, null, 14, _hoisted_3$w), createBaseVNode("path", {
+      }, null, 14, _hoisted_3$v), createBaseVNode("path", {
         class: normalizeClass(unref(ns).be("circle", "path")),
         d: trackPath.value,
         stroke: stroke.value,
@@ -20289,15 +20289,15 @@ var progress_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defin
       }, [renderSlot(_ctx.$slots, "default", { percentage: __props.percentage }, () => [!__props.status ? (openBlock(), createElementBlock("span", _hoisted_5$n, toDisplayString(content.value), 1)) : (openBlock(), createBlock(unref(ElIcon), { key: 1 }, {
         default: withCtx(() => [(openBlock(), createBlock(resolveDynamicComponent(statusIcon.value)))]),
         _: 1
-      }))])], 6)) : createCommentVNode("v-if", true)], 10, _hoisted_1$V);
+      }))])], 6)) : createCommentVNode("v-if", true)], 10, _hoisted_1$U);
     };
   }
 });
 var progress_default = progress_vue_vue_type_script_setup_true_lang_default;
 const ElProgress = withInstall(progress_default);
-const _hoisted_1$U = ["id"];
-const _hoisted_2$C = ["textContent"];
-const _hoisted_3$v = { key: 0 };
+const _hoisted_1$T = ["id"];
+const _hoisted_2$B = ["textContent"];
+const _hoisted_3$u = { key: 0 };
 const _hoisted_4$r = ["innerHTML"];
 var notification_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElNotification",
@@ -20443,11 +20443,11 @@ var notification_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
             createBaseVNode("h2", {
               class: normalizeClass(unref(ns).e("title")),
               textContent: toDisplayString(__props.title)
-            }, null, 10, _hoisted_2$C),
+            }, null, 10, _hoisted_2$B),
             withDirectives(createBaseVNode("div", {
               class: normalizeClass(unref(ns).e("content")),
               style: normalizeStyle(!!__props.title ? void 0 : { margin: 0 })
-            }, [renderSlot(_ctx.$slots, "default", {}, () => [!__props.dangerouslyUseHTMLString ? (openBlock(), createElementBlock("p", _hoisted_3$v, toDisplayString(__props.message), 1)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [createCommentVNode(" Caution here, message could've been compromised, never use user's input as message "), createBaseVNode("p", { innerHTML: __props.message }, null, 8, _hoisted_4$r)], 2112))])], 6), [[vShow, __props.message]]),
+            }, [renderSlot(_ctx.$slots, "default", {}, () => [!__props.dangerouslyUseHTMLString ? (openBlock(), createElementBlock("p", _hoisted_3$u, toDisplayString(__props.message), 1)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [createCommentVNode(" Caution here, message could've been compromised, never use user's input as message "), createBaseVNode("p", { innerHTML: __props.message }, null, 8, _hoisted_4$r)], 2112))])], 6), [[vShow, __props.message]]),
             __props.showClose ? (openBlock(), createBlock(unref(ElIcon), {
               key: 0,
               class: normalizeClass(unref(ns).e("closeBtn")),
@@ -20462,7 +20462,7 @@ var notification_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
             class: normalizeClass(unref(ns).e("progress")),
             "aria-hidden": "true"
           }, [createVNode(unref(ElProgress), mergeProps(progressProps2.value, { percentage: percentage.value }), null, 16, ["percentage"])], 2)) : createCommentVNode("v-if", true)
-        ], 46, _hoisted_1$U), [[vShow, visible.value]])]),
+        ], 46, _hoisted_1$T), [[vShow, visible.value]])]),
         _: 3
       }, 8, ["name", "onBeforeLeave"]);
     };
@@ -20647,7 +20647,7 @@ const defineRouteProvider = (name = "RouteProvider") => /* @__PURE__ */ defineCo
 });
 const RouteProvider = defineRouteProvider();
 const _routeProviders = /* @__PURE__ */ new WeakMap();
-const __nuxt_component_0 = /* @__PURE__ */ defineComponent({
+const __nuxt_component_0$1 = /* @__PURE__ */ defineComponent({
   name: "NuxtPage",
   inheritAttrs: false,
   props: {
@@ -20889,7 +20889,7 @@ const _export_sfc = (sfc, props) => {
 };
 const _sfc_main$u = {};
 function _sfc_render$7(_ctx, _cache) {
-  const _component_NuxtPage = __nuxt_component_0;
+  const _component_NuxtPage = __nuxt_component_0$1;
   return openBlock(), createBlock(_component_NuxtPage);
 }
 const AppComponent = /* @__PURE__ */ _export_sfc(_sfc_main$u, [["render", _sfc_render$7]]);
@@ -20914,7 +20914,7 @@ const _sfc_main$t = {
     };
   }
 };
-const _hoisted_1$T = { key: 0 };
+const _hoisted_1$S = { key: 0 };
 const _sfc_main$s = {
   __name: "nuxt-root",
   setup(__props) {
@@ -20961,7 +20961,7 @@ const _sfc_main$s = {
     return (_ctx, _cache) => {
       return openBlock(), createBlock(Suspense, { onResolve: unref(onResolve) }, {
         default: withCtx(() => [
-          unref(abortRender) ? (openBlock(), createElementBlock("div", _hoisted_1$T)) : unref(error) ? (openBlock(), createBlock(unref(_sfc_main$t), {
+          unref(abortRender) ? (openBlock(), createElementBlock("div", _hoisted_1$S)) : unref(error) ? (openBlock(), createBlock(unref(_sfc_main$t), {
             key: 1,
             error: unref(error)
           }, null, 8, ["error"])) : unref(islandContext) ? (openBlock(), createBlock(unref(IslandRenderer), {
@@ -24875,7 +24875,7 @@ Schema.register = function register(type4, validator) {
 Schema.warning = warning;
 Schema.messages = messages;
 Schema.validators = validators;
-const _hoisted_1$S = ["role", "aria-labelledby"];
+const _hoisted_1$R = ["role", "aria-labelledby"];
 var form_item_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElFormItem",
   __name: "form-item",
@@ -25158,7 +25158,7 @@ var form_item_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defi
           role: "alert"
         }, toDisplayString(validateMessage.value), 3)]) : createCommentVNode("v-if", true)]),
         _: 3
-      }, 8, ["name"])], 6)], 10, _hoisted_1$S);
+      }, 8, ["name"])], 6)], 10, _hoisted_1$R);
     };
   }
 });
@@ -26189,8 +26189,8 @@ var content_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ define
   }
 });
 var content_default = content_vue_vue_type_script_setup_true_lang_default;
-const _hoisted_1$R = ["innerHTML"];
-const _hoisted_2$B = { key: 1 };
+const _hoisted_1$Q = ["innerHTML"];
+const _hoisted_2$A = { key: 1 };
 var tooltip_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElTooltip",
   __name: "tooltip",
@@ -26349,7 +26349,7 @@ var tooltip_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ define
           default: withCtx(() => [renderSlot(_ctx.$slots, "content", {}, () => [__props.rawContent ? (openBlock(), createElementBlock("span", {
             key: 0,
             innerHTML: __props.content
-          }, null, 8, _hoisted_1$R)) : (openBlock(), createElementBlock("span", _hoisted_2$B, toDisplayString(__props.content), 1))]), __props.showArrow ? (openBlock(), createBlock(unref(arrow_default), { key: 0 })) : createCommentVNode("v-if", true)]),
+          }, null, 8, _hoisted_1$Q)) : (openBlock(), createElementBlock("span", _hoisted_2$A, toDisplayString(__props.content), 1))]), __props.showArrow ? (openBlock(), createBlock(unref(arrow_default), { key: 0 })) : createCommentVNode("v-if", true)]),
           _: 3
         }, 8, [
           "aria-label",
@@ -26673,7 +26673,7 @@ function calcTextareaHeight(targetElement, minRows = 1, maxRows) {
   hiddenTextarea = void 0;
   return result;
 }
-const _hoisted_1$Q = [
+const _hoisted_1$P = [
   "id",
   "name",
   "minlength",
@@ -26690,8 +26690,8 @@ const _hoisted_1$Q = [
   "role",
   "inputmode"
 ];
-const _hoisted_2$A = ["aria-label"];
-const _hoisted_3$u = [
+const _hoisted_2$z = ["aria-label"];
+const _hoisted_3$t = [
   "id",
   "name",
   "minlength",
@@ -27105,7 +27105,7 @@ var input_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
             onInput: handleInput,
             onChange: handleChange,
             onKeydown: handleKeydown
-          }), null, 16, _hoisted_1$Q),
+          }), null, 16, _hoisted_1$P),
           createCommentVNode(" suffix slot "),
           suffixVisible.value ? (openBlock(), createElementBlock("span", {
             key: 1,
@@ -27153,7 +27153,7 @@ var input_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
               class: normalizeClass([unref(nsInput).e("count"), unref(nsInput).is("outside", __props.wordLimitPosition === "outside")]),
               "aria-label": wordLimitLabel.value,
               role: "status"
-            }, [createBaseVNode("span", { class: normalizeClass(unref(nsInput).e("count-inner")) }, toDisplayString(textLength.value) + " / " + toDisplayString(maxlength.value), 3)], 10, _hoisted_2$A)) : createCommentVNode("v-if", true),
+            }, [createBaseVNode("span", { class: normalizeClass(unref(nsInput).e("count-inner")) }, toDisplayString(textLength.value) + " / " + toDisplayString(maxlength.value), 3)], 10, _hoisted_2$z)) : createCommentVNode("v-if", true),
             validateState.value && validateIcon.value && needStatusIcon.value ? (openBlock(), createBlock(unref(ElIcon), {
               key: 4,
               class: normalizeClass([
@@ -27207,7 +27207,7 @@ var input_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
           onBlur: _cache[7] || (_cache[7] = (...args) => unref(handleBlur) && unref(handleBlur)(...args)),
           onChange: handleChange,
           onKeydown: handleKeydown
-        }), null, 16, _hoisted_3$u),
+        }), null, 16, _hoisted_3$t),
         showClear.value ? (openBlock(), createBlock(unref(ElIcon), {
           key: 0,
           class: normalizeClass([unref(nsTextarea).e("icon"), unref(nsTextarea).e("clear")]),
@@ -27732,7 +27732,7 @@ var mask_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCom
   }
 });
 var mask_default = mask_vue_vue_type_script_setup_true_lang_default;
-const _hoisted_1$P = ["tabindex"];
+const _hoisted_1$O = ["tabindex"];
 const COMPONENT_NAME$7 = "ElScrollbar";
 var scrollbar_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: COMPONENT_NAME$7,
@@ -27938,7 +27938,7 @@ var scrollbar_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defi
           "role",
           "aria-label",
           "aria-orientation"
-        ]))], 46, _hoisted_1$P),
+        ]))], 46, _hoisted_1$O),
         createVNode(Transition, { name: unref(ns).b("mask-fade") }, {
           default: withCtx(() => [__props.mask ? (openBlock(), createBlock(mask_default, {
             key: 0,
@@ -29896,8 +29896,8 @@ const tagEmits = {
   close: (evt) => evt instanceof MouseEvent,
   click: (evt) => evt instanceof MouseEvent
 };
-const _hoisted_1$O = ["aria-label"];
-const _hoisted_2$z = ["aria-label"];
+const _hoisted_1$N = ["aria-label"];
+const _hoisted_2$y = ["aria-label"];
 var tag_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElTag",
   __name: "tag",
@@ -29945,7 +29945,7 @@ var tag_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComp
       }, [createVNode(unref(ElIcon), null, {
         default: withCtx(() => [createVNode(unref(close_default))]),
         _: 1
-      })], 10, _hoisted_1$O)) : createCommentVNode("v-if", true)], 6)) : (openBlock(), createBlock(Transition, {
+      })], 10, _hoisted_1$N)) : createCommentVNode("v-if", true)], 6)) : (openBlock(), createBlock(Transition, {
         key: 1,
         name: `${unref(ns).namespace.value}-zoom-in-center`,
         appear: "",
@@ -29964,7 +29964,7 @@ var tag_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComp
         }, [createVNode(unref(ElIcon), null, {
           default: withCtx(() => [createVNode(unref(close_default))]),
           _: 1
-        })], 10, _hoisted_2$z)) : createCommentVNode("v-if", true)], 6)]),
+        })], 10, _hoisted_2$y)) : createCommentVNode("v-if", true)], 6)]),
         _: 3
       }, 8, ["name"]));
     };
@@ -30464,7 +30464,7 @@ var option_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$N = [
+const _hoisted_1$M = [
   "id",
   "aria-disabled",
   "aria-selected"
@@ -30479,7 +30479,7 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
   }, { [toHandlerKey(_ctx.mouseMoveEventName)]: _cache[0] || (_cache[0] = (...args) => _ctx.hoverItem && _ctx.hoverItem(...args)) }, {
     onMousedown: _cache[1] || (_cache[1] = (...args) => _ctx.handleMousedown && _ctx.handleMousedown(...args)),
     onClick: _cache[2] || (_cache[2] = withModifiers((...args) => _ctx.selectOptionClick && _ctx.selectOptionClick(...args), ["stop"]))
-  }), [renderSlot(_ctx.$slots, "default", {}, () => [createBaseVNode("span", null, toDisplayString(_ctx.currentLabel), 1)])], 16, _hoisted_1$N)), [[vShow, _ctx.visible]]);
+  }), [renderSlot(_ctx.$slots, "default", {}, () => [createBaseVNode("span", null, toDisplayString(_ctx.currentLabel), 1)])], 16, _hoisted_1$M)), [[vShow, _ctx.visible]]);
 }
 var option_default = /* @__PURE__ */ _plugin_vue_export_helper_default(option_vue_vue_type_script_lang_default, [["render", _sfc_render$5]]);
 var option_group_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
@@ -31341,7 +31341,7 @@ var select_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$M = [
+const _hoisted_1$L = [
   "id",
   "value",
   "name",
@@ -31354,8 +31354,8 @@ const _hoisted_1$M = [
   "aria-expanded",
   "aria-label"
 ];
-const _hoisted_2$y = ["textContent"];
-const _hoisted_3$t = { key: 1 };
+const _hoisted_2$x = ["textContent"];
+const _hoisted_3$s = { key: 1 };
 function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_tag = resolveComponent("el-tag");
   const _component_el_tooltip = resolveComponent("el-tooltip");
@@ -31561,13 +31561,13 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
           onChange: _cache[5] || (_cache[5] = withModifiers(() => {
           }, ["stop"])),
           onClick: _cache[6] || (_cache[6] = withModifiers((...args) => _ctx.toggleMenu && _ctx.toggleMenu(...args), ["stop"]))
-        }, null, 46, _hoisted_1$M), _ctx.filterable ? (openBlock(), createElementBlock("span", {
+        }, null, 46, _hoisted_1$L), _ctx.filterable ? (openBlock(), createElementBlock("span", {
           key: 0,
           ref: "calculatorRef",
           "aria-hidden": "true",
           class: normalizeClass(_ctx.nsSelect.e("input-calculator")),
           textContent: toDisplayString(_ctx.states.inputValue)
-        }, null, 10, _hoisted_2$y)) : createCommentVNode("v-if", true)], 2),
+        }, null, 10, _hoisted_2$x)) : createCommentVNode("v-if", true)], 2),
         _ctx.shouldShowPlaceholder ? (openBlock(), createElementBlock("div", {
           key: 1,
           class: normalizeClass([
@@ -31580,7 +31580,7 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
           index: _ctx.getOption(_ctx.modelValue).index,
           label: _ctx.currentPlaceholder,
           value: _ctx.modelValue
-        }, () => [createBaseVNode("span", null, toDisplayString(_ctx.currentPlaceholder), 1)]) : (openBlock(), createElementBlock("span", _hoisted_3$t, toDisplayString(_ctx.currentPlaceholder), 1))], 2)) : createCommentVNode("v-if", true)
+        }, () => [createBaseVNode("span", null, toDisplayString(_ctx.currentPlaceholder), 1)]) : (openBlock(), createElementBlock("span", _hoisted_3$s, toDisplayString(_ctx.currentPlaceholder), 1))], 2)) : createCommentVNode("v-if", true)
       ], 2),
       createBaseVNode("div", {
         ref: "suffixRef",
@@ -32118,7 +32118,7 @@ const useCheckbox = (props, slots) => {
     onClickRoot
   };
 };
-const _hoisted_1$L = [
+const _hoisted_1$K = [
   "id",
   "indeterminate",
   "name",
@@ -32184,7 +32184,7 @@ var checkbox_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defin
           onBlur: _cache[3] || (_cache[3] = ($event) => isFocused.value = false),
           onClick: _cache[4] || (_cache[4] = withModifiers(() => {
           }, ["stop"]))
-        }), null, 16, _hoisted_1$L), [[vModelCheckbox, unref(model)]]), createBaseVNode("span", { class: normalizeClass(unref(ns).e("inner")) }, null, 2)], 2), unref(hasOwnLabel) ? (openBlock(), createElementBlock("span", {
+        }), null, 16, _hoisted_1$K), [[vModelCheckbox, unref(model)]]), createBaseVNode("span", { class: normalizeClass(unref(ns).e("inner")) }, null, 2)], 2), unref(hasOwnLabel) ? (openBlock(), createElementBlock("span", {
           key: 0,
           class: normalizeClass(unref(ns).e("label"))
         }, [renderSlot(_ctx.$slots, "default"), !_ctx.$slots.default ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [createTextVNode(toDisplayString(__props.label), 1)], 64)) : createCommentVNode("v-if", true)], 2)) : createCommentVNode("v-if", true)]),
@@ -32201,7 +32201,7 @@ var checkbox_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defin
   }
 });
 var checkbox_default = checkbox_vue_vue_type_script_setup_true_lang_default;
-const _hoisted_1$K = [
+const _hoisted_1$J = [
   "name",
   "tabindex",
   "disabled"
@@ -32256,7 +32256,7 @@ var checkbox_button_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ *
         onBlur: _cache[3] || (_cache[3] = ($event) => isFocused.value = false),
         onClick: _cache[4] || (_cache[4] = withModifiers(() => {
         }, ["stop"]))
-      }), null, 16, _hoisted_1$K), [[vModelCheckbox, unref(model)]]), _ctx.$slots.default || __props.label ? (openBlock(), createElementBlock("span", {
+      }), null, 16, _hoisted_1$J), [[vModelCheckbox, unref(model)]]), _ctx.$slots.default || __props.label ? (openBlock(), createElementBlock("span", {
         key: 0,
         class: normalizeClass(unref(ns).be("button", "inner")),
         style: normalizeStyle(unref(isChecked) ? activeStyle.value : void 0)
@@ -32540,7 +32540,7 @@ const useRadio = (props, emit2) => {
     actualValue
   };
 };
-const _hoisted_1$J = [
+const _hoisted_1$I = [
   "value",
   "name",
   "disabled",
@@ -32586,7 +32586,7 @@ var radio_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
         onChange: handleChange,
         onClick: _cache[3] || (_cache[3] = withModifiers(() => {
         }, ["stop"]))
-      }, null, 42, _hoisted_1$J), [[vModelRadio, unref(modelValue)]]), createBaseVNode("span", { class: normalizeClass(unref(ns).e("inner")) }, null, 2)], 2), createBaseVNode("span", {
+      }, null, 42, _hoisted_1$I), [[vModelRadio, unref(modelValue)]]), createBaseVNode("span", { class: normalizeClass(unref(ns).e("inner")) }, null, 2)], 2), createBaseVNode("span", {
         class: normalizeClass(unref(ns).e("label")),
         onKeydown: _cache[4] || (_cache[4] = withModifiers(() => {
         }, ["stop"]))
@@ -32595,7 +32595,7 @@ var radio_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
   }
 });
 var radio_default = radio_vue_vue_type_script_setup_true_lang_default;
-const _hoisted_1$I = [
+const _hoisted_1$H = [
   "value",
   "name",
   "disabled"
@@ -32636,7 +32636,7 @@ var radio_button_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
         onBlur: _cache[2] || (_cache[2] = ($event) => focus.value = false),
         onClick: _cache[3] || (_cache[3] = withModifiers(() => {
         }, ["stop"]))
-      }, null, 42, _hoisted_1$I), [[vModelRadio, unref(modelValue)]]), createBaseVNode("span", {
+      }, null, 42, _hoisted_1$H), [[vModelRadio, unref(modelValue)]]), createBaseVNode("span", {
         class: normalizeClass(unref(ns).be("button", "inner")),
         style: normalizeStyle(unref(modelValue) === unref(actualValue) ? activeStyle.value : {}),
         onKeydown: _cache[4] || (_cache[4] = withModifiers(() => {
@@ -32646,7 +32646,7 @@ var radio_button_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
   }
 });
 var radio_button_default = radio_button_vue_vue_type_script_setup_true_lang_default;
-const _hoisted_1$H = [
+const _hoisted_1$G = [
   "id",
   "aria-label",
   "aria-labelledby"
@@ -32716,7 +32716,7 @@ var radio_group_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ de
         "aria-labelledby": unref(isLabeledByFormItem) ? unref(formItem).labelId : void 0
       }, [renderSlot(_ctx.$slots, "default", {}, () => [(openBlock(true), createElementBlock(Fragment, null, renderList(__props.options, (item, index2) => {
         return openBlock(), createBlock(resolveDynamicComponent(optionComponent.value), mergeProps({ key: index2 }, { ref_for: true }, getOptionProps(item)), null, 16);
-      }), 128))])], 10, _hoisted_1$H);
+      }), 128))])], 10, _hoisted_1$G);
     };
   }
 });
@@ -32989,7 +32989,7 @@ const useSliderDOM = (props, { namespace, maxValue: maxValue2, bar, thumb, curre
     update
   };
 };
-const _hoisted_1$G = [
+const _hoisted_1$F = [
   "aria-label",
   "aria-valuenow",
   "aria-valuetext",
@@ -33073,12 +33073,12 @@ var alpha_slider_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
         tabindex: __props.disabled ? void 0 : 0,
         "aria-disabled": __props.disabled,
         onKeydown: _cache[1] || (_cache[1] = (...args) => unref(handleKeydown) && unref(handleKeydown)(...args))
-      }, null, 46, _hoisted_1$G)], 2);
+      }, null, 46, _hoisted_1$F)], 2);
     };
   }
 });
 var alpha_slider_default = alpha_slider_vue_vue_type_script_setup_true_lang_default;
-const _hoisted_1$F = [
+const _hoisted_1$E = [
   "aria-label",
   "aria-valuenow",
   "aria-valuetext",
@@ -33154,7 +33154,7 @@ var hue_slider_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ def
         tabindex: __props.disabled ? void 0 : 0,
         "aria-disabled": __props.disabled,
         onKeydown: _cache[1] || (_cache[1] = (...args) => unref(handleKeydown) && unref(handleKeydown)(...args))
-      }, null, 46, _hoisted_1$F)], 2);
+      }, null, 46, _hoisted_1$E)], 2);
     };
   }
 });
@@ -33312,7 +33312,7 @@ const usePredefineDOM = (props) => {
     colorSelectorKls
   };
 };
-const _hoisted_1$E = [
+const _hoisted_1$D = [
   "disabled",
   "aria-label",
   "onClick"
@@ -33338,7 +33338,7 @@ var predefine_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defi
           "aria-label": ariaLabel(item.value),
           class: normalizeClass(unref(colorSelectorKls)(item)),
           onClick: ($event) => unref(handleSelect)(index2)
-        }, [createBaseVNode("div", { style: normalizeStyle({ backgroundColor: item.value }) }, null, 4)], 10, _hoisted_1$E);
+        }, [createBaseVNode("div", { style: normalizeStyle({ backgroundColor: item.value }) }, null, 4)], 10, _hoisted_1$D);
       }), 128))], 2)], 2);
     };
   }
@@ -33467,7 +33467,7 @@ const useSvPanelDOM = (props, { cursorTop, cursorLeft, background, handleDrag })
     update
   };
 };
-const _hoisted_1$D = [
+const _hoisted_1$C = [
   "tabindex",
   "aria-disabled",
   "aria-label",
@@ -33521,7 +33521,7 @@ var sv_panel_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defin
         "aria-valuenow": `${unref(saturation)},${unref(brightness)}`,
         "aria-valuetext": ariaValuetext.value,
         onKeydown: _cache[0] || (_cache[0] = (...args) => unref(handleKeydown) && unref(handleKeydown)(...args))
-      }, null, 46, _hoisted_1$D)], 6);
+      }, null, 46, _hoisted_1$C)], 6);
     };
   }
 });
@@ -33750,7 +33750,7 @@ const colorPickerEmits = {
   blur: (evt) => evt instanceof FocusEvent,
   clear: () => true
 };
-const _hoisted_1$C = [
+const _hoisted_1$B = [
   "id",
   "aria-label",
   "aria-labelledby",
@@ -34030,7 +34030,7 @@ var color_picker_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
         }, 8, ["class"]), [[vShow, __props.modelValue || showPanelColor.value]]), withDirectives(createVNode(unref(ElIcon), { class: normalizeClass([unref(ns).be("picker", "empty"), unref(ns).is("icon-close")]) }, {
           default: withCtx(() => [createVNode(unref(close_default))]),
           _: 1
-        }, 8, ["class"]), [[vShow, !__props.modelValue && !showPanelColor.value]])], 6)], 2)], 2)], 16, _hoisted_1$C)]),
+        }, 8, ["class"]), [[vShow, !__props.modelValue && !showPanelColor.value]])], 6)], 2)], 2)], 16, _hoisted_1$B)]),
         _: 1
       }, 8, [
         "visible",
@@ -34512,9 +34512,9 @@ const composeRefs = (...refs) => {
     });
   };
 };
-const _hoisted_1$B = ["aria-level"];
-const _hoisted_2$x = ["aria-label"];
-const _hoisted_3$s = ["id"];
+const _hoisted_1$A = ["aria-level"];
+const _hoisted_2$w = ["aria-label"];
+const _hoisted_3$r = ["id"];
 var dialog_content_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElDialogContent",
   __name: "dialog-content",
@@ -34561,7 +34561,7 @@ var dialog_content_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */
           role: "heading",
           "aria-level": __props.ariaLevel,
           class: normalizeClass(unref(ns).e("title"))
-        }, toDisplayString(__props.title), 11, _hoisted_1$B)]), __props.showClose ? (openBlock(), createElementBlock("button", {
+        }, toDisplayString(__props.title), 11, _hoisted_1$A)]), __props.showClose ? (openBlock(), createElementBlock("button", {
           key: 0,
           "aria-label": unref(t)("el.dialog.close"),
           class: normalizeClass(unref(ns).e("headerbtn")),
@@ -34570,11 +34570,11 @@ var dialog_content_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */
         }, [createVNode(unref(ElIcon), { class: normalizeClass(unref(ns).e("close")) }, {
           default: withCtx(() => [(openBlock(), createBlock(resolveDynamicComponent(__props.closeIcon || unref(Close))))]),
           _: 1
-        }, 8, ["class"])], 10, _hoisted_2$x)) : createCommentVNode("v-if", true)], 2),
+        }, 8, ["class"])], 10, _hoisted_2$w)) : createCommentVNode("v-if", true)], 2),
         createBaseVNode("div", {
           id: unref(bodyId),
           class: normalizeClass([unref(ns).e("body"), __props.bodyClass])
-        }, [renderSlot(_ctx.$slots, "default")], 10, _hoisted_3$s),
+        }, [renderSlot(_ctx.$slots, "default")], 10, _hoisted_3$r),
         _ctx.$slots.footer ? (openBlock(), createElementBlock("footer", {
           key: 0,
           class: normalizeClass([unref(ns).e("footer"), __props.footerClass])
@@ -34584,7 +34584,7 @@ var dialog_content_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */
   }
 });
 var dialog_content_default = dialog_content_vue_vue_type_script_setup_true_lang_default;
-const _hoisted_1$A = [
+const _hoisted_1$z = [
   "aria-label",
   "aria-labelledby",
   "aria-describedby"
@@ -34719,7 +34719,7 @@ var dialog_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineC
             "onFocusAfterReleased",
             "onFocusoutPrevented",
             "onReleaseRequested"
-          ])], 46, _hoisted_1$A)]),
+          ])], 46, _hoisted_1$z)]),
           _: 3
         }, 8, [
           "mask",
@@ -34929,8 +34929,8 @@ const inputNumberEmits = {
   [INPUT_EVENT]: (val) => isNumber(val) || isNil(val),
   [UPDATE_MODEL_EVENT]: (val) => isNumber(val) || isNil(val)
 };
-const _hoisted_1$z = ["aria-label"];
-const _hoisted_2$w = ["aria-label"];
+const _hoisted_1$y = ["aria-label"];
+const _hoisted_2$v = ["aria-label"];
 var input_number_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElInputNumber",
   __name: "input-number",
@@ -35166,7 +35166,7 @@ var input_number_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
         }, [renderSlot(_ctx.$slots, "decrease-icon", {}, () => [createVNode(unref(ElIcon), null, {
           default: withCtx(() => [controlsAtRight.value ? (openBlock(), createBlock(unref(arrow_down_default), { key: 0 })) : (openBlock(), createBlock(unref(minus_default), { key: 1 }))]),
           _: 1
-        })])], 42, _hoisted_1$z)), [[unref(vRepeatClick), decrease]]) : createCommentVNode("v-if", true),
+        })])], 42, _hoisted_1$y)), [[unref(vRepeatClick), decrease]]) : createCommentVNode("v-if", true),
         __props.controls ? withDirectives((openBlock(), createElementBlock("span", {
           key: 1,
           role: "button",
@@ -35176,7 +35176,7 @@ var input_number_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
         }, [renderSlot(_ctx.$slots, "increase-icon", {}, () => [createVNode(unref(ElIcon), null, {
           default: withCtx(() => [controlsAtRight.value ? (openBlock(), createBlock(unref(arrow_up_default), { key: 0 })) : (openBlock(), createBlock(unref(plus_default), { key: 1 }))]),
           _: 1
-        })])], 42, _hoisted_2$w)), [[unref(vRepeatClick), increase]]) : createCommentVNode("v-if", true),
+        })])], 42, _hoisted_2$v)), [[unref(vRepeatClick), increase]]) : createCommentVNode("v-if", true),
         createVNode(unref(ElInput), {
           id: __props.id,
           ref_key: "input",
@@ -35907,7 +35907,7 @@ const sliderButtonProps = buildProps({
   }
 });
 const sliderButtonEmits = { [UPDATE_MODEL_EVENT]: (value) => isNumber(value) };
-const _hoisted_1$y = ["tabindex"];
+const _hoisted_1$x = ["tabindex"];
 var button_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElSliderButton",
   __name: "button",
@@ -35983,7 +35983,7 @@ var button_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineC
         "popper-class",
         "disabled",
         "persistent"
-      ])], 46, _hoisted_1$y);
+      ])], 46, _hoisted_1$x);
     };
   }
 });
@@ -36007,13 +36007,13 @@ var marker_default = /* @__PURE__ */ defineComponent({
     }, label.value);
   }
 });
-const _hoisted_1$x = [
+const _hoisted_1$w = [
   "id",
   "role",
   "aria-label",
   "aria-labelledby"
 ];
-const _hoisted_2$v = { key: 1 };
+const _hoisted_2$u = { key: 1 };
 var slider_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElSlider",
   __name: "slider",
@@ -36189,7 +36189,7 @@ var slider_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineC
           "aria-disabled",
           "onUpdate:modelValue"
         ])) : createCommentVNode("v-if", true),
-        _ctx.showStops ? (openBlock(), createElementBlock("div", _hoisted_2$v, [(openBlock(true), createElementBlock(Fragment, null, renderList(unref(stops), (item, key) => {
+        _ctx.showStops ? (openBlock(), createElementBlock("div", _hoisted_2$u, [(openBlock(true), createElementBlock(Fragment, null, renderList(unref(stops), (item, key) => {
           return openBlock(), createElementBlock("div", {
             key,
             class: normalizeClass(unref(ns).e("stop")),
@@ -36240,7 +36240,7 @@ var slider_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineC
         "size",
         "onUpdate:modelValue",
         "onChange"
-      ])) : createCommentVNode("v-if", true)], 10, _hoisted_1$x);
+      ])) : createCommentVNode("v-if", true)], 10, _hoisted_1$w);
     };
   }
 });
@@ -36373,7 +36373,7 @@ const switchEmits = {
   [CHANGE_EVENT]: (val) => isBoolean(val) || isString(val) || isNumber(val),
   [INPUT_EVENT]: (val) => isBoolean(val) || isString(val) || isNumber(val)
 };
-const _hoisted_1$w = [
+const _hoisted_1$v = [
   "id",
   "aria-checked",
   "aria-disabled",
@@ -36384,8 +36384,8 @@ const _hoisted_1$w = [
   "disabled",
   "tabindex"
 ];
-const _hoisted_2$u = ["aria-hidden"];
-const _hoisted_3$r = { key: 1 };
+const _hoisted_2$t = ["aria-hidden"];
+const _hoisted_3$q = { key: 1 };
 const _hoisted_4$p = { key: 1 };
 const _hoisted_5$m = ["aria-hidden"];
 const COMPONENT_NAME$3 = "ElSwitch";
@@ -36503,7 +36503,7 @@ var switch_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineC
           tabindex: __props.tabindex,
           onChange: handleChange,
           onKeydown: withKeys(switchValue, ["enter"])
-        }, null, 42, _hoisted_1$w),
+        }, null, 42, _hoisted_1$v),
         !__props.inlinePrompt && (__props.inactiveIcon || __props.inactiveText || _ctx.$slots.inactive) ? (openBlock(), createElementBlock("span", {
           key: 0,
           class: normalizeClass(labelLeftKls.value)
@@ -36513,7 +36513,7 @@ var switch_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineC
         })) : createCommentVNode("v-if", true), !__props.inactiveIcon && __props.inactiveText ? (openBlock(), createElementBlock("span", {
           key: 1,
           "aria-hidden": checked.value
-        }, toDisplayString(__props.inactiveText), 9, _hoisted_2$u)) : createCommentVNode("v-if", true)])], 2)) : createCommentVNode("v-if", true),
+        }, toDisplayString(__props.inactiveText), 9, _hoisted_2$t)) : createCommentVNode("v-if", true)])], 2)) : createCommentVNode("v-if", true),
         createBaseVNode("span", {
           class: normalizeClass(unref(ns).e("core")),
           style: normalizeStyle(coreStyle.value)
@@ -36526,7 +36526,7 @@ var switch_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineC
         }, [renderSlot(_ctx.$slots, "inactive", {}, () => [__props.inactiveIcon ? (openBlock(), createBlock(unref(ElIcon), { key: 0 }, {
           default: withCtx(() => [(openBlock(), createBlock(resolveDynamicComponent(__props.inactiveIcon)))]),
           _: 1
-        })) : createCommentVNode("v-if", true), !__props.inactiveIcon && __props.inactiveText ? (openBlock(), createElementBlock("span", _hoisted_3$r, toDisplayString(__props.inactiveText), 1)) : createCommentVNode("v-if", true)])], 2)) : (openBlock(), createElementBlock("div", {
+        })) : createCommentVNode("v-if", true), !__props.inactiveIcon && __props.inactiveText ? (openBlock(), createElementBlock("span", _hoisted_3$q, toDisplayString(__props.inactiveText), 1)) : createCommentVNode("v-if", true)])], 2)) : (openBlock(), createElementBlock("div", {
           key: 1,
           class: normalizeClass(unref(ns).e("inner-wrapper"))
         }, [renderSlot(_ctx.$slots, "active", {}, () => [__props.activeIcon ? (openBlock(), createBlock(unref(ElIcon), { key: 0 }, {
@@ -38549,9 +38549,9 @@ var filter_panel_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCompon
     };
   }
 });
-const _hoisted_1$v = ["disabled"];
-const _hoisted_2$t = ["tabindex", "aria-checked"];
-const _hoisted_3$q = [
+const _hoisted_1$u = ["disabled"];
+const _hoisted_2$s = ["tabindex", "aria-checked"];
+const _hoisted_3$p = [
   "tabindex",
   "aria-checked",
   "onClick"
@@ -38611,7 +38611,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
       disabled: _ctx.filteredValue.length === 0,
       type: "button",
       onClick: _cache[1] || (_cache[1] = (...args) => _ctx.handleConfirm && _ctx.handleConfirm(...args))
-    }, toDisplayString(_ctx.t("el.table.confirmFilter")), 11, _hoisted_1$v), createBaseVNode("button", {
+    }, toDisplayString(_ctx.t("el.table.confirmFilter")), 11, _hoisted_1$u), createBaseVNode("button", {
       type: "button",
       onClick: _cache[2] || (_cache[2] = (...args) => _ctx.handleReset && _ctx.handleReset(...args))
     }, toDisplayString(_ctx.t("el.table.resetFilter")), 1)], 2)], 2)) : (openBlock(), createElementBlock("ul", {
@@ -38627,7 +38627,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
       tabindex: _ctx.checkedIndex === 0 ? 0 : -1,
       "aria-checked": _ctx.isPropAbsent(_ctx.filterValue),
       onClick: _cache[3] || (_cache[3] = ($event) => _ctx.handleSelect(null, 0))
-    }, toDisplayString(_ctx.t("el.table.clearFilter")), 11, _hoisted_2$t), (openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.filters, (filter, idx) => {
+    }, toDisplayString(_ctx.t("el.table.clearFilter")), 11, _hoisted_2$s), (openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.filters, (filter, idx) => {
       return openBlock(), createElementBlock("li", {
         key: filter.value,
         role: "radio",
@@ -38635,7 +38635,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
         tabindex: _ctx.checkedIndex === idx + 1 ? 0 : -1,
         "aria-checked": _ctx.isActive(filter),
         onClick: ($event) => _ctx.handleSelect(filter.value, idx + 1)
-      }, toDisplayString(filter.text), 11, _hoisted_3$q);
+      }, toDisplayString(filter.text), 11, _hoisted_3$p);
     }), 128))], 34))]),
     default: withCtx(() => [createBaseVNode("button", {
       type: "button",
@@ -39275,7 +39275,7 @@ function useStyles(props) {
     getColspanRealWidth
   };
 }
-const _hoisted_1$u = ["colspan", "rowspan"];
+const _hoisted_1$t = ["colspan", "rowspan"];
 var td_wrapper_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "TableTdWrapper",
   __name: "td-wrapper",
@@ -39294,7 +39294,7 @@ var td_wrapper_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ def
       return openBlock(), createElementBlock("td", {
         colspan: __props.colspan,
         rowspan: __props.rowspan
-      }, [renderSlot(_ctx.$slots, "default")], 8, _hoisted_1$u);
+      }, [renderSlot(_ctx.$slots, "default")], 8, _hoisted_1$t);
     };
   }
 });
@@ -40012,8 +40012,8 @@ const useScrollbar = () => {
     setScrollLeft
   };
 };
-const _hoisted_1$t = ["data-prefix"];
-const _hoisted_2$s = {
+const _hoisted_1$s = ["data-prefix"];
+const _hoisted_2$r = {
   ref: "hiddenColumns",
   class: "hidden-columns"
 };
@@ -40209,7 +40209,7 @@ var table_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
         ref: "tableInnerWrapper",
         class: normalizeClass(unref(ns).e("inner-wrapper"))
       }, [
-        createBaseVNode("div", _hoisted_2$s, [renderSlot(_ctx.$slots, "default")], 512),
+        createBaseVNode("div", _hoisted_2$r, [renderSlot(_ctx.$slots, "default")], 512),
         __props.showHeader && unref(tableLayout) === "fixed" ? withDirectives((openBlock(), createElementBlock("div", {
           key: 0,
           ref: "headerWrapper",
@@ -40375,7 +40375,7 @@ var table_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
       ], 2), withDirectives(createBaseVNode("div", {
         ref: "resizeProxy",
         class: normalizeClass(unref(ns).e("column-resize-proxy"))
-      }, null, 2), [[vShow, unref(resizeProxyVisible)]])], 46, _hoisted_1$t);
+      }, null, 2), [[vShow, unref(resizeProxyVisible)]])], 46, _hoisted_1$s);
     };
   }
 });
@@ -41681,7 +41681,7 @@ const tabPaneProps = buildProps({
   */
   lazy: Boolean
 });
-const _hoisted_1$s = [
+const _hoisted_1$r = [
   "id",
   "aria-hidden",
   "aria-labelledby"
@@ -41739,7 +41739,7 @@ var tab_pane_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defin
         role: "tabpanel",
         "aria-hidden": !active.value,
         "aria-labelledby": `tab-${paneName.value}`
-      }, [renderSlot(_ctx.$slots, "default")], 10, _hoisted_1$s)), [[vShow, active.value]]) : createCommentVNode("v-if", true);
+      }, [renderSlot(_ctx.$slots, "default")], 10, _hoisted_1$r)), [[vShow, active.value]]) : createCommentVNode("v-if", true);
     };
   }
 });
@@ -42225,9 +42225,9 @@ var index_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$r = ["aria-label", "aria-describedby"];
-const _hoisted_2$r = ["aria-label"];
-const _hoisted_3$p = ["id"];
+const _hoisted_1$q = ["aria-label", "aria-describedby"];
+const _hoisted_2$q = ["aria-label"];
+const _hoisted_3$o = ["id"];
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_icon = resolveComponent("el-icon");
   const _component_el_input = resolveComponent("el-input");
@@ -42294,7 +42294,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
           }, [createVNode(_component_el_icon, { class: normalizeClass(_ctx.ns.e("close")) }, {
             default: withCtx(() => [(openBlock(), createBlock(resolveDynamicComponent(_ctx.closeIcon || "close")))]),
             _: 1
-          }, 8, ["class"])], 42, _hoisted_2$r)) : createCommentVNode("v-if", true)], 2)) : createCommentVNode("v-if", true),
+          }, 8, ["class"])], 42, _hoisted_2$q)) : createCommentVNode("v-if", true)], 2)) : createCommentVNode("v-if", true),
           createBaseVNode("div", {
             id: _ctx.contentId,
             class: normalizeClass(_ctx.ns.e("content"))
@@ -42336,7 +42336,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
           ]), createBaseVNode("div", {
             class: normalizeClass(_ctx.ns.e("errormsg")),
             style: normalizeStyle({ visibility: !!_ctx.editorErrorMessage ? "visible" : "hidden" })
-          }, toDisplayString(_ctx.editorErrorMessage), 7)], 2), [[vShow, _ctx.showInput]])], 10, _hoisted_3$p),
+          }, toDisplayString(_ctx.editorErrorMessage), 7)], 2), [[vShow, _ctx.showInput]])], 10, _hoisted_3$o),
           _ctx.showCancelButton || _ctx.showConfirmButton ? (openBlock(), createElementBlock("div", {
             key: 1,
             class: normalizeClass(_ctx.ns.e("btns"))
@@ -42394,7 +42394,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
         "focus-trap-el",
         "focus-start-el",
         "onReleaseRequested"
-      ])], 42, _hoisted_1$r)]),
+      ])], 42, _hoisted_1$q)]),
       _: 3
     }, 8, [
       "z-index",
@@ -43316,9 +43316,9 @@ const useWorkspaceStore = /* @__PURE__ */ defineStore("workspace", {
     }
   }
 });
-const _hoisted_1$q = { class: "home-page" };
-const _hoisted_2$q = { class: "home-groups" };
-const _hoisted_3$o = { class: "home-group-title" };
+const _hoisted_1$p = { class: "home-page" };
+const _hoisted_2$p = { class: "home-groups" };
+const _hoisted_3$n = { class: "home-group-title" };
 const _hoisted_4$n = { class: "home-grid" };
 const _hoisted_5$l = ["onClick"];
 const _hoisted_6$g = { class: "home-card-name" };
@@ -43385,17 +43385,17 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
       }
     };
     return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("div", _hoisted_1$q, [
+      return openBlock(), createElementBlock("div", _hoisted_1$p, [
         _cache[0] || (_cache[0] = createBaseVNode("div", { class: "home-header" }, [
           createBaseVNode("div", { class: "home-title" }, "媒体工作台")
         ], -1)),
-        createBaseVNode("div", _hoisted_2$q, [
+        createBaseVNode("div", _hoisted_2$p, [
           (openBlock(), createElementBlock(Fragment, null, renderList(groups, (group) => {
             return createBaseVNode("div", {
               key: group.name,
               class: "home-group"
             }, [
-              createBaseVNode("div", _hoisted_3$o, toDisplayString(group.name), 1),
+              createBaseVNode("div", _hoisted_3$n, toDisplayString(group.name), 1),
               createBaseVNode("div", _hoisted_4$n, [
                 (openBlock(true), createElementBlock(Fragment, null, renderList(group.items, (item) => {
                   return openBlock(), createElementBlock("div", {
@@ -43420,68 +43420,30 @@ const index$f = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.definePrope
   __proto__: null,
   default: index$e
 }, Symbol.toStringTag, { value: "Module" }));
-const _hoisted_1$p = { class: "status-bar" };
-const _hoisted_2$p = { class: "msg" };
-const _hoisted_3$n = {
-  key: 0,
-  class: "outputs"
-};
 const _sfc_main$q = /* @__PURE__ */ defineComponent({
-  __name: "WorkspaceStatusBar",
+  __name: "BackToHomeButton",
+  emits: ["click"],
   setup(__props) {
-    const api = useViyaApi();
-    const actionStore = useActionStore();
-    const restarting = /* @__PURE__ */ ref(false);
-    const progressPercent = computed(() => {
-      const value = Number(actionStore.progress || 0);
-      return Math.min(100, Math.max(0, Math.round(value <= 1 ? value * 100 : value)));
-    });
-    const restart = async () => {
-      if (restarting.value) return;
-      restarting.value = true;
-      try {
-        await api.restartServer();
-        ElMessage.success("已请求重启 Python 服务");
-      } catch (error) {
-        ElMessage.error(error?.message || "重启失败");
-      } finally {
-        restarting.value = false;
-      }
-    };
     return (_ctx, _cache) => {
-      const _component_el_progress = ElProgress;
       const _component_el_button = ElButton;
       const _component_el_tooltip = ElTooltip;
-      return openBlock(), createElementBlock("div", _hoisted_1$p, [
-        createVNode(_component_el_progress, {
-          percentage: unref(progressPercent),
-          "stroke-width": 8,
-          style: { "width": "220px" }
-        }, null, 8, ["percentage"]),
-        createBaseVNode("span", _hoisted_2$p, toDisplayString(unref(actionStore).message), 1),
-        unref(actionStore).error ? (openBlock(), createElementBlock("span", _hoisted_3$n, toDisplayString(unref(actionStore).error), 1)) : createCommentVNode("", true),
-        createVNode(_component_el_tooltip, {
-          content: "重启 Python 服务",
-          placement: "top"
-        }, {
-          default: withCtx(() => [
-            createVNode(_component_el_button, {
-              size: "small",
-              loading: unref(restarting),
-              onClick: restart
-            }, {
-              default: withCtx(() => [..._cache[0] || (_cache[0] = [
-                createTextVNode("↻", -1)
-              ])]),
-              _: 1
-            }, 8, ["loading"])
-          ]),
-          _: 1
-        })
-      ]);
+      return openBlock(), createBlock(_component_el_tooltip, {
+        content: "返回首页",
+        placement: "bottom"
+      }, {
+        default: withCtx(() => [
+          createVNode(_component_el_button, {
+            icon: unref(arrow_left_default),
+            size: "small",
+            onClick: _cache[0] || (_cache[0] = ($event) => _ctx.$emit("click"))
+          }, null, 8, ["icon"])
+        ]),
+        _: 1
+      });
     };
   }
 });
+const __nuxt_component_0 = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["__scopeId", "data-v-da481143"]]);
 const _hoisted_1$o = {
   key: 0,
   class: "image-preview-empty"
@@ -43547,7 +43509,7 @@ const _hoisted_5$k = {
 };
 const _hoisted_6$f = { class: "template-list" };
 const _hoisted_7$f = ["onClick"];
-const _hoisted_8$e = { class: "field-hint" };
+const _hoisted_8$f = { class: "field-hint" };
 const _hoisted_9$d = { class: "template-form" };
 const _hoisted_10$c = { class: "form-grid-2 layer-form" };
 const _hoisted_11$a = {
@@ -43836,7 +43798,10 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
                         ]),
                         _: 1
                       }),
-                      createVNode(_component_el_button, { onClick: resetComfyui }, {
+                      createVNode(_component_el_button, {
+                        size: "small",
+                        onClick: resetComfyui
+                      }, {
                         default: withCtx(() => [..._cache[39] || (_cache[39] = [
                           createTextVNode("恢复默认", -1)
                         ])]),
@@ -43942,6 +43907,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
                         _: 1
                       }),
                       createVNode(_component_el_button, {
+                        size: "small",
                         onClick: _cache[9] || (_cache[9] = ($event) => organizeNow(unref(organize).dir))
                       }, {
                         default: withCtx(() => [..._cache[44] || (_cache[44] = [
@@ -43950,6 +43916,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
                         _: 1
                       }),
                       createVNode(_component_el_button, {
+                        size: "small",
                         onClick: _cache[10] || (_cache[10] = ($event) => organizeNow(unref(organize).dir2, true))
                       }, {
                         default: withCtx(() => [..._cache[45] || (_cache[45] = [
@@ -43966,6 +43933,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
                           }, {
                             append: withCtx(() => [
                               createVNode(_component_el_button, {
+                                size: "small",
                                 onClick: _cache[11] || (_cache[11] = ($event) => openPath(unref(publishDirs).imageDir))
                               }, {
                                 default: withCtx(() => [..._cache[46] || (_cache[46] = [
@@ -43987,6 +43955,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
                           }, {
                             append: withCtx(() => [
                               createVNode(_component_el_button, {
+                                size: "small",
                                 onClick: _cache[13] || (_cache[13] = ($event) => openPath(unref(publishDirs).imageExportDir))
                               }, {
                                 default: withCtx(() => [..._cache[47] || (_cache[47] = [
@@ -44008,6 +43977,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
                           }, {
                             append: withCtx(() => [
                               createVNode(_component_el_button, {
+                                size: "small",
                                 onClick: _cache[15] || (_cache[15] = ($event) => openPath(unref(publishDirs).publishDir))
                               }, {
                                 default: withCtx(() => [..._cache[48] || (_cache[48] = [
@@ -44154,7 +44124,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
                             onClick: ($event) => selectLayer(index2)
                           }, [
                             createBaseVNode("span", null, toDisplayString(layer.name || `图层 ${index2 + 1}`), 1),
-                            createBaseVNode("span", _hoisted_8$e, toDisplayString(layer.sample_text), 1),
+                            createBaseVNode("span", _hoisted_8$f, toDisplayString(layer.sample_text), 1),
                             createVNode(_component_el_button, {
                               size: "small",
                               type: "danger",
@@ -44400,6 +44370,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
         }, 8, ["modelValue"]),
         createBaseVNode("div", _hoisted_12$a, [
           createVNode(_component_el_button, {
+            size: "small",
             type: "primary",
             onClick: save
           }, {
@@ -44413,7 +44384,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const ImageSettings = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["__scopeId", "data-v-9d8a58eb"]]);
+const ImageSettings = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["__scopeId", "data-v-8a08a345"]]);
 const _hoisted_1$m = { class: "workspace-layout" };
 const _hoisted_2$m = { class: "workspace-top" };
 const _hoisted_3$l = { class: "workspace-top-back" };
@@ -44421,7 +44392,7 @@ const _hoisted_4$l = { class: "workspace-top-main" };
 const _hoisted_5$j = { class: "app-toolbar" };
 const _hoisted_6$e = { class: "left" };
 const _hoisted_7$e = { class: "right" };
-const _hoisted_8$d = { class: "workspace-body" };
+const _hoisted_8$e = { class: "workspace-body" };
 const _hoisted_9$c = { class: "workspace-body-inner" };
 const _hoisted_10$b = { class: "workspace-left" };
 const _hoisted_11$9 = {
@@ -44580,6 +44551,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
     });
     onBeforeUnmount(() => actionStore.clearPoll());
     return (_ctx, _cache) => {
+      const _component_BackToHomeButton = __nuxt_component_0;
       const _component_el_button = ElButton;
       const _component_el_button_group = ElButtonGroup;
       const _component_el_input_number = ElInputNumber;
@@ -44595,15 +44567,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
       return openBlock(), createElementBlock("div", _hoisted_1$m, [
         createBaseVNode("div", _hoisted_2$m, [
           createBaseVNode("div", _hoisted_3$l, [
-            createVNode(_component_el_button, {
-              size: "small",
-              onClick: goHome
-            }, {
-              default: withCtx(() => [..._cache[19] || (_cache[19] = [
-                createTextVNode("←", -1)
-              ])]),
-              _: 1
-            })
+            createVNode(_component_BackToHomeButton, { onClick: goHome })
           ]),
           createBaseVNode("div", _hoisted_4$l, [
             createBaseVNode("div", _hoisted_5$j, [
@@ -44627,7 +44591,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }),
-                _cache[20] || (_cache[20] = createBaseVNode("span", { class: "toolbar-index-file" }, "image/image-index.html", -1))
+                _cache[19] || (_cache[19] = createBaseVNode("span", { class: "toolbar-index-file" }, "image/image-index.html", -1))
               ]),
               createBaseVNode("div", _hoisted_7$e, [
                 createVNode(_component_el_button, {
@@ -44636,7 +44600,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                   disabled: unref(actionStore).running,
                   onClick: startImage
                 }, {
-                  default: withCtx(() => [..._cache[21] || (_cache[21] = [
+                  default: withCtx(() => [..._cache[20] || (_cache[20] = [
                     createTextVNode("开始作图", -1)
                   ])]),
                   _: 1
@@ -44647,7 +44611,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                   disabled: !unref(actionStore).running,
                   onClick: _cache[0] || (_cache[0] = ($event) => unref(actionStore).stop())
                 }, {
-                  default: withCtx(() => [..._cache[22] || (_cache[22] = [
+                  default: withCtx(() => [..._cache[21] || (_cache[21] = [
                     createTextVNode("停止作图", -1)
                   ])]),
                   _: 1
@@ -44656,7 +44620,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
             ])
           ])
         ]),
-        createBaseVNode("div", _hoisted_8$d, [
+        createBaseVNode("div", _hoisted_8$e, [
           createBaseVNode("div", _hoisted_9$c, [
             createBaseVNode("div", _hoisted_10$b, [
               unref(category) === "图片提示词" ? (openBlock(), createElementBlock("div", _hoisted_11$9, [
@@ -44665,7 +44629,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: importPrompts
                   }, {
-                    default: withCtx(() => [..._cache[23] || (_cache[23] = [
+                    default: withCtx(() => [..._cache[22] || (_cache[22] = [
                       createTextVNode("导入", -1)
                     ])]),
                     _: 1
@@ -44674,7 +44638,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: openAdd
                   }, {
-                    default: withCtx(() => [..._cache[24] || (_cache[24] = [
+                    default: withCtx(() => [..._cache[23] || (_cache[23] = [
                       createTextVNode("添加", -1)
                     ])]),
                     _: 1
@@ -44699,7 +44663,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: selectByIdRange
                   }, {
-                    default: withCtx(() => [..._cache[25] || (_cache[25] = [
+                    default: withCtx(() => [..._cache[24] || (_cache[24] = [
                       createTextVNode("选中", -1)
                     ])]),
                     _: 1
@@ -44708,7 +44672,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: _cache[3] || (_cache[3] = ($event) => selectedRows.value = [])
                   }, {
-                    default: withCtx(() => [..._cache[26] || (_cache[26] = [
+                    default: withCtx(() => [..._cache[25] || (_cache[25] = [
                       createTextVNode("取消", -1)
                     ])]),
                     _: 1
@@ -44788,7 +44752,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                     disabled: !unref(selectedRows).length,
                     onClick: generateImages
                   }, {
-                    default: withCtx(() => [..._cache[27] || (_cache[27] = [
+                    default: withCtx(() => [..._cache[26] || (_cache[26] = [
                       createTextVNode("生成图片", -1)
                     ])]),
                     _: 1
@@ -44797,7 +44761,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: _cache[7] || (_cache[7] = ($event) => setGenerated(true))
                   }, {
-                    default: withCtx(() => [..._cache[28] || (_cache[28] = [
+                    default: withCtx(() => [..._cache[27] || (_cache[27] = [
                       createTextVNode("标记已生成", -1)
                     ])]),
                     _: 1
@@ -44806,7 +44770,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: _cache[8] || (_cache[8] = ($event) => setFlag("xiaohongshu", true))
                   }, {
-                    default: withCtx(() => [..._cache[29] || (_cache[29] = [
+                    default: withCtx(() => [..._cache[28] || (_cache[28] = [
                       createTextVNode("标记小红书", -1)
                     ])]),
                     _: 1
@@ -44815,7 +44779,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: _cache[9] || (_cache[9] = ($event) => setFlag("product", true))
                   }, {
-                    default: withCtx(() => [..._cache[30] || (_cache[30] = [
+                    default: withCtx(() => [..._cache[29] || (_cache[29] = [
                       createTextVNode("标记商品", -1)
                     ])]),
                     _: 1
@@ -44826,7 +44790,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                     disabled: !unref(selectedRows).length,
                     onClick: removeSelected
                   }, {
-                    default: withCtx(() => [..._cache[31] || (_cache[31] = [
+                    default: withCtx(() => [..._cache[30] || (_cache[30] = [
                       createTextVNode("删除", -1)
                     ])]),
                     _: 1
@@ -44908,13 +44872,13 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: openDirectory
                   }, {
-                    default: withCtx(() => [..._cache[32] || (_cache[32] = [
+                    default: withCtx(() => [..._cache[31] || (_cache[31] = [
                       createTextVNode("打开图片目录", -1)
                     ])]),
                     _: 1
                   })
                 ]),
-                _cache[33] || (_cache[33] = createBaseVNode("div", { class: "field-hint panel-pad" }, "切换到「作图设置」可配置 ComfyUI、模板、去重与发布目录。", -1))
+                _cache[32] || (_cache[32] = createBaseVNode("div", { class: "field-hint panel-pad" }, "切换到「作图设置」可配置 ComfyUI、模板、去重与发布目录。", -1))
               ]))
             ]),
             createBaseVNode("div", _hoisted_16$6, [
@@ -44924,7 +44888,6 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
             ])
           ])
         ]),
-        createVNode(_sfc_main$q),
         createVNode(_component_el_dialog, {
           modelValue: unref(dialogVisible),
           "onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => /* @__PURE__ */ isRef(dialogVisible) ? dialogVisible.value = $event : null),
@@ -44933,18 +44896,20 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
         }, {
           footer: withCtx(() => [
             createVNode(_component_el_button, {
+              size: "small",
               onClick: _cache[17] || (_cache[17] = ($event) => dialogVisible.value = false)
             }, {
-              default: withCtx(() => [..._cache[34] || (_cache[34] = [
+              default: withCtx(() => [..._cache[33] || (_cache[33] = [
                 createTextVNode("取消", -1)
               ])]),
               _: 1
             }),
             createVNode(_component_el_button, {
+              size: "small",
               type: "primary",
               onClick: savePrompt
             }, {
-              default: withCtx(() => [..._cache[35] || (_cache[35] = [
+              default: withCtx(() => [..._cache[34] || (_cache[34] = [
                 createTextVNode("保存", -1)
               ])]),
               _: 1
@@ -45041,7 +45006,7 @@ const _hoisted_4$k = { class: "workspace-top-main" };
 const _hoisted_5$i = { class: "app-toolbar" };
 const _hoisted_6$d = { class: "left" };
 const _hoisted_7$d = { class: "right" };
-const _hoisted_8$c = { class: "workspace-body" };
+const _hoisted_8$d = { class: "workspace-body" };
 const _hoisted_9$b = { class: "workspace-body-inner" };
 const _hoisted_10$a = { class: "workspace-left" };
 const _hoisted_11$8 = { class: "material-panel" };
@@ -45273,6 +45238,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
     });
     onBeforeUnmount(() => actionStore.clearPoll());
     return (_ctx, _cache) => {
+      const _component_BackToHomeButton = __nuxt_component_0;
       const _component_el_button = ElButton;
       const _component_el_button_group = ElButtonGroup;
       const _component_el_input_number = ElInputNumber;
@@ -45289,15 +45255,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
       return openBlock(), createElementBlock("div", _hoisted_1$l, [
         createBaseVNode("div", _hoisted_2$l, [
           createBaseVNode("div", _hoisted_3$k, [
-            createVNode(_component_el_button, {
-              size: "small",
-              onClick: goHome
-            }, {
-              default: withCtx(() => [..._cache[23] || (_cache[23] = [
-                createTextVNode("←", -1)
-              ])]),
-              _: 1
-            })
+            createVNode(_component_BackToHomeButton, { onClick: goHome })
           ]),
           createBaseVNode("div", _hoisted_4$k, [
             createBaseVNode("div", _hoisted_5$i, [
@@ -45309,7 +45267,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                       type: unref(category) === "歌词素材" ? "primary" : "default",
                       onClick: _cache[0] || (_cache[0] = ($event) => switchCategory("歌词素材"))
                     }, {
-                      default: withCtx(() => [..._cache[24] || (_cache[24] = [
+                      default: withCtx(() => [..._cache[23] || (_cache[23] = [
                         createTextVNode("歌词素材", -1)
                       ])]),
                       _: 1
@@ -45319,7 +45277,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                       type: unref(category) === "歌曲素材" ? "primary" : "default",
                       onClick: _cache[1] || (_cache[1] = ($event) => switchCategory("歌曲素材"))
                     }, {
-                      default: withCtx(() => [..._cache[25] || (_cache[25] = [
+                      default: withCtx(() => [..._cache[24] || (_cache[24] = [
                         createTextVNode("音乐素材", -1)
                       ])]),
                       _: 1
@@ -45327,7 +45285,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }),
-                _cache[26] || (_cache[26] = createBaseVNode("span", { class: "toolbar-index-file" }, "music/music-index.html", -1))
+                _cache[25] || (_cache[25] = createBaseVNode("span", { class: "toolbar-index-file" }, "music/music-index.html", -1))
               ]),
               createBaseVNode("div", _hoisted_7$d, [
                 createVNode(_component_el_button, {
@@ -45336,7 +45294,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                   disabled: unref(actionStore).running,
                   onClick: startMusic
                 }, {
-                  default: withCtx(() => [..._cache[27] || (_cache[27] = [
+                  default: withCtx(() => [..._cache[26] || (_cache[26] = [
                     createTextVNode("生成音乐", -1)
                   ])]),
                   _: 1
@@ -45347,7 +45305,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                   disabled: !unref(actionStore).running,
                   onClick: _cache[2] || (_cache[2] = ($event) => unref(actionStore).stop())
                 }, {
-                  default: withCtx(() => [..._cache[28] || (_cache[28] = [
+                  default: withCtx(() => [..._cache[27] || (_cache[27] = [
                     createTextVNode("停止生成", -1)
                   ])]),
                   _: 1
@@ -45356,7 +45314,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
             ])
           ])
         ]),
-        createBaseVNode("div", _hoisted_8$c, [
+        createBaseVNode("div", _hoisted_8$d, [
           createBaseVNode("div", _hoisted_9$b, [
             createBaseVNode("div", _hoisted_10$a, [
               createBaseVNode("div", _hoisted_11$8, [
@@ -45366,7 +45324,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: importLyrics
                     }, {
-                      default: withCtx(() => [..._cache[29] || (_cache[29] = [
+                      default: withCtx(() => [..._cache[28] || (_cache[28] = [
                         createTextVNode("导入", -1)
                       ])]),
                       _: 1
@@ -45375,7 +45333,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: openAdd
                     }, {
-                      default: withCtx(() => [..._cache[30] || (_cache[30] = [
+                      default: withCtx(() => [..._cache[29] || (_cache[29] = [
                         createTextVNode("添加", -1)
                       ])]),
                       _: 1
@@ -45400,7 +45358,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: selectByIdRange
                     }, {
-                      default: withCtx(() => [..._cache[31] || (_cache[31] = [
+                      default: withCtx(() => [..._cache[30] || (_cache[30] = [
                         createTextVNode("选中", -1)
                       ])]),
                       _: 1
@@ -45409,7 +45367,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: _cache[5] || (_cache[5] = ($event) => selectedRows.value = [])
                     }, {
-                      default: withCtx(() => [..._cache[32] || (_cache[32] = [
+                      default: withCtx(() => [..._cache[31] || (_cache[31] = [
                         createTextVNode("取消", -1)
                       ])]),
                       _: 1
@@ -45419,7 +45377,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: _cache[6] || (_cache[6] = ($event) => unref(api).openDirectory({ category: "歌曲素材" }))
                   }, {
-                    default: withCtx(() => [..._cache[33] || (_cache[33] = [
+                    default: withCtx(() => [..._cache[32] || (_cache[32] = [
                       createTextVNode("打开目录", -1)
                     ])]),
                     _: 1
@@ -45430,7 +45388,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                     disabled: !unref(selectedRows).length,
                     onClick: deleteSelected
                   }, {
-                    default: withCtx(() => [..._cache[34] || (_cache[34] = [
+                    default: withCtx(() => [..._cache[33] || (_cache[33] = [
                       createTextVNode("删除", -1)
                     ])]),
                     _: 1
@@ -45439,7 +45397,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: loadMaterials
                   }, {
-                    default: withCtx(() => [..._cache[35] || (_cache[35] = [
+                    default: withCtx(() => [..._cache[34] || (_cache[34] = [
                       createTextVNode("刷新", -1)
                     ])]),
                     _: 1
@@ -45474,6 +45432,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                       }, {
                         default: withCtx(({ row }) => [
                           createVNode(_component_el_button, {
+                            size: "small",
                             type: "primary",
                             link: "",
                             onClick: ($event) => openEdit(row)
@@ -45512,7 +45471,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
               createBaseVNode("div", _hoisted_15$5, [
                 createBaseVNode("div", _hoisted_16$5, [
                   createBaseVNode("div", _hoisted_17$4, [
-                    _cache[36] || (_cache[36] = createBaseVNode("span", { class: "music-template-title" }, "提示词模板", -1)),
+                    _cache[35] || (_cache[35] = createBaseVNode("span", { class: "music-template-title" }, "提示词模板", -1)),
                     createBaseVNode("span", _hoisted_18$3, toDisplayString(unref(templates).length), 1)
                   ]),
                   createBaseVNode("div", _hoisted_19$2, [
@@ -45528,7 +45487,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                         onDragend: onTemplateDragEnd,
                         onClick: ($event) => !unref(didTemplateDrag) && selectTemplate(template)
                       }, [
-                        _cache[37] || (_cache[37] = createBaseVNode("i", { class: "music-template-item-handle" }, "⋮⋮", -1)),
+                        _cache[36] || (_cache[36] = createBaseVNode("i", { class: "music-template-item-handle" }, "⋮⋮", -1)),
                         createBaseVNode("span", null, toDisplayString(template.name), 1)
                       ], 42, _hoisted_20$2);
                     }), 128)),
@@ -45539,7 +45498,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: addTemplate
                     }, {
-                      default: withCtx(() => [..._cache[38] || (_cache[38] = [
+                      default: withCtx(() => [..._cache[37] || (_cache[37] = [
                         createTextVNode("新增", -1)
                       ])]),
                       _: 1
@@ -45548,7 +45507,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: saveTemplates
                     }, {
-                      default: withCtx(() => [..._cache[39] || (_cache[39] = [
+                      default: withCtx(() => [..._cache[38] || (_cache[38] = [
                         createTextVNode("保存", -1)
                       ])]),
                       _: 1
@@ -45559,7 +45518,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                       plain: "",
                       onClick: removeTemplate
                     }, {
-                      default: withCtx(() => [..._cache[40] || (_cache[40] = [
+                      default: withCtx(() => [..._cache[39] || (_cache[39] = [
                         createTextVNode("删除", -1)
                       ])]),
                       _: 1
@@ -45597,19 +45556,19 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                       }, {
                         default: withCtx(() => [
                           createVNode(_component_el_radio, { value: "female" }, {
-                            default: withCtx(() => [..._cache[41] || (_cache[41] = [
+                            default: withCtx(() => [..._cache[40] || (_cache[40] = [
                               createTextVNode("女", -1)
                             ])]),
                             _: 1
                           }),
                           createVNode(_component_el_radio, { value: "male" }, {
-                            default: withCtx(() => [..._cache[42] || (_cache[42] = [
+                            default: withCtx(() => [..._cache[41] || (_cache[41] = [
                               createTextVNode("男", -1)
                             ])]),
                             _: 1
                           }),
                           createVNode(_component_el_radio, { value: "unspecified" }, {
-                            default: withCtx(() => [..._cache[43] || (_cache[43] = [
+                            default: withCtx(() => [..._cache[42] || (_cache[42] = [
                               createTextVNode("无指定", -1)
                             ])]),
                             _: 1
@@ -45750,7 +45709,6 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
             ])
           ])
         ]),
-        createVNode(_sfc_main$q),
         createVNode(_component_el_dialog, {
           modelValue: unref(dialogVisible),
           "onUpdate:modelValue": _cache[22] || (_cache[22] = ($event) => /* @__PURE__ */ isRef(dialogVisible) ? dialogVisible.value = $event : null),
@@ -45759,18 +45717,20 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
         }, {
           footer: withCtx(() => [
             createVNode(_component_el_button, {
+              size: "small",
               onClick: _cache[21] || (_cache[21] = ($event) => dialogVisible.value = false)
             }, {
-              default: withCtx(() => [..._cache[44] || (_cache[44] = [
+              default: withCtx(() => [..._cache[43] || (_cache[43] = [
                 createTextVNode("取消", -1)
               ])]),
               _: 1
             }),
             createVNode(_component_el_button, {
+              size: "small",
               type: "primary",
               onClick: saveMusicText
             }, {
-              default: withCtx(() => [..._cache[45] || (_cache[45] = [
+              default: withCtx(() => [..._cache[44] || (_cache[44] = [
                 createTextVNode("保存", -1)
               ])]),
               _: 1
@@ -45809,7 +45769,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$b = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["__scopeId", "data-v-be0ea17a"]]);
+const index$b = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["__scopeId", "data-v-62e83207"]]);
 const index$c = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: index$b
@@ -45873,6 +45833,7 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
         }, toDisplayString(unref(pageFile)), 9, _hoisted_2$k),
         createBaseVNode("div", _hoisted_3$j, [
           createVNode(_component_el_button, {
+            size: "small",
             onClick: _cache[0] || (_cache[0] = ($event) => emit2("reload"))
           }, {
             default: withCtx(() => [..._cache[1] || (_cache[1] = [
@@ -45881,6 +45842,7 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
             _: 1
           }),
           createVNode(_component_el_button, {
+            size: "small",
             disabled: !unref(selectedRows).length
           }, {
             default: withCtx(() => [..._cache[2] || (_cache[2] = [
@@ -45991,7 +45953,7 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const MaterialPanel = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["__scopeId", "data-v-b8fec4da"]]);
+const MaterialPanel = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["__scopeId", "data-v-c6fdb9b6"]]);
 const _hoisted_1$j = { class: "settings-panel" };
 const _hoisted_2$j = { class: "panel-pad" };
 const _hoisted_3$i = { class: "field-hint" };
@@ -45999,7 +45961,7 @@ const _hoisted_4$i = { class: "form-grid-2" };
 const _hoisted_5$g = { class: "form-grid-2" };
 const _hoisted_6$c = { class: "resolution-row" };
 const _hoisted_7$c = { class: "panel-pad" };
-const _hoisted_8$b = { class: "layer-toolbar" };
+const _hoisted_8$c = { class: "layer-toolbar" };
 const _hoisted_9$a = { class: "panel-pad" };
 const _hoisted_10$9 = { class: "layer-toolbar" };
 const _hoisted_11$7 = { class: "panel-pad" };
@@ -46297,7 +46259,7 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
             }, {
               default: withCtx(() => [
                 createBaseVNode("div", _hoisted_7$c, [
-                  createBaseVNode("div", _hoisted_8$b, [
+                  createBaseVNode("div", _hoisted_8$c, [
                     createVNode(_component_el_button, {
                       size: "small",
                       onClick: _cache[10] || (_cache[10] = ($event) => addLayer("cover"))
@@ -46617,7 +46579,7 @@ const _hoisted_4$h = { class: "workspace-top-main" };
 const _hoisted_5$f = { class: "app-toolbar" };
 const _hoisted_6$b = { class: "left" };
 const _hoisted_7$b = { class: "right" };
-const _hoisted_8$a = { class: "workspace-top-reload" };
+const _hoisted_8$b = { class: "workspace-top-reload" };
 const _hoisted_9$9 = { class: "workspace-body" };
 const _hoisted_10$8 = { class: "workspace-body-inner" };
 const _hoisted_11$6 = { class: "workspace-left" };
@@ -46706,29 +46668,14 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
     });
     onBeforeUnmount(() => actionStore.clearPoll());
     return (_ctx, _cache) => {
+      const _component_BackToHomeButton = __nuxt_component_0;
       const _component_el_button = ElButton;
-      const _component_el_tooltip = ElTooltip;
       const _component_el_button_group = ElButtonGroup;
+      const _component_el_tooltip = ElTooltip;
       return openBlock(), createElementBlock("div", _hoisted_1$i, [
         createBaseVNode("div", _hoisted_2$i, [
           createBaseVNode("div", _hoisted_3$h, [
-            createVNode(_component_el_tooltip, {
-              content: "返回首页",
-              placement: "bottom"
-            }, {
-              default: withCtx(() => [
-                createVNode(_component_el_button, {
-                  size: "small",
-                  onClick: goHome
-                }, {
-                  default: withCtx(() => [..._cache[0] || (_cache[0] = [
-                    createTextVNode("←", -1)
-                  ])]),
-                  _: 1
-                })
-              ]),
-              _: 1
-            })
+            createVNode(_component_BackToHomeButton, { onClick: goHome })
           ]),
           createBaseVNode("div", _hoisted_4$h, [
             createBaseVNode("div", _hoisted_5$f, [
@@ -46752,7 +46699,7 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }),
-                _cache[1] || (_cache[1] = createBaseVNode("span", {
+                _cache[0] || (_cache[0] = createBaseVNode("span", {
                   class: "toolbar-index-file",
                   title: "video/video-index.html"
                 }, "video/video-index.html", -1))
@@ -46764,7 +46711,7 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
                   disabled: unref(action).running,
                   onClick: startVideo
                 }, {
-                  default: withCtx(() => [..._cache[2] || (_cache[2] = [
+                  default: withCtx(() => [..._cache[1] || (_cache[1] = [
                     createTextVNode(" 开始合成 ", -1)
                   ])]),
                   _: 1
@@ -46775,7 +46722,7 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
                   disabled: !unref(action).running,
                   onClick: stopJob
                 }, {
-                  default: withCtx(() => [..._cache[3] || (_cache[3] = [
+                  default: withCtx(() => [..._cache[2] || (_cache[2] = [
                     createTextVNode(" 停止合成 ", -1)
                   ])]),
                   _: 1
@@ -46783,7 +46730,7 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
               ])
             ])
           ]),
-          createBaseVNode("div", _hoisted_8$a, [
+          createBaseVNode("div", _hoisted_8$b, [
             createVNode(_component_el_tooltip, {
               content: "重启 Python 服务",
               placement: "bottom"
@@ -46794,7 +46741,7 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
                   loading: unref(restartLoading),
                   onClick: restartPython
                 }, {
-                  default: withCtx(() => [..._cache[4] || (_cache[4] = [
+                  default: withCtx(() => [..._cache[3] || (_cache[3] = [
                     createTextVNode("↻", -1)
                   ])]),
                   _: 1
@@ -46822,8 +46769,7 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
               }, null, 8, ["active-tab"])
             ])
           ])
-        ]),
-        createVNode(_sfc_main$q)
+        ])
       ]);
     };
   }
@@ -46834,14 +46780,15 @@ const index$a = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.definePrope
 }, Symbol.toStringTag, { value: "Module" }));
 const _hoisted_1$h = { class: "tool-layout" };
 const _hoisted_2$h = { class: "tool-layout-header" };
-const _hoisted_3$g = { class: "tool-layout-heading" };
-const _hoisted_4$g = { class: "tool-layout-title" };
-const _hoisted_5$e = {
+const _hoisted_3$g = { class: "workspace-top-back" };
+const _hoisted_4$g = { class: "tool-layout-heading" };
+const _hoisted_5$e = { class: "tool-layout-title" };
+const _hoisted_6$a = {
   key: 0,
   class: "tool-layout-subtitle"
 };
-const _hoisted_6$a = { class: "tool-layout-slot" };
-const _hoisted_7$a = { class: "tool-layout-body" };
+const _hoisted_7$a = { class: "tool-layout-slot" };
+const _hoisted_8$a = { class: "tool-layout-body" };
 const _sfc_main$i = /* @__PURE__ */ defineComponent({
   __name: "ToolPage",
   props: {
@@ -46862,35 +46809,28 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
       }
     });
     return (_ctx, _cache) => {
-      const _component_el_button = ElButton;
+      const _component_BackToHomeButton = __nuxt_component_0;
       return openBlock(), createElementBlock("div", _hoisted_1$h, [
         createBaseVNode("header", _hoisted_2$h, [
-          createVNode(_component_el_button, {
-            size: "small",
-            onClick: goHome
-          }, {
-            default: withCtx(() => [..._cache[0] || (_cache[0] = [
-              createTextVNode("← 返回首页", -1)
-            ])]),
-            _: 1
-          }),
           createBaseVNode("div", _hoisted_3$g, [
-            createBaseVNode("div", _hoisted_4$g, toDisplayString(__props.title), 1),
-            __props.subtitle ? (openBlock(), createElementBlock("div", _hoisted_5$e, toDisplayString(__props.subtitle), 1)) : createCommentVNode("", true)
+            createVNode(_component_BackToHomeButton, { onClick: goHome })
           ]),
-          createBaseVNode("div", _hoisted_6$a, [
+          createBaseVNode("div", _hoisted_4$g, [
+            createBaseVNode("div", _hoisted_5$e, toDisplayString(__props.title), 1),
+            __props.subtitle ? (openBlock(), createElementBlock("div", _hoisted_6$a, toDisplayString(__props.subtitle), 1)) : createCommentVNode("", true)
+          ]),
+          createBaseVNode("div", _hoisted_7$a, [
             renderSlot(_ctx.$slots, "header", {}, void 0, true)
           ])
         ]),
-        createBaseVNode("main", _hoisted_7$a, [
+        createBaseVNode("main", _hoisted_8$a, [
           renderSlot(_ctx.$slots, "default", {}, void 0, true)
-        ]),
-        createVNode(_sfc_main$q)
+        ])
       ]);
     };
   }
 });
-const ToolPage = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["__scopeId", "data-v-8236b457"]]);
+const ToolPage = /* @__PURE__ */ _export_sfc(_sfc_main$i, [["__scopeId", "data-v-a7291ab0"]]);
 const _hoisted_1$g = { class: "tool-card" };
 const _hoisted_2$g = { class: "tool-actions" };
 const _hoisted_3$f = { class: "tool-panes" };
@@ -46949,6 +46889,7 @@ const _sfc_main$h = /* @__PURE__ */ defineComponent({
           createBaseVNode("div", _hoisted_1$g, [
             createBaseVNode("div", _hoisted_2$g, [
               createVNode(_component_el_button, {
+                size: "small",
                 type: "primary",
                 onClick: encode2
               }, {
@@ -46957,13 +46898,19 @@ const _sfc_main$h = /* @__PURE__ */ defineComponent({
                 ])]),
                 _: 1
               }),
-              createVNode(_component_el_button, { onClick: decode2 }, {
+              createVNode(_component_el_button, {
+                size: "small",
+                onClick: decode2
+              }, {
                 default: withCtx(() => [..._cache[2] || (_cache[2] = [
                   createTextVNode("Base64 解码", -1)
                 ])]),
                 _: 1
               }),
-              createVNode(_component_el_button, { onClick: clearAll }, {
+              createVNode(_component_el_button, {
+                size: "small",
+                onClick: clearAll
+              }, {
                 default: withCtx(() => [..._cache[3] || (_cache[3] = [
                   createTextVNode("清空", -1)
                 ])]),
@@ -47006,7 +46953,7 @@ const _sfc_main$h = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const base64 = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["__scopeId", "data-v-69dd4e6b"]]);
+const base64 = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["__scopeId", "data-v-0b120cb6"]]);
 const base64$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: base64
@@ -47360,6 +47307,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
       await load();
     });
     return (_ctx, _cache) => {
+      const _component_BackToHomeButton = __nuxt_component_0;
       const _component_el_button = ElButton;
       const _component_el_button_group = ElButtonGroup;
       const _component_el_input = ElInput;
@@ -47375,15 +47323,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
       return openBlock(), createElementBlock("div", _hoisted_1$f, [
         createBaseVNode("div", _hoisted_2$f, [
           createBaseVNode("div", _hoisted_3$e, [
-            createVNode(_component_el_button, {
-              size: "small",
-              onClick: goHome
-            }, {
-              default: withCtx(() => [..._cache[58] || (_cache[58] = [
-                createTextVNode("←", -1)
-              ])]),
-              _: 1
-            })
+            createVNode(_component_BackToHomeButton, { onClick: goHome })
           ]),
           createBaseVNode("div", _hoisted_4$e, [
             createBaseVNode("div", _hoisted_5$c, [
@@ -47406,7 +47346,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }),
-                _cache[59] || (_cache[59] = createBaseVNode("span", { class: "toolbar-index-file" }, "article/article-index.html", -1))
+                _cache[58] || (_cache[58] = createBaseVNode("span", { class: "toolbar-index-file" }, "article/article-index.html", -1))
               ]),
               createBaseVNode("div", _hoisted_7$9, [
                 unref(category) === "关键词管理" ? (openBlock(), createBlock(_component_el_input, {
@@ -47422,7 +47362,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                   size: "small",
                   onClick: load
                 }, {
-                  default: withCtx(() => [..._cache[60] || (_cache[60] = [
+                  default: withCtx(() => [..._cache[59] || (_cache[59] = [
                     createTextVNode("刷新", -1)
                   ])]),
                   _: 1
@@ -47441,7 +47381,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: _cache[1] || (_cache[1] = ($event) => openDialog("article"))
                   }, {
-                    default: withCtx(() => [..._cache[61] || (_cache[61] = [
+                    default: withCtx(() => [..._cache[60] || (_cache[60] = [
                       createTextVNode("添加文章", -1)
                     ])]),
                     _: 1
@@ -47450,7 +47390,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: _cache[2] || (_cache[2] = ($event) => openDialog("person"))
                     }, {
-                      default: withCtx(() => [..._cache[62] || (_cache[62] = [
+                      default: withCtx(() => [..._cache[61] || (_cache[61] = [
                         createTextVNode("添加人设", -1)
                       ])]),
                       _: 1
@@ -47459,7 +47399,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: importItems
                     }, {
-                      default: withCtx(() => [..._cache[63] || (_cache[63] = [
+                      default: withCtx(() => [..._cache[62] || (_cache[62] = [
                         createTextVNode("生成人设文件", -1)
                       ])]),
                       _: 1
@@ -47469,7 +47409,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: _cache[3] || (_cache[3] = ($event) => openDialog("type"))
                   }, {
-                    default: withCtx(() => [..._cache[64] || (_cache[64] = [
+                    default: withCtx(() => [..._cache[63] || (_cache[63] = [
                       createTextVNode("添加类目", -1)
                     ])]),
                     _: 1
@@ -47523,7 +47463,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: importItems
                     }, {
-                      default: withCtx(() => [..._cache[65] || (_cache[65] = [
+                      default: withCtx(() => [..._cache[64] || (_cache[64] = [
                         createTextVNode("导入", -1)
                       ])]),
                       _: 1
@@ -47533,7 +47473,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: _cache[6] || (_cache[6] = ($event) => openDialog("refer"))
                     }, {
-                      default: withCtx(() => [..._cache[66] || (_cache[66] = [
+                      default: withCtx(() => [..._cache[65] || (_cache[65] = [
                         createTextVNode("添加链接", -1)
                       ])]),
                       _: 1
@@ -47542,7 +47482,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: fetchRefer
                     }, {
-                      default: withCtx(() => [..._cache[67] || (_cache[67] = [
+                      default: withCtx(() => [..._cache[66] || (_cache[66] = [
                         createTextVNode("抓取内容", -1)
                       ])]),
                       _: 1
@@ -47551,7 +47491,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: importItems
                     }, {
-                      default: withCtx(() => [..._cache[68] || (_cache[68] = [
+                      default: withCtx(() => [..._cache[67] || (_cache[67] = [
                         createTextVNode("获取提纲", -1)
                       ])]),
                       _: 1
@@ -47569,7 +47509,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       type: "primary",
                       onClick: fetchHot
                     }, {
-                      default: withCtx(() => [..._cache[69] || (_cache[69] = [
+                      default: withCtx(() => [..._cache[68] || (_cache[68] = [
                         createTextVNode("获取爆文", -1)
                       ])]),
                       _: 1
@@ -47595,7 +47535,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: selectByIdRange
                   }, {
-                    default: withCtx(() => [..._cache[70] || (_cache[70] = [
+                    default: withCtx(() => [..._cache[69] || (_cache[69] = [
                       createTextVNode("选中", -1)
                     ])]),
                     _: 1
@@ -47606,7 +47546,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     onClick: _cache[10] || (_cache[10] = ($event) => removeRow(unref(selectedRows)[0] || { id: unref(selectedRows)[0]?.id })),
                     disabled: !unref(selectedRows).length || unref(category) === "爆文列表" || unref(category) === "模板设置"
                   }, {
-                    default: withCtx(() => [..._cache[71] || (_cache[71] = [
+                    default: withCtx(() => [..._cache[70] || (_cache[70] = [
                       createTextVNode("删除", -1)
                     ])]),
                     _: 1
@@ -47686,21 +47626,23 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       }, {
                         default: withCtx(({ row }) => [
                           createVNode(_component_el_button, {
+                            size: "small",
                             type: "primary",
                             link: "",
                             onClick: withModifiers(($event) => openDialog("article", row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[72] || (_cache[72] = [
+                            default: withCtx(() => [..._cache[71] || (_cache[71] = [
                               createTextVNode("编辑", -1)
                             ])]),
                             _: 1
                           }, 8, ["onClick"]),
                           createVNode(_component_el_button, {
+                            size: "small",
                             type: "danger",
                             link: "",
                             onClick: withModifiers(($event) => removeRow(row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[73] || (_cache[73] = [
+                            default: withCtx(() => [..._cache[72] || (_cache[72] = [
                               createTextVNode("删除", -1)
                             ])]),
                             _: 1
@@ -47735,21 +47677,23 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       }, {
                         default: withCtx(({ row }) => [
                           createVNode(_component_el_button, {
+                            size: "small",
                             type: "primary",
                             link: "",
                             onClick: withModifiers(($event) => openDialog("person", row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[74] || (_cache[74] = [
+                            default: withCtx(() => [..._cache[73] || (_cache[73] = [
                               createTextVNode("编辑", -1)
                             ])]),
                             _: 1
                           }, 8, ["onClick"]),
                           createVNode(_component_el_button, {
+                            size: "small",
                             type: "danger",
                             link: "",
                             onClick: withModifiers(($event) => removeRow(row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[75] || (_cache[75] = [
+                            default: withCtx(() => [..._cache[74] || (_cache[74] = [
                               createTextVNode("删除", -1)
                             ])]),
                             _: 1
@@ -47769,21 +47713,23 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       }, {
                         default: withCtx(({ row }) => [
                           createVNode(_component_el_button, {
+                            size: "small",
                             type: "primary",
                             link: "",
                             onClick: withModifiers(($event) => openDialog("type", row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[76] || (_cache[76] = [
+                            default: withCtx(() => [..._cache[75] || (_cache[75] = [
                               createTextVNode("编辑", -1)
                             ])]),
                             _: 1
                           }, 8, ["onClick"]),
                           createVNode(_component_el_button, {
+                            size: "small",
                             type: "danger",
                             link: "",
                             onClick: withModifiers(($event) => removeRow(row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[77] || (_cache[77] = [
+                            default: withCtx(() => [..._cache[76] || (_cache[76] = [
                               createTextVNode("删除", -1)
                             ])]),
                             _: 1
@@ -47818,21 +47764,23 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       }, {
                         default: withCtx(({ row }) => [
                           createVNode(_component_el_button, {
+                            size: "small",
                             type: "primary",
                             link: "",
                             onClick: withModifiers(($event) => openDialog("keyword", row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[78] || (_cache[78] = [
+                            default: withCtx(() => [..._cache[77] || (_cache[77] = [
                               createTextVNode("编辑", -1)
                             ])]),
                             _: 1
                           }, 8, ["onClick"]),
                           createVNode(_component_el_button, {
+                            size: "small",
                             type: "danger",
                             link: "",
                             onClick: withModifiers(($event) => removeRow(row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[79] || (_cache[79] = [
+                            default: withCtx(() => [..._cache[78] || (_cache[78] = [
                               createTextVNode("删除", -1)
                             ])]),
                             _: 1
@@ -47864,21 +47812,23 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       }, {
                         default: withCtx(({ row }) => [
                           createVNode(_component_el_button, {
+                            size: "small",
                             type: "primary",
                             link: "",
                             onClick: withModifiers(($event) => openDialog("refer", row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[80] || (_cache[80] = [
+                            default: withCtx(() => [..._cache[79] || (_cache[79] = [
                               createTextVNode("编辑", -1)
                             ])]),
                             _: 1
                           }, 8, ["onClick"]),
                           createVNode(_component_el_button, {
+                            size: "small",
                             type: "danger",
                             link: "",
                             onClick: withModifiers(($event) => removeRow(row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[81] || (_cache[81] = [
+                            default: withCtx(() => [..._cache[80] || (_cache[80] = [
                               createTextVNode("删除", -1)
                             ])]),
                             _: 1
@@ -47968,26 +47918,29 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       createVNode(_component_el_form_item, null, {
                         default: withCtx(() => [
                           createVNode(_component_el_button, {
+                            size: "small",
                             onClick: _cache[15] || (_cache[15] = ($event) => unref(api).openArticleTemplateDir())
                           }, {
-                            default: withCtx(() => [..._cache[82] || (_cache[82] = [
+                            default: withCtx(() => [..._cache[81] || (_cache[81] = [
                               createTextVNode("打开模板目录", -1)
                             ])]),
                             _: 1
                           }),
                           createVNode(_component_el_button, {
+                            size: "small",
                             onClick: _cache[16] || (_cache[16] = ($event) => unref(api).syncArticleTemplate())
                           }, {
-                            default: withCtx(() => [..._cache[83] || (_cache[83] = [
+                            default: withCtx(() => [..._cache[82] || (_cache[82] = [
                               createTextVNode("同步模板", -1)
                             ])]),
                             _: 1
                           }),
                           createVNode(_component_el_button, {
+                            size: "small",
                             type: "primary",
                             onClick: saveTemplate
                           }, {
-                            default: withCtx(() => [..._cache[84] || (_cache[84] = [
+                            default: withCtx(() => [..._cache[83] || (_cache[83] = [
                               createTextVNode("保存", -1)
                             ])]),
                             _: 1
@@ -48021,7 +47974,6 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
             ])
           ])
         ]),
-        createVNode(_sfc_main$q),
         createVNode(_component_el_dialog, {
           modelValue: unref(dialogVisible),
           "onUpdate:modelValue": _cache[57] || (_cache[57] = ($event) => /* @__PURE__ */ isRef(dialogVisible) ? dialogVisible.value = $event : null),
@@ -48030,18 +47982,20 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
         }, {
           footer: withCtx(() => [
             createVNode(_component_el_button, {
+              size: "small",
               onClick: _cache[56] || (_cache[56] = ($event) => dialogVisible.value = false)
             }, {
-              default: withCtx(() => [..._cache[85] || (_cache[85] = [
+              default: withCtx(() => [..._cache[84] || (_cache[84] = [
                 createTextVNode("取消", -1)
               ])]),
               _: 1
             }),
             createVNode(_component_el_button, {
+              size: "small",
               type: "primary",
               onClick: saveDialog
             }, {
-              default: withCtx(() => [..._cache[86] || (_cache[86] = [
+              default: withCtx(() => [..._cache[85] || (_cache[85] = [
                 createTextVNode("保存", -1)
               ])]),
               _: 1
@@ -48445,7 +48399,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$8 = /* @__PURE__ */ _export_sfc(_sfc_main$f, [["__scopeId", "data-v-105738d6"]]);
+const index$8 = /* @__PURE__ */ _export_sfc(_sfc_main$f, [["__scopeId", "data-v-c8d5f2c2"]]);
 const index$9 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: index$8
@@ -48788,6 +48742,7 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent({
                       createVNode(_component_el_form_item, null, {
                         default: withCtx(() => [
                           createVNode(_component_el_button, {
+                            size: "small",
                             type: "primary",
                             loading: unref(savingApiKey),
                             onClick: saveApiKey
@@ -48870,6 +48825,7 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent({
                   createVNode(_component_el_form_item, null, {
                     default: withCtx(() => [
                       createVNode(_component_el_button, {
+                        size: "small",
                         type: "primary",
                         loading: unref(savingCimi),
                         onClick: saveCimi
@@ -48915,6 +48871,7 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent({
                                 "onUpdate:modelValue": ($event) => item.value = $event
                               }, null, 8, ["modelValue", "onUpdate:modelValue"]),
                               createVNode(_component_el_button, {
+                                size: "small",
                                 onClick: ($event) => openPath(item)
                               }, {
                                 default: withCtx(() => [..._cache[17] || (_cache[17] = [
@@ -48932,6 +48889,7 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent({
                   createVNode(_component_el_form_item, null, {
                     default: withCtx(() => [
                       createVNode(_component_el_button, {
+                        size: "small",
                         type: "primary",
                         loading: unref(saving),
                         onClick: onSave
@@ -48941,13 +48899,19 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent({
                         ])]),
                         _: 1
                       }, 8, ["loading"]),
-                      createVNode(_component_el_button, { onClick: onReset }, {
+                      createVNode(_component_el_button, {
+                        size: "small",
+                        onClick: onReset
+                      }, {
                         default: withCtx(() => [..._cache[19] || (_cache[19] = [
                           createTextVNode("恢复默认", -1)
                         ])]),
                         _: 1
                       }),
-                      createVNode(_component_el_button, { onClick: load }, {
+                      createVNode(_component_el_button, {
+                        size: "small",
+                        onClick: load
+                      }, {
                         default: withCtx(() => [..._cache[20] || (_cache[20] = [
                           createTextVNode("重新加载", -1)
                         ])]),
@@ -48969,7 +48933,7 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$6 = /* @__PURE__ */ _export_sfc(_sfc_main$e, [["__scopeId", "data-v-831a8075"]]);
+const index$6 = /* @__PURE__ */ _export_sfc(_sfc_main$e, [["__scopeId", "data-v-32a1bde4"]]);
 const index$7 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: index$6
@@ -49236,6 +49200,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
     });
     onBeforeUnmount(() => actionStore.clearPoll());
     return (_ctx, _cache) => {
+      const _component_BackToHomeButton = __nuxt_component_0;
       const _component_el_button = ElButton;
       const _component_el_button_group = ElButtonGroup;
       const _component_el_input_number = ElInputNumber;
@@ -49254,15 +49219,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
       return openBlock(), createElementBlock("div", _hoisted_1$d, [
         createBaseVNode("div", _hoisted_2$d, [
           createBaseVNode("div", _hoisted_3$c, [
-            createVNode(_component_el_button, {
-              size: "small",
-              onClick: goHome
-            }, {
-              default: withCtx(() => [..._cache[20] || (_cache[20] = [
-                createTextVNode("←", -1)
-              ])]),
-              _: 1
-            })
+            createVNode(_component_BackToHomeButton, { onClick: goHome })
           ]),
           createBaseVNode("div", _hoisted_4$c, [
             createBaseVNode("div", _hoisted_5$a, [
@@ -49274,7 +49231,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       type: unref(category) === "AI 文案" ? "primary" : "default",
                       onClick: _cache[0] || (_cache[0] = ($event) => switchCategory("AI 文案"))
                     }, {
-                      default: withCtx(() => [..._cache[21] || (_cache[21] = [
+                      default: withCtx(() => [..._cache[20] || (_cache[20] = [
                         createTextVNode("AI 文案", -1)
                       ])]),
                       _: 1
@@ -49284,7 +49241,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       type: unref(category) === "音乐素材" ? "primary" : "default",
                       onClick: _cache[1] || (_cache[1] = ($event) => switchCategory("音乐素材"))
                     }, {
-                      default: withCtx(() => [..._cache[22] || (_cache[22] = [
+                      default: withCtx(() => [..._cache[21] || (_cache[21] = [
                         createTextVNode("音乐素材", -1)
                       ])]),
                       _: 1
@@ -49292,7 +49249,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }),
-                _cache[23] || (_cache[23] = createBaseVNode("span", { class: "toolbar-index-file" }, "videoAI/video-ai-index.html", -1))
+                _cache[22] || (_cache[22] = createBaseVNode("span", { class: "toolbar-index-file" }, "videoAI/video-ai-index.html", -1))
               ]),
               createBaseVNode("div", _hoisted_7$7, [
                 createVNode(_component_el_button, {
@@ -49301,7 +49258,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                   disabled: unref(actionStore).running,
                   onClick: startDraft
                 }, {
-                  default: withCtx(() => [..._cache[24] || (_cache[24] = [
+                  default: withCtx(() => [..._cache[23] || (_cache[23] = [
                     createTextVNode("生成剪映草稿", -1)
                   ])]),
                   _: 1
@@ -49312,7 +49269,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                   disabled: !unref(actionStore).running,
                   onClick: _cache[2] || (_cache[2] = ($event) => unref(actionStore).stop())
                 }, {
-                  default: withCtx(() => [..._cache[25] || (_cache[25] = [
+                  default: withCtx(() => [..._cache[24] || (_cache[24] = [
                     createTextVNode("停止任务", -1)
                   ])]),
                   _: 1
@@ -49331,7 +49288,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: importScripts
                     }, {
-                      default: withCtx(() => [..._cache[26] || (_cache[26] = [
+                      default: withCtx(() => [..._cache[25] || (_cache[25] = [
                         createTextVNode("导入", -1)
                       ])]),
                       _: 1
@@ -49340,7 +49297,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: openAdd
                     }, {
-                      default: withCtx(() => [..._cache[27] || (_cache[27] = [
+                      default: withCtx(() => [..._cache[26] || (_cache[26] = [
                         createTextVNode("添加", -1)
                       ])]),
                       _: 1
@@ -49365,7 +49322,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: selectByIdRange
                     }, {
-                      default: withCtx(() => [..._cache[28] || (_cache[28] = [
+                      default: withCtx(() => [..._cache[27] || (_cache[27] = [
                         createTextVNode("选中", -1)
                       ])]),
                       _: 1
@@ -49374,7 +49331,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: _cache[5] || (_cache[5] = ($event) => selectedRows.value = [])
                     }, {
-                      default: withCtx(() => [..._cache[29] || (_cache[29] = [
+                      default: withCtx(() => [..._cache[28] || (_cache[28] = [
                         createTextVNode("取消", -1)
                       ])]),
                       _: 1
@@ -49385,7 +49342,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       disabled: !unref(selectedRows).length,
                       onClick: _cache[6] || (_cache[6] = ($event) => generate("image"))
                     }, {
-                      default: withCtx(() => [..._cache[30] || (_cache[30] = [
+                      default: withCtx(() => [..._cache[29] || (_cache[29] = [
                         createTextVNode("生成图片", -1)
                       ])]),
                       _: 1
@@ -49396,7 +49353,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       disabled: !unref(selectedRows).length,
                       onClick: _cache[7] || (_cache[7] = ($event) => generate("video"))
                     }, {
-                      default: withCtx(() => [..._cache[31] || (_cache[31] = [
+                      default: withCtx(() => [..._cache[30] || (_cache[30] = [
                         createTextVNode("生成视频", -1)
                       ])]),
                       _: 1
@@ -49406,7 +49363,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       disabled: !unref(selectedRows).length,
                       onClick: openBatch
                     }, {
-                      default: withCtx(() => [..._cache[32] || (_cache[32] = [
+                      default: withCtx(() => [..._cache[31] || (_cache[31] = [
                         createTextVNode("批量编辑", -1)
                       ])]),
                       _: 1
@@ -49417,7 +49374,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       disabled: !unref(selectedRows).length,
                       onClick: removeSelected
                     }, {
-                      default: withCtx(() => [..._cache[33] || (_cache[33] = [
+                      default: withCtx(() => [..._cache[32] || (_cache[32] = [
                         createTextVNode("删除", -1)
                       ])]),
                       _: 1
@@ -49427,7 +49384,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: loadMusic
                   }, {
-                    default: withCtx(() => [..._cache[34] || (_cache[34] = [
+                    default: withCtx(() => [..._cache[33] || (_cache[33] = [
                       createTextVNode("刷新", -1)
                     ])]),
                     _: 1
@@ -49519,6 +49476,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       }, {
                         default: withCtx(({ row }) => [
                           createVNode(_component_el_button, {
+                            size: "small",
                             type: "primary",
                             link: "",
                             onClick: ($event) => openEdit(row)
@@ -49571,13 +49529,13 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_radio_button, { value: "video" }, {
-                              default: withCtx(() => [..._cache[35] || (_cache[35] = [
+                              default: withCtx(() => [..._cache[34] || (_cache[34] = [
                                 createTextVNode("视频", -1)
                               ])]),
                               _: 1
                             }),
                             createVNode(_component_el_radio_button, { value: "image" }, {
-                              default: withCtx(() => [..._cache[36] || (_cache[36] = [
+                              default: withCtx(() => [..._cache[35] || (_cache[35] = [
                                 createTextVNode("图片", -1)
                               ])]),
                               _: 1
@@ -49631,10 +49589,11 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                     createVNode(_component_el_form_item, null, {
                       default: withCtx(() => [
                         createVNode(_component_el_button, {
+                          size: "small",
                           type: "primary",
                           onClick: saveRule
                         }, {
-                          default: withCtx(() => [..._cache[37] || (_cache[37] = [
+                          default: withCtx(() => [..._cache[36] || (_cache[36] = [
                             createTextVNode("保存规则", -1)
                           ])]),
                           _: 1
@@ -49654,7 +49613,6 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
             ])
           ])
         ]),
-        createVNode(_sfc_main$q),
         createVNode(_component_el_dialog, {
           modelValue: unref(dialogVisible),
           "onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => /* @__PURE__ */ isRef(dialogVisible) ? dialogVisible.value = $event : null),
@@ -49663,18 +49621,20 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
         }, {
           footer: withCtx(() => [
             createVNode(_component_el_button, {
+              size: "small",
               onClick: _cache[16] || (_cache[16] = ($event) => dialogVisible.value = false)
             }, {
-              default: withCtx(() => [..._cache[42] || (_cache[42] = [
+              default: withCtx(() => [..._cache[41] || (_cache[41] = [
                 createTextVNode("取消", -1)
               ])]),
               _: 1
             }),
             createVNode(_component_el_button, {
+              size: "small",
               type: "primary",
               onClick: saveScript
             }, {
-              default: withCtx(() => [..._cache[43] || (_cache[43] = [
+              default: withCtx(() => [..._cache[42] || (_cache[42] = [
                 createTextVNode("保存", -1)
               ])]),
               _: 1
@@ -49727,7 +49687,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       disabled: index2 === 0,
                       onClick: ($event) => moveBatchSegment(unref(form), index2, -1)
                     }, {
-                      default: withCtx(() => [..._cache[38] || (_cache[38] = [
+                      default: withCtx(() => [..._cache[37] || (_cache[37] = [
                         createTextVNode("上移", -1)
                       ])]),
                       _: 1
@@ -49738,7 +49698,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       disabled: index2 === unref(form).segments.length - 1,
                       onClick: ($event) => moveBatchSegment(unref(form), index2, 1)
                     }, {
-                      default: withCtx(() => [..._cache[39] || (_cache[39] = [
+                      default: withCtx(() => [..._cache[38] || (_cache[38] = [
                         createTextVNode("下移", -1)
                       ])]),
                       _: 1
@@ -49750,7 +49710,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       disabled: unref(form).segments.length <= 1,
                       onClick: ($event) => unref(form).segments.splice(index2, 1)
                     }, {
-                      default: withCtx(() => [..._cache[40] || (_cache[40] = [
+                      default: withCtx(() => [..._cache[39] || (_cache[39] = [
                         createTextVNode("删除", -1)
                       ])]),
                       _: 1
@@ -49784,7 +49744,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
               size: "small",
               onClick: _cache[15] || (_cache[15] = ($event) => unref(form).segments.push({ text: "", image_prompt: "", video_prompt: "" }))
             }, {
-              default: withCtx(() => [..._cache[41] || (_cache[41] = [
+              default: withCtx(() => [..._cache[40] || (_cache[40] = [
                 createTextVNode("添加一段", -1)
               ])]),
               _: 1
@@ -49801,19 +49761,21 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
         }, {
           footer: withCtx(() => [
             createVNode(_component_el_button, {
+              size: "small",
               onClick: _cache[18] || (_cache[18] = ($event) => batchVisible.value = false)
             }, {
-              default: withCtx(() => [..._cache[48] || (_cache[48] = [
+              default: withCtx(() => [..._cache[47] || (_cache[47] = [
                 createTextVNode("取消", -1)
               ])]),
               _: 1
             }),
             createVNode(_component_el_button, {
+              size: "small",
               type: "primary",
               loading: unref(batchSaving),
               onClick: saveBatch
             }, {
-              default: withCtx(() => [..._cache[49] || (_cache[49] = [
+              default: withCtx(() => [..._cache[48] || (_cache[48] = [
                 createTextVNode("保存全部", -1)
               ])]),
               _: 1
@@ -49882,7 +49844,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                           disabled: segIndex === 0,
                           onClick: ($event) => moveBatchSegment(item, segIndex, -1)
                         }, {
-                          default: withCtx(() => [..._cache[44] || (_cache[44] = [
+                          default: withCtx(() => [..._cache[43] || (_cache[43] = [
                             createTextVNode("上移", -1)
                           ])]),
                           _: 1
@@ -49893,7 +49855,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                           disabled: segIndex === item.segments.length - 1,
                           onClick: ($event) => moveBatchSegment(item, segIndex, 1)
                         }, {
-                          default: withCtx(() => [..._cache[45] || (_cache[45] = [
+                          default: withCtx(() => [..._cache[44] || (_cache[44] = [
                             createTextVNode("下移", -1)
                           ])]),
                           _: 1
@@ -49905,7 +49867,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                           disabled: item.segments.length <= 1,
                           onClick: ($event) => removeBatchSegment(item, segIndex)
                         }, {
-                          default: withCtx(() => [..._cache[46] || (_cache[46] = [
+                          default: withCtx(() => [..._cache[45] || (_cache[45] = [
                             createTextVNode("删除", -1)
                           ])]),
                           _: 1
@@ -49942,7 +49904,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                   size: "small",
                   onClick: ($event) => addBatchSegment(item)
                 }, {
-                  default: withCtx(() => [..._cache[47] || (_cache[47] = [
+                  default: withCtx(() => [..._cache[46] || (_cache[46] = [
                     createTextVNode("添加一段", -1)
                   ])]),
                   _: 1
@@ -49956,7 +49918,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$4 = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["__scopeId", "data-v-85f87cf0"]]);
+const index$4 = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["__scopeId", "data-v-81b8eea7"]]);
 const index$5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: index$4
@@ -50526,6 +50488,7 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent({
           createBaseVNode("div", _hoisted_1$b, [
             createBaseVNode("div", _hoisted_2$b, [
               createVNode(_component_el_button, {
+                size: "small",
                 type: "primary",
                 onClick: encode2
               }, {
@@ -50534,19 +50497,28 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent({
                 ])]),
                 _: 1
               }),
-              createVNode(_component_el_button, { onClick: decode2 }, {
+              createVNode(_component_el_button, {
+                size: "small",
+                onClick: decode2
+              }, {
                 default: withCtx(() => [..._cache[2] || (_cache[2] = [
                   createTextVNode("解密", -1)
                 ])]),
                 _: 1
               }),
-              createVNode(_component_el_button, { onClick: compress }, {
+              createVNode(_component_el_button, {
+                size: "small",
+                onClick: compress
+              }, {
                 default: withCtx(() => [..._cache[3] || (_cache[3] = [
                   createTextVNode("压缩", -1)
                 ])]),
                 _: 1
               }),
-              createVNode(_component_el_button, { onClick: clearAll }, {
+              createVNode(_component_el_button, {
+                size: "small",
+                onClick: clearAll
+              }, {
                 default: withCtx(() => [..._cache[4] || (_cache[4] = [
                   createTextVNode("清空", -1)
                 ])]),
@@ -50589,7 +50561,7 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const redBase64 = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["__scopeId", "data-v-1b701c83"]]);
+const redBase64 = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["__scopeId", "data-v-7f486bb9"]]);
 const redBase64$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: redBase64
@@ -50751,6 +50723,7 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent({
           createBaseVNode("div", _hoisted_1$a, [
             createBaseVNode("div", _hoisted_2$a, [
               createVNode(_component_el_button, {
+                size: "small",
                 type: "primary",
                 onClick: parseJson
               }, {
@@ -50759,19 +50732,26 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent({
                 ])]),
                 _: 1
               }),
-              createVNode(_component_el_button, { onClick: compressJson }, {
+              createVNode(_component_el_button, {
+                size: "small",
+                onClick: compressJson
+              }, {
                 default: withCtx(() => [..._cache[1] || (_cache[1] = [
                   createTextVNode("压缩", -1)
                 ])]),
                 _: 1
               }),
-              createVNode(_component_el_button, { onClick: parseEscapedJson }, {
+              createVNode(_component_el_button, {
+                size: "small",
+                onClick: parseEscapedJson
+              }, {
                 default: withCtx(() => [..._cache[2] || (_cache[2] = [
                   createTextVNode("解析转义 JSON", -1)
                 ])]),
                 _: 1
               }),
               createVNode(_component_el_button, {
+                size: "small",
                 disabled: !unref(output),
                 onClick: copyOutput
               }, {
@@ -50780,13 +50760,17 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent({
                 ])]),
                 _: 1
               }, 8, ["disabled"]),
-              createVNode(_component_el_button, { onClick: clearAll }, {
+              createVNode(_component_el_button, {
+                size: "small",
+                onClick: clearAll
+              }, {
                 default: withCtx(() => [..._cache[4] || (_cache[4] = [
                   createTextVNode("清空", -1)
                 ])]),
                 _: 1
               }),
               createVNode(_component_el_button, {
+                size: "small",
                 disabled: !unref(output),
                 onClick: expandAll
               }, {
@@ -50796,6 +50780,7 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent({
                 _: 1
               }, 8, ["disabled"]),
               createVNode(_component_el_button, {
+                size: "small",
                 disabled: !unref(output),
                 onClick: foldAll
               }, {
@@ -50821,7 +50806,7 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const jsonParser = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["__scopeId", "data-v-21d15ee2"]]);
+const jsonParser = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["__scopeId", "data-v-39abb226"]]);
 const jsonParser$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: jsonParser
@@ -51068,6 +51053,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
     };
     onBeforeUnmount(() => actionStore.clearPoll());
     return (_ctx, _cache) => {
+      const _component_BackToHomeButton = __nuxt_component_0;
       const _component_el_button = ElButton;
       const _component_el_button_group = ElButtonGroup;
       const _component_el_table_column = ElTableColumn;
@@ -51079,15 +51065,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
       return openBlock(), createElementBlock("div", _hoisted_1$8, [
         createBaseVNode("div", _hoisted_2$8, [
           createBaseVNode("div", _hoisted_3$7, [
-            createVNode(_component_el_button, {
-              size: "small",
-              onClick: goHome
-            }, {
-              default: withCtx(() => [..._cache[5] || (_cache[5] = [
-                createTextVNode("←", -1)
-              ])]),
-              _: 1
-            })
+            createVNode(_component_BackToHomeButton, { onClick: goHome })
           ]),
           createBaseVNode("div", _hoisted_4$7, [
             createBaseVNode("div", _hoisted_5$6, [
@@ -51111,7 +51089,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }),
-                _cache[6] || (_cache[6] = createBaseVNode("span", { class: "toolbar-index-file" }, "videoDraft/video-draft-index.html", -1))
+                _cache[5] || (_cache[5] = createBaseVNode("span", { class: "toolbar-index-file" }, "videoDraft/video-draft-index.html", -1))
               ]),
               createBaseVNode("div", _hoisted_7$5, [
                 createVNode(_component_el_button, {
@@ -51120,7 +51098,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                   disabled: unref(actionStore).running,
                   onClick: startDraft
                 }, {
-                  default: withCtx(() => [..._cache[7] || (_cache[7] = [
+                  default: withCtx(() => [..._cache[6] || (_cache[6] = [
                     createTextVNode("生成剪映草稿", -1)
                   ])]),
                   _: 1
@@ -51131,7 +51109,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                   disabled: !unref(actionStore).running,
                   onClick: _cache[0] || (_cache[0] = ($event) => unref(actionStore).stop())
                 }, {
-                  default: withCtx(() => [..._cache[8] || (_cache[8] = [
+                  default: withCtx(() => [..._cache[7] || (_cache[7] = [
                     createTextVNode("停止任务", -1)
                   ])]),
                   _: 1
@@ -51149,7 +51127,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: loadMaterials
                   }, {
-                    default: withCtx(() => [..._cache[9] || (_cache[9] = [
+                    default: withCtx(() => [..._cache[8] || (_cache[8] = [
                       createTextVNode("刷新", -1)
                     ])]),
                     _: 1
@@ -51160,7 +51138,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                     disabled: !unref(selectedRows).length,
                     onClick: deleteSelected
                   }, {
-                    default: withCtx(() => [..._cache[10] || (_cache[10] = [
+                    default: withCtx(() => [..._cache[9] || (_cache[9] = [
                       createTextVNode("删除", -1)
                     ])]),
                     _: 1
@@ -51169,7 +51147,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: _cache[1] || (_cache[1] = ($event) => unref(materialStore).selectAllCurrent())
                   }, {
-                    default: withCtx(() => [..._cache[11] || (_cache[11] = [
+                    default: withCtx(() => [..._cache[10] || (_cache[10] = [
                       createTextVNode("全选", -1)
                     ])]),
                     _: 1
@@ -51259,7 +51237,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                             ]),
                             _: 1
                           }, 8, ["modelValue"]),
-                          _cache[12] || (_cache[12] = createBaseVNode("div", { class: "field-hint" }, "图片使用“视频图片素材”，视频使用“视频素材”。默认使用图片。", -1))
+                          _cache[11] || (_cache[11] = createBaseVNode("div", { class: "field-hint" }, "图片使用“视频图片素材”，视频使用“视频素材”。默认使用图片。", -1))
                         ]),
                         _: 1
                       }),
@@ -51289,12 +51267,12 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                             ]),
                             _: 1
                           }, 8, ["modelValue"]),
-                          _cache[14] || (_cache[14] = createBaseVNode("div", { class: "field-hint" }, "选择具体模板可在左侧预览图层，随机与顺序模式使用模板序列。", -1)),
+                          _cache[13] || (_cache[13] = createBaseVNode("div", { class: "field-hint" }, "选择具体模板可在左侧预览图层，随机与顺序模式使用模板序列。", -1)),
                           createVNode(_component_el_button, {
                             size: "small",
                             onClick: openTemplateDir
                           }, {
-                            default: withCtx(() => [..._cache[13] || (_cache[13] = [
+                            default: withCtx(() => [..._cache[12] || (_cache[12] = [
                               createTextVNode("打开模板目录", -1)
                             ])]),
                             _: 1
@@ -51329,10 +51307,11 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                       createVNode(_component_el_form_item, null, {
                         default: withCtx(() => [
                           createVNode(_component_el_button, {
+                            size: "small",
                             type: "primary",
                             onClick: saveSequence
                           }, {
-                            default: withCtx(() => [..._cache[15] || (_cache[15] = [
+                            default: withCtx(() => [..._cache[14] || (_cache[14] = [
                               createTextVNode("保存模板序列", -1)
                             ])]),
                             _: 1
@@ -51347,13 +51326,12 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
               ])
             ])
           ])
-        ]),
-        createVNode(_sfc_main$q)
+        ])
       ]);
     };
   }
 });
-const index$2 = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["__scopeId", "data-v-37ed3038"]]);
+const index$2 = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["__scopeId", "data-v-bb28cd53"]]);
 const index$3 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: index$2
@@ -51630,6 +51608,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent({
           createBaseVNode("div", _hoisted_1$7, [
             createBaseVNode("div", _hoisted_2$7, [
               createVNode(_component_el_button, {
+                size: "small",
                 type: "primary",
                 onClick: _cache[0] || (_cache[0] = ($event) => addVisible.value = true)
               }, {
@@ -51639,6 +51618,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent({
                 _: 1
               }),
               createVNode(_component_el_button, {
+                size: "small",
                 disabled: !unref(rows).length,
                 onClick: clearList
               }, {
@@ -51650,6 +51630,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent({
               unref(rows).length ? (openBlock(), createElementBlock("span", _hoisted_3$6, "已添加 " + toDisplayString(unref(rows).length) + " 个文件", 1)) : createCommentVNode("", true),
               createBaseVNode("div", _hoisted_4$6, [
                 createVNode(_component_el_button, {
+                  size: "small",
                   disabled: !unref(rows).length || unref(busy),
                   onClick: preview
                 }, {
@@ -51659,6 +51640,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent({
                   _: 1
                 }, 8, ["disabled"]),
                 createVNode(_component_el_button, {
+                  size: "small",
                   type: "danger",
                   disabled: !unref(validated) || unref(busy),
                   onClick: execute
@@ -51685,6 +51667,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent({
             }, {
               footer: withCtx(() => [
                 createVNode(_component_el_button, {
+                  size: "small",
                   onClick: _cache[3] || (_cache[3] = ($event) => addVisible.value = false)
                 }, {
                   default: withCtx(() => [..._cache[33] || (_cache[33] = [
@@ -51693,6 +51676,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent({
                   _: 1
                 }),
                 createVNode(_component_el_button, {
+                  size: "small",
                   type: "primary",
                   loading: unref(busy),
                   onClick: addPaths
@@ -51771,7 +51755,10 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent({
                         controls: false,
                         onChange: invalidate
                       }, null, 8, ["modelValue"]),
-                      createVNode(_component_el_button, { onClick: clearGeneral }, {
+                      createVNode(_component_el_button, {
+                        size: "small",
+                        onClick: clearGeneral
+                      }, {
                         default: withCtx(() => [..._cache[39] || (_cache[39] = [
                           createTextVNode("清空", -1)
                         ])]),
@@ -52113,6 +52100,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent({
                   }, {
                     default: withCtx(({ $index }) => [
                       createVNode(_component_el_button, {
+                        size: "small",
                         type: "primary",
                         link: "",
                         onClick: ($event) => removeAt($index)
@@ -52136,7 +52124,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const batchRename = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["__scopeId", "data-v-b9fdc002"]]);
+const batchRename = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["__scopeId", "data-v-7ad43fce"]]);
 const batchRename$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: batchRename
@@ -52197,23 +52185,16 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
       await loadImages();
     });
     return (_ctx, _cache) => {
+      const _component_BackToHomeButton = __nuxt_component_0;
       const _component_el_button = ElButton;
       const _component_el_table_column = ElTableColumn;
       const _component_el_table = ElTable;
       return openBlock(), createElementBlock("div", _hoisted_1$6, [
         createBaseVNode("div", _hoisted_2$6, [
           createBaseVNode("div", _hoisted_3$5, [
-            createVNode(_component_el_button, {
-              size: "small",
-              onClick: goHome
-            }, {
-              default: withCtx(() => [..._cache[0] || (_cache[0] = [
-                createTextVNode("←", -1)
-              ])]),
-              _: 1
-            })
+            createVNode(_component_BackToHomeButton, { onClick: goHome })
           ]),
-          _cache[1] || (_cache[1] = createBaseVNode("div", { class: "workspace-top-main" }, [
+          _cache[0] || (_cache[0] = createBaseVNode("div", { class: "workspace-top-main" }, [
             createBaseVNode("div", { class: "app-toolbar" }, [
               createBaseVNode("div", { class: "left" }, [
                 createBaseVNode("span", { class: "toolbar-index-file" }, "imageMaterial/image-material-index.html")
@@ -52230,7 +52211,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: openDirectory
                   }, {
-                    default: withCtx(() => [..._cache[2] || (_cache[2] = [
+                    default: withCtx(() => [..._cache[1] || (_cache[1] = [
                       createTextVNode("打开目录", -1)
                     ])]),
                     _: 1
@@ -52241,7 +52222,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
                     disabled: !unref(selectedRows).length,
                     onClick: deleteSelected
                   }, {
-                    default: withCtx(() => [..._cache[3] || (_cache[3] = [
+                    default: withCtx(() => [..._cache[2] || (_cache[2] = [
                       createTextVNode("删除", -1)
                     ])]),
                     _: 1
@@ -52250,7 +52231,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: loadImages
                   }, {
-                    default: withCtx(() => [..._cache[4] || (_cache[4] = [
+                    default: withCtx(() => [..._cache[3] || (_cache[3] = [
                       createTextVNode("刷新", -1)
                     ])]),
                     _: 1
@@ -52297,8 +52278,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
               createVNode(ImageSettings, { mode: "compose" })
             ])
           ])
-        ]),
-        createVNode(_sfc_main$q)
+        ])
       ]);
     };
   }
@@ -52416,6 +52396,7 @@ const _sfc_main$5 = /* @__PURE__ */ defineComponent({
                 _: 1
               }, 8, ["modelValue"]),
               createVNode(_component_el_button, {
+                size: "small",
                 type: "primary",
                 disabled: !unref(file) || unref(converting),
                 loading: unref(converting),
@@ -52441,7 +52422,7 @@ const _sfc_main$5 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const fileConverter = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["__scopeId", "data-v-ef3cd100"]]);
+const fileConverter = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["__scopeId", "data-v-ae131e37"]]);
 const fileConverter$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: fileConverter
@@ -52566,6 +52547,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
       await load();
     });
     return (_ctx, _cache) => {
+      const _component_BackToHomeButton = __nuxt_component_0;
       const _component_el_button = ElButton;
       const _component_el_input_number = ElInputNumber;
       const _component_el_table_column = ElTableColumn;
@@ -52579,17 +52561,9 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
       return openBlock(), createElementBlock("div", _hoisted_1$4, [
         createBaseVNode("div", _hoisted_2$4, [
           createBaseVNode("div", _hoisted_3$4, [
-            createVNode(_component_el_button, {
-              size: "small",
-              onClick: goHome
-            }, {
-              default: withCtx(() => [..._cache[15] || (_cache[15] = [
-                createTextVNode("←", -1)
-              ])]),
-              _: 1
-            })
+            createVNode(_component_BackToHomeButton, { onClick: goHome })
           ]),
-          _cache[16] || (_cache[16] = createBaseVNode("div", { class: "workspace-top-main" }, [
+          _cache[15] || (_cache[15] = createBaseVNode("div", { class: "workspace-top-main" }, [
             createBaseVNode("div", { class: "app-toolbar" }, [
               createBaseVNode("div", { class: "left" }, [
                 createBaseVNode("span", { class: "toolbar-index-file" }, "imageDraftPrompt/image-draft-prompt-index.html")
@@ -52606,7 +52580,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: importPrompts
                   }, {
-                    default: withCtx(() => [..._cache[17] || (_cache[17] = [
+                    default: withCtx(() => [..._cache[16] || (_cache[16] = [
                       createTextVNode("导入", -1)
                     ])]),
                     _: 1
@@ -52615,7 +52589,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: _cache[0] || (_cache[0] = ($event) => addVisible.value = true)
                   }, {
-                    default: withCtx(() => [..._cache[18] || (_cache[18] = [
+                    default: withCtx(() => [..._cache[17] || (_cache[17] = [
                       createTextVNode("添加", -1)
                     ])]),
                     _: 1
@@ -52640,7 +52614,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: selectByIdRange
                   }, {
-                    default: withCtx(() => [..._cache[19] || (_cache[19] = [
+                    default: withCtx(() => [..._cache[18] || (_cache[18] = [
                       createTextVNode("选中", -1)
                     ])]),
                     _: 1
@@ -52649,7 +52623,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: _cache[3] || (_cache[3] = ($event) => selectedRows.value = [])
                   }, {
-                    default: withCtx(() => [..._cache[20] || (_cache[20] = [
+                    default: withCtx(() => [..._cache[19] || (_cache[19] = [
                       createTextVNode("取消", -1)
                     ])]),
                     _: 1
@@ -52658,7 +52632,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: _cache[4] || (_cache[4] = ($event) => setGenerated(true))
                   }, {
-                    default: withCtx(() => [..._cache[21] || (_cache[21] = [
+                    default: withCtx(() => [..._cache[20] || (_cache[20] = [
                       createTextVNode("标记已生成", -1)
                     ])]),
                     _: 1
@@ -52669,7 +52643,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
                     disabled: !unref(selectedRows).length,
                     onClick: generate
                   }, {
-                    default: withCtx(() => [..._cache[22] || (_cache[22] = [
+                    default: withCtx(() => [..._cache[21] || (_cache[21] = [
                       createTextVNode("生成图片", -1)
                     ])]),
                     _: 1
@@ -52680,7 +52654,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
                     disabled: !unref(selectedRows).length,
                     onClick: removeSelected
                   }, {
-                    default: withCtx(() => [..._cache[23] || (_cache[23] = [
+                    default: withCtx(() => [..._cache[22] || (_cache[22] = [
                       createTextVNode("删除", -1)
                     ])]),
                     _: 1
@@ -52806,10 +52780,11 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
                     createVNode(_component_el_form_item, null, {
                       default: withCtx(() => [
                         createVNode(_component_el_button, {
+                          size: "small",
                           type: "primary",
                           onClick: saveComfyui
                         }, {
-                          default: withCtx(() => [..._cache[24] || (_cache[24] = [
+                          default: withCtx(() => [..._cache[23] || (_cache[23] = [
                             createTextVNode("保存设置", -1)
                           ])]),
                           _: 1
@@ -52824,7 +52799,6 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
             ])
           ])
         ]),
-        createVNode(_sfc_main$q),
         createVNode(_component_el_dialog, {
           modelValue: unref(addVisible),
           "onUpdate:modelValue": _cache[14] || (_cache[14] = ($event) => /* @__PURE__ */ isRef(addVisible) ? addVisible.value = $event : null),
@@ -52833,25 +52807,27 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
         }, {
           footer: withCtx(() => [
             createVNode(_component_el_button, {
+              size: "small",
               onClick: _cache[13] || (_cache[13] = ($event) => addVisible.value = false)
             }, {
-              default: withCtx(() => [..._cache[25] || (_cache[25] = [
+              default: withCtx(() => [..._cache[24] || (_cache[24] = [
                 createTextVNode("取消", -1)
               ])]),
               _: 1
             }),
             createVNode(_component_el_button, {
+              size: "small",
               type: "primary",
               onClick: addPrompts
             }, {
-              default: withCtx(() => [..._cache[26] || (_cache[26] = [
+              default: withCtx(() => [..._cache[25] || (_cache[25] = [
                 createTextVNode("添加", -1)
               ])]),
               _: 1
             })
           ]),
           default: withCtx(() => [
-            _cache[27] || (_cache[27] = createBaseVNode("p", { class: "field-hint" }, "每行一条提示词。", -1)),
+            _cache[26] || (_cache[26] = createBaseVNode("p", { class: "field-hint" }, "每行一条提示词。", -1)),
             createVNode(_component_el_input, {
               modelValue: unref(addText),
               "onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => /* @__PURE__ */ isRef(addText) ? addText.value = $event : null),
@@ -53484,6 +53460,7 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
                 ]),
                 createBaseVNode("div", _hoisted_8, [
                   createVNode(_component_el_button, {
+                    size: "small",
                     type: "primary",
                     loading: unref(generating),
                     onClick: download
@@ -53554,7 +53531,7 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const screenshotGenerator = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["__scopeId", "data-v-41630d6b"]]);
+const screenshotGenerator = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["__scopeId", "data-v-c4d7837e"]]);
 const screenshotGenerator$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: screenshotGenerator
@@ -53608,7 +53585,7 @@ const _sfc_main$1 = {
       ]
     });
     return (_ctx, _cache) => {
-      const _component_NuxtLink = __nuxt_component_0$1;
+      const _component_NuxtLink = __nuxt_component_0$2;
       return openBlock(), createElementBlock("div", _hoisted_1$1, [
         _cache[0] || (_cache[0] = createBaseVNode("div", { class: "fixed left-0 right-0 spotlight z-10" }, null, -1)),
         createBaseVNode("div", _hoisted_2$1, [
