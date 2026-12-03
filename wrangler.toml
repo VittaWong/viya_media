@@ -9,4 +9,4 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "viya_media"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "3d40e367-a462-48e4-8066-242c6f2a0b22"
