@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/_nuxt/entry.C6X4c8Yu.css" crossorigin>
+    <script type="module" src="/_nuxt/DUZu3u37.js" crossorigin></script>
+    <script src="/_nuxt/state-tools-batch-rename.js"></script>
+  </head>
+  <body><!--teleport start anchor--><!--teleport anchor-->
+    <div id="el-popper-container-1024"><!--teleport start anchor--><!--v-if--><!--teleport anchor--></div>
+    <div id="__nuxt">
+      <div class="tool-layout" data-v-b9fdc002 data-v-8236b457>
+        <header class="tool-layout-header" data-v-8236b457><button ariadisabled="false" type="button" class="el-button el-button--small" style="" data-v-8236b457><!--v-if--><span class=""><!--[-->← 返回首页<!--]--></span></button>
+          <div class="tool-layout-heading" data-v-8236b457>
+            <div class="tool-layout-title" data-v-8236b457>批量重命名</div>
+            <div class="tool-layout-subtitle" data-v-8236b457>按规则批量重命名本机文件</div>
+          </div>
+          <div class="tool-layout-slot" data-v-8236b457><!--[--><!--]--></div>
+        </header>
+        <main class="tool-layout-body" data-v-8236b457><!--[-->
+          <div class="rename-page" data-v-b9fdc002>
+            <div class="rename-toolbar" data-v-b9fdc002><button ariadisabled="false" type="button" class="el-button el-button--primary" style="" data-v-b9fdc002><!--v-if--><span class=""><!--[-->添加文件 / 文件夹<!--]--></span></button><button ariadisabled="true" disabled type="button" class="el-button is-disabled" style="" data-v-b9fdc002><!--v-if--><span class=""><!--[-->清空列表<!--]--></span></button><!---->
+              <div class="rename-right" data-v-b9fdc002><button ariadisabled="true" disabled type="button" class="el-button is-disabled" style="" data-v-b9fdc002><!--v-if--><span class=""><!--[-->预览<!--]--></span></button><button ariadisabled="true" disabled type="button" class="el-button el-button--danger is-disabled" style="" data-v-b9fdc002><!--v-if--><span class=""><!--[-->执行重命名<!--]--></span></button></div>
+            </div><!----><!--teleport start-->
+            <div class="el-overlay el-modal-dialog" style="z-index:2001;display:none;"><!--[-->
+              <div role="dialog" aria-modal="true" aria-label="添加文件 / 文件夹" aria-describedby="el-id-1024-1" class="el-overlay-dialog" style=""><!--[--><!--]--></div><!--]-->
+            </div><!--teleport end-->
+            <div class="el-tabs el-tabs--top" data-v-b9fdc002>
+              <div class="el-tabs__content"><!--[-->
+                <div id="pane-general" class="el-tab-pane" role="tabpanel" aria-hidden="false" aria-labelledby="tab-general" data-v-b9fdc002><!--[-->
+                  <div class="rename-row" data-v-b9fdc002><span class="rename-label" data-v-b9fdc002>重命名于：</span>
+                    <div class="el-radio-group" role="radiogroup" aria-label="radio-group" data-v-b9fdc002><!--[--><label class="el-radio-button is-active" data-v-b9fdc002><input class="el-radio-button__original-radio" value="name" type="radio" name="el-id-1024-2" checked><span class="el-radio-button__inner" style="background-color:;border-color:;box-shadow:;color:;"><!--[-->文件名<!--]--></span></label><label class="el-radio-button" data-v-b9fdc002><input class="el-radio-button__original-radio" value="ext" type="radio" name="el-id-1024-2"><span class="el-radio-button__inner" style=""><!--[-->扩展名<!--]--></span></label><label class="el-radio-button" data-v-b9fdc002><input class="el-radio-button__original-radio" value="all" type="radio" name="el-id-1024-2"><span class="el-radio-button__inner" style=""><!--[-->全部<!--]--></span></label><!--]--></div><span class="rename-label" data-v-b9fdc002>起始编号：</span>
+                    <div class="el-input-number is-without-controls is-center" data-v-b9fdc002><!--v-if--><!--v-if-->
+                      <div class="el-input" style=""><!-- input --><!--[--><!-- prepend slot --><!--v-if-->
+                        <div class="el-input__wrapper"><!-- prefix slot --><!--v-if--><input class="el-input__inner" step="1" max="9007199254740991" min="0" type="number" autocomplete="off" tabindex="0" style=""><!-- suffix slot --><!--v-if--></div><!-- append slot --><!--v-if--><!--]-->
+                      </div>
+                    </div><span class="rename-label" data-v-b9fdc002>增量：</span>
+                    <div class="el-input-number is-without-controls is-center" data-v-b9fdc002><!--v-if--><!--v-if-->
+                      <div class="el-input" style=""><!-- input --><!--[--><!-- prepend slot --><!--v-if-->
+                        <div class="el-input__wrapper"><!-- prefix slot --><!--v-if--><input class="el-input__inner" step="1" max="9007199254740991" min="0" type="number" autocomplete="off" tabindex="0" style=""><!-- suffix slot --><!--v-if--></div><!-- append slot --><!--v-if--><!--]-->
+                      </div>
+                    </div><button ariadisabled="false" type="button" class="el-button" style="" data-v-b9fdc002><!--v-if--><span class=""><!--[-->清空<!--]--></span></button>
+                  </div>
+                  <div class="rename-group" data-v-b9fdc002>
+                    <div class="rename-group-title" data-v-b9fdc002>文件名</div>
+                    <div class="rename-row" data-v-b9fdc002><span class="rename-label" data-v-b9fdc002>前缀：</span>
+                      <div class="el-input" style="" data-v-b9fdc002><!-- input --><!--[--><!-- prepend slot --><!--v-if-->
+                        <div class="el-input__wrapper"><!-- prefix slot --><!--v-if--><input class="el-input__inner" type="text" autocomplete="off" tabindex="0" style=""><!-- suffix slot --><!--v-if--></div><!-- append slot --><!--v-if--><!--]-->
+                      </div><span class="rename-label" data-v-b9fdc002>主文件名：</span>
+                      <div class="el-input" style="" data-v-b9fdc002><!-- input --><!--[--><!-- prepend slot --><!--v-if-->
+                        <div class="el-input__wrapper"><!-- prefix slot --><!--v-if--><input class="el-input__inner" type="text" autocomplete="off" tabindex="0" style=""><!-- suffix slot --><!--v-if--></div><!-- append slot --><!--v-if--><!--]-->
+                      </div><span class="rename-label" data-v-b9fdc002>位数：</span>
+                      <div class="el-input-number is-without-controls is-center" data-v-b9fdc002><!--v-if--><!--v-if-->
+                        <div class="el-input" style=""><!-- input --><!--[--><!-- prepend slot --><!--v-if-->
+                          <div class="el-input__wrapper"><!-- prefix slot --><!--v-if--><input class="el-input__inner" step="1" max="12" min="0" type="number" autocomplete="off" tabindex="0" style=""><!-- suffix slot --><!--v-if--></div><!-- append slot --><!--v-if--><!--]-->
+                        </div>
+                      </div><span class="rename-label" data-v-b9fdc002>后缀：</span>
+                      <div class="el-input" style="" data-v-b9fdc002><!-- input --><!--[--><!-- prepend slot --><!--v-if-->
+                        <div class="el-input__wrapper"><!-- prefix slot --><!--v-if--><input class="el-input__inner" type="text" autocomplete="off" tabindex="0" style=""><!-- suffix slot --><!--v-if--></div><!-- append slot --><!--v-if--><!--]-->
+                      </div>
+                    </div>
+                  </div>
+                  <div class="rename-group" data-v-b9fdc002>
+                    <div class="rename-group-title" data-v-b9fdc002>扩展名</div>
+                    <div class="rename-row" data-v-b9fdc002><span class="rename-label" data-v-b9fdc002>前缀：</span>
+                      <div class="el-input is-disabled" style="" data-v-b9fdc002><!-- input --><!--[--><!-- prepend slot --><!--v-if-->
+                        <div class="el-input__wrapper"><!-- prefix slot --><!--v-if--><input class="el-input__inner" type="text" disabled autocomplete="off" tabindex="0" style=""><!-- suffix slot --><!--v-if--></div><!-- append slot --><!--v-if--><!--]-->
+                      </div><span class="rename-label" data-v-b9fdc002>新扩展名：</span>
+                      <div class="el-input is-disabled" style="" data-v-b9fdc002><!-- input --><!--[--><!-- prepend slot --><!--v-if-->
+                        <div class="el-input__wrapper"><!-- prefix slot --><!--v-if--><input class="el-input__inner" type="text" disabled autocomplete="off" tabindex="0" placeholder="留空保留原扩展名" style=""><!-- suffix slot --><!--v-if--></div><!-- append slot --><!--v-if--><!--]-->
+                      </div><span class="rename-label" data-v-b9fdc002>位数：</span>
+                      <div class="el-input-number is-without-controls is-center" data-v-b9fdc002><!--v-if--><!--v-if-->
+                        <div class="el-input" style=""><!-- input --><!--[--><!-- prepend slot --><!--v-if-->
+                          <div class="el-input__wrapper"><!-- prefix slot --><!--v-if--><input class="el-input__inner" step="1" max="12" min="0" type="number" autocomplete="off" tabindex="0" style=""><!-- suffix slot --><!--v-if--></div><!-- append slot --><!--v-if--><!--]-->
+                        </div>
+                      </div><span class="rename-label" data-v-b9fdc002>后缀：</span>
+                      <div class="el-input is-disabled" style="" data-v-b9fdc002><!-- input --><!--[--><!-- prepend slot --><!--v-if-->
+                        <div class="el-input__wrapper"><!-- prefix slot --><!--v-if--><input class="el-input__inner" type="text" disabled autocomplete="off" tabindex="0" style=""><!-- suffix slot --><!--v-if--></div><!-- append slot --><!--v-if--><!--]-->
+                      </div>
+                    </div>
+                  </div><!--]-->
+                </div>
+                <div id="pane-replace" class="el-tab-pane" role="tabpanel" aria-hidden="true" aria-labelledby="tab-replace" style="display:none;" data-v-b9fdc002><!--[-->
+                  <div class="rename-row" data-v-b9fdc002><span class="rename-label" data-v-b9fdc002>查找内容：</span>
+                    <div class="el-input" style="width:240px;" data-v-b9fdc002><!-- input --><!--[--><!-- prepend slot --><!--v-if-->
+                      <div class="el-input__wrapper"><!-- prefix slot --><!--v-if--><input class="el-input__inner" type="text" autocomplete="off" tabindex="0" style=""><!-- suffix slot --><!--v-if--></div><!-- append slot --><!--v-if--><!--]-->
+                    </div><label class="el-checkbox" data-v-b9fdc002><span class="el-checkbox__input"><input class="el-checkbox__original" type="checkbox" indeterminate="false"><span class="el-checkbox__inner"></span></span><span class="el-checkbox__label"><!--[-->区分大小写<!--]--><!--v-if--></span></label>
+                  </div>
+                  <div class="rename-row" data-v-b9fdc002><span class="rename-label" data-v-b9fdc002>替换为：</span>
+                    <div class="el-input" style="width:240px;" data-v-b9fdc002><!-- input --><!--[--><!-- prepend slot --><!--v-if-->
+                      <div class="el-input__wrapper"><!-- prefix slot --><!--v-if--><input class="el-input__inner" type="text" autocomplete="off" tabindex="0" style=""><!-- suffix slot --><!--v-if--></div><!-- append slot --><!--v-if--><!--]-->
+                    </div><span class="rename-hint" data-v-b9fdc002>为空表示删除查找内容</span>
+                  </div>
+                  <div class="rename-row" data-v-b9fdc002><span class="rename-label" data-v-b9fdc002>应用于：</span>
+                    <div class="el-radio-group" role="radiogroup" aria-label="radio-group" data-v-b9fdc002><!--[--><label class="el-radio-button is-active" data-v-b9fdc002><input class="el-radio-button__original-radio" value="name" type="radio" name="el-id-1024-3" checked><span class="el-radio-button__inner" style="background-color:;border-color:;box-shadow:;color:;"><!--[-->仅文件名<!--]--></span></label><label class="el-radio-button" data-v-b9fdc002><input class="el-radio-button__original-radio" value="ext" type="radio" name="el-id-1024-3"><span class="el-radio-button__inner" style=""><!--[-->扩展名<!--]--></span></label><label class="el-radio-button" data-v-b9fdc002><input class="el-radio-button__original-radio" value="all" type="radio" name="el-id-1024-3"><span class="el-radio-button__inner" style=""><!--[-->全部<!--]--></span></label><!--]--></div>
+                  </div><!--]-->
+                </div>
+                <div id="pane-insert" class="el-tab-pane" role="tabpanel" aria-hidden="true" aria-labelledby="tab-insert" style="display:none;" data-v-b9fdc002><!--[-->
+                  <div class="rename-row" data-v-b9fdc002><span class="rename-label" data-v-b9fdc002>欲插入的字符：</span>
+                    <div class="el-input" style="width:240px;" data-v-b9fdc002><!-- input --><!--[--><!-- prepend slot --><!--v-if-->
+                      <div class="el-input__wrapper"><!-- prefix slot --><!--v-if--><input class="el-input__inner" type="text" autocomplete="off" tabindex="0" style=""><!-- suffix slot --><!--v-if--></div><!-- append slot --><!--v-if--><!--]-->
+                    </div>
+                  </div>
+                  <div class="rename-row" data-v-b9fdc002>
+                    <div class="el-radio-group" role="radiogroup" aria-label="radio-group" data-v-b9fdc002><!--[--><label class="el-radio-button is-active" data-v-b9fdc002><input class="el-radio-button__original-radio" value="position" type="radio" name="el-id-1024-4" checked><span class="el-radio-button__inner" style="background-color:;border-color:;box-shadow:;color:;"><!--[-->插入到第<!--]--></span></label><label class="el-radio-button" data-v-b9fdc002><input class="el-radio-button__original-radio" value="end" type="radio" name="el-id-1024-4"><span class="el-radio-button__inner" style=""><!--[-->插到文件名尾<!--]--></span></label><!--]--></div>
+                    <div class="el-input-number is-without-controls is-center" data-v-b9fdc002><!--v-if--><!--v-if-->
+                      <div class="el-input" style=""><!-- input --><!--[--><!-- prepend slot --><!--v-if-->
+                        <div class="el-input__wrapper"><!-- prefix slot --><!--v-if--><input class="el-input__inner" step="1" max="999" min="1" type="number" autocomplete="off" tabindex="0" style=""><!-- suffix slot --><!--v-if--></div><!-- append slot --><!--v-if--><!--]-->
+                      </div>
+                    </div>
+                  </div><!--]-->
+                </div>
+                <div id="pane-case" class="el-tab-pane" role="tabpanel" aria-hidden="true" aria-labelledby="tab-case" style="display:none;" data-v-b9fdc002><!--[-->
+                  <div class="rename-row" data-v-b9fdc002><span class="rename-label" data-v-b9fdc002>文件名：</span>
+                    <div class="el-radio-group" role="radiogroup" aria-label="radio-group" data-v-b9fdc002><!--[--><label class="el-radio-button" data-v-b9fdc002><input class="el-radio-button__original-radio" value="upper" type="radio" name="el-id-1024-5"><span class="el-radio-button__inner" style=""><!--[-->全部大写<!--]--></span></label><label class="el-radio-button" data-v-b9fdc002><input class="el-radio-button__original-radio" value="firstUpper" type="radio" name="el-id-1024-5"><span class="el-radio-button__inner" style=""><!--[-->首字母大写<!--]--></span></label><label class="el-radio-button" data-v-b9fdc002><input class="el-radio-button__original-radio" value="lower" type="radio" name="el-id-1024-5"><span class="el-radio-button__inner" style=""><!--[-->全部小写<!--]--></span></label><label class="el-radio-button" data-v-b9fdc002><input class="el-radio-button__original-radio" value="firstLower" type="radio" name="el-id-1024-5"><span class="el-radio-button__inner" style=""><!--[-->首字母小写<!--]--></span></label><label class="el-radio-button is-active" data-v-b9fdc002><input class="el-radio-button__original-radio" value="none" type="radio" name="el-id-1024-5" checked><span class="el-radio-button__inner" style="background-color:;border-color:;box-shadow:;color:;"><!--[-->不改变<!--]--></span></label><!--]--></div>
+                  </div>
+                  <div class="rename-row" data-v-b9fdc002><span class="rename-label" data-v-b9fdc002>扩展名：</span>
+                    <div class="el-radio-group" role="radiogroup" aria-label="radio-group" data-v-b9fdc002><!--[--><label class="el-radio-button" data-v-b9fdc002><input class="el-radio-button__original-radio" value="upper" type="radio" name="el-id-1024-6"><span class="el-radio-button__inner" style=""><!--[-->全部大写<!--]--></span></label><label class="el-radio-button" data-v-b9fdc002><input class="el-radio-button__original-radio" value="firstUpper" type="radio" name="el-id-1024-6"><span class="el-radio-button__inner" style=""><!--[-->首字母大写<!--]--></span></label><label class="el-radio-button" data-v-b9fdc002><input class="el-radio-button__original-radio" value="lower" type="radio" name="el-id-1024-6"><span class="el-radio-button__inner" style=""><!--[-->全部小写<!--]--></span></label><label class="el-radio-button" data-v-b9fdc002><input class="el-radio-button__original-radio" value="firstLower" type="radio" name="el-id-1024-6"><span class="el-radio-button__inner" style=""><!--[-->首字母小写<!--]--></span></label><label class="el-radio-button is-active" data-v-b9fdc002><input class="el-radio-button__original-radio" value="none" type="radio" name="el-id-1024-6" checked><span class="el-radio-button__inner" style="background-color:;border-color:;box-shadow:;color:;"><!--[-->不改变<!--]--></span></label><!--]--></div>
+                  </div><!--]-->
+                </div><!--]-->
+              </div>
+              <div class="el-tabs__header is-top"><!--[-->
+                <div class="el-tabs__nav-wrap is-top"><!---->
+                  <div class="el-tabs__nav-scroll">
+                    <div class="el-tabs__nav is-top" style="transform:translateX(-0px);" role="tablist">
+                      <div class="el-tabs__active-bar is-top" style="transition:none;"></div><!--[-->
+                      <div class="el-tabs__item is-top is-active" id="tab-general" aria-controls="pane-general" role="tab" aria-selected="true" tabindex="0">常规<!----></div>
+                      <div class="el-tabs__item is-top" id="tab-replace" aria-controls="pane-replace" role="tab" aria-selected="false" tabindex="-1">替换 / 删除<!----></div>
+                      <div class="el-tabs__item is-top" id="tab-insert" aria-controls="pane-insert" role="tab" aria-selected="false" tabindex="-1">插入<!----></div>
+                      <div class="el-tabs__item is-top" id="tab-case" aria-controls="pane-case" role="tab" aria-selected="false" tabindex="-1">转大小写<!----></div><!--]-->
+                    </div>
+                  </div>
+                </div><!--]--><!---->
+              </div>
+            </div>
+            <div class="rename-list" data-v-b9fdc002>
+              <div class="rename-list-header" data-v-b9fdc002><span data-v-b9fdc002>文件列表</span><span data-v-b9fdc002>支持把文件或文件夹直接拖进来</span></div>
+              <div class="el-table--fit el-table--border el-table--enable-row-hover el-table el-table--layout-fixed" style="" data-prefix="el" data-v-b9fdc002>
+                <div class="el-table__inner-wrapper">
+                  <div class="hidden-columns"><!--[-->
+                    <div data-v-b9fdc002></div>
+                    <div data-v-b9fdc002></div>
+                    <div data-v-b9fdc002></div>
+                    <div data-v-b9fdc002></div>
+                    <div data-v-b9fdc002></div><!--]-->
+                  </div>
+                  <div class="el-table__header-wrapper">
+                    <table class="el-table__header" style="width:;" border="0" cellpadding="0" cellspacing="0">
+                      <colgroup></colgroup>
+                      <thead class="">
+                        <tr class="" style=""></tr>
+                      </thead>
+                    </table>
+                  </div>
+                  <div class="el-table__body-wrapper">
+                    <div class="el-scrollbar">
+                      <div class="el-scrollbar__wrap el-scrollbar__wrap--hidden-default" style="height:100%;">
+                        <div class="el-scrollbar__view" style="display:inline-block;vertical-align:middle;"><!--[-->
+                          <table class="el-table__body" cellspacing="0" cellpadding="0" border="0" style="width:;table-layout:fixed;">
+                            <colgroup></colgroup><!--v-if-->
+                            <tbody tabindex="-1"><!--[--><!--]--></tbody><!--v-if-->
+                          </table>
+                          <div style="width:;height:100%;" class="el-table__empty-block"><span class="el-table__empty-text"><!--[-->暂无数据<!--]--></span></div><!--v-if--><!--]-->
+                        </div>
+                      </div><!--v-if--><!--[-->
+                      <div class="el-scrollbar__bar is-horizontal" style="display:none;">
+                        <div class="el-scrollbar__thumb" style="width:;transform:translateX(0%);"></div>
+                      </div>
+                      <div class="el-scrollbar__bar is-vertical" style="display:none;">
+                        <div class="el-scrollbar__thumb" style="height:;transform:translateY(0%);"></div>
+                      </div><!--]-->
+                    </div>
+                  </div><!--v-if-->
+                  <div class="el-table__border-left-patch"></div>
+                </div>
+                <div class="el-table__column-resize-proxy" style="display:none;"></div>
+              </div>
+            </div>
+          </div><!--]-->
+        </main>
+        <div class="status-bar" data-v-8236b457>
+          <div class="el-progress el-progress--line" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:220px;">
+            <div class="el-progress-bar">
+              <div class="el-progress-bar__outer" style="height:8px;">
+                <div class="el-progress-bar__inner" style="width:0%;animation-duration:3s;background-color:;"><!--v-if--></div>
+              </div>
+            </div>
+            <div class="el-progress__text" style="font-size:15.2px;"><!--[--><span>0%</span><!--]--></div>
+          </div><span class="msg"></span><!----><!--[--><button ariadisabled="false" type="button" class="el-button el-button--small el-tooltip__trigger" style=""><!--v-if--><span class=""><!--[-->↻<!--]--></span></button><!--teleport start--><!--teleport end--><!--]-->
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+window.__NUXT__={prerenderedAt:1796287323721,serverRendered:false,config:{public:{apiBase:"\u002Fapi"},app:{baseURL:"\u002F",buildId:"90e46c84-eb43-47dd-81db-9fb1fd19dedb",buildAssetsDir:"\u002F_nuxt\u002F",cdnURL:""}}}

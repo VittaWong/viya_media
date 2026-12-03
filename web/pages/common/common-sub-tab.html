@@ -1,8 +1,0 @@
-<el-button-group>
-  <el-button :type="workspace === 'video' ? 'primary' : 'default'" :disabled="running" @click="go('video')">视频剪辑</el-button>
-  <el-button :type="workspace === 'videoDraft' ? 'primary' : 'default'" :disabled="running" @click="go('videoDraft')">视频剪辑(剪映草稿)</el-button>
-  <el-button :type="workspace === 'image' ? 'primary' : 'default'" :disabled="running" @click="go('image')">批量作图</el-button>
-  <el-button :type="workspace === 'music' ? 'primary' : 'default'" :disabled="running" @click="go('music')">歌曲</el-button>
-  <el-button :type="workspace === 'article' ? 'primary' : 'default'" :disabled="running" @click="go('article')">文章</el-button>
-  <el-button :type="workspace === 'setting' ? 'primary' : 'default'" :disabled="running" @click="go('setting')">设置</el-button>
-</el-button-group>

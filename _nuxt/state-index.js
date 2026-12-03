@@ -1,0 +1,1 @@
+window.__NUXT__=(function(a){return {prerenderedAt:1796287323720,data:{},state:{},once:new Set([]),_errors:{},serverRendered:true,path:a,pinia:{workspace:{current:"home",statusText:"就绪"}},config:{public:{apiBase:"\u002Fapi"},app:{baseURL:a,buildId:"90e46c84-eb43-47dd-81db-9fb1fd19dedb",buildAssetsDir:"\u002F_nuxt\u002F",cdnURL:""}}}}("\u002F"))

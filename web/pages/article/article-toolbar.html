@@ -1,9 +1,0 @@
-<div class="app-toolbar">
-  <div class="left">
-    <el-button-group>
-      <el-button v-for="cat in categories" :key="cat" :type="category === cat ? 'primary' : 'default'"
-        :disabled="running" @click="switchCategory(cat)">{{ cat }}</el-button>
-    </el-button-group>
-    <span class="toolbar-index-file" :title="indexFile">{{ indexFile }}</span>
-  </div>
-</div>
