@@ -1,1 +1,1 @@
-window.__NUXT__={prerenderedAt:1796289137543,serverRendered:false,config:{public:{apiBase:"\u002Fapi"},app:{baseURL:"\u002F",buildId:"ce971054-2505-4717-b9f5-6705176d1b0e",buildAssetsDir:"\u002F_nuxt\u002F",cdnURL:""}}}
+window.__NUXT__={prerenderedAt:1796350769327,serverRendered:false,config:{public:{apiBase:"\u002Fapi"},app:{baseURL:"\u002F",buildId:"e0cc7342-3aba-47c1-bb14-82c9f751ccda",buildAssetsDir:"\u002F_nuxt\u002F",cdnURL:""}}}

@@ -1,14 +1,11 @@
+import { handleApi } from './api/index.js'
+
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
-
-    if (pathname === "/api/health") {
-      const row = await env.DB.prepare("SELECT 1 AS ok").first();
-      return new Response(JSON.stringify(row), {
-        headers: { "content-type": "application/json; charset=utf-8" },
-      });
+    const url = new URL(request.url)
+    if (url.pathname.startsWith('/api')) {
+      return handleApi(request, env, url)
     }
-
-    return env.ASSETS.fetch(request);
+    return env.ASSETS.fetch(request)
   },
-};
+}

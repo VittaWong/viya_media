@@ -5789,7 +5789,7 @@ function setFullProps(instance, rawProps, props, attrs) {
   }
   return hasAttrsChanged;
 }
-function resolvePropValue(options, props, key, value, instance, isAbsent) {
+function resolvePropValue(options, props, key, value, instance, isAbsent2) {
   const opt = options[key];
   if (opt != null) {
     const hasDefault = hasOwn(opt, "default");
@@ -5818,7 +5818,7 @@ function resolvePropValue(options, props, key, value, instance, isAbsent) {
       0
       /* shouldCast */
     ]) {
-      if (isAbsent && !hasDefault) {
+      if (isAbsent2 && !hasDefault) {
         value = false;
       } else if (opt[
         1
@@ -15484,7 +15484,7 @@ function sanitizeExternalHref(value) {
 }
 // @__NO_SIDE_EFFECTS__
 function defineNuxtLink(options) {
-  const componentName = options.componentName || "NuxtLink";
+  const componentName2 = options.componentName || "NuxtLink";
   function isHashLinkWithoutHashMode(link) {
     return typeof link === "string" && link.startsWith("#");
   }
@@ -15569,7 +15569,7 @@ function defineNuxtLink(options) {
     };
   }
   return /* @__PURE__ */ defineComponent({
-    name: componentName,
+    name: componentName2,
     props: {
       // Routing
       to: {
@@ -18528,6 +18528,36 @@ var _sfc_main56 = /* @__PURE__ */ defineComponent({
     ]));
   }
 }), close_default = _sfc_main56;
+var _sfc_main72 = /* @__PURE__ */ defineComponent({
+  name: "DArrowLeft",
+  __name: "d-arrow-left",
+  setup(__props) {
+    return (_ctx, _cache) => (openBlock(), createElementBlock("svg", {
+      xmlns: "http://www.w3.org/2000/svg",
+      viewBox: "0 0 1024 1024"
+    }, [
+      createBaseVNode("path", {
+        fill: "currentColor",
+        d: "M529.408 149.376a29.12 29.12 0 0 1 41.728 0 30.59 30.59 0 0 1 0 42.688L259.264 511.936l311.872 319.936a30.59 30.59 0 0 1-.512 43.264 29.12 29.12 0 0 1-41.216-.512L197.76 534.272a32 32 0 0 1 0-44.672zm256 0a29.12 29.12 0 0 1 41.728 0 30.59 30.59 0 0 1 0 42.688L515.264 511.936l311.872 319.936a30.59 30.59 0 0 1-.512 43.264 29.12 29.12 0 0 1-41.216-.512L453.76 534.272a32 32 0 0 1 0-44.672z"
+      })
+    ]));
+  }
+}), d_arrow_left_default = _sfc_main72;
+var _sfc_main73 = /* @__PURE__ */ defineComponent({
+  name: "DArrowRight",
+  __name: "d-arrow-right",
+  setup(__props) {
+    return (_ctx, _cache) => (openBlock(), createElementBlock("svg", {
+      xmlns: "http://www.w3.org/2000/svg",
+      viewBox: "0 0 1024 1024"
+    }, [
+      createBaseVNode("path", {
+        fill: "currentColor",
+        d: "M452.864 149.312a29.12 29.12 0 0 1 41.728.064L826.24 489.664a32 32 0 0 1 0 44.672L494.592 874.624a29.12 29.12 0 0 1-41.728 0 30.59 30.59 0 0 1 0-42.752L764.736 512 452.864 192a30.59 30.59 0 0 1 0-42.688m-256 0a29.12 29.12 0 0 1 41.728.064L570.24 489.664a32 32 0 0 1 0 44.672L238.592 874.624a29.12 29.12 0 0 1-41.728 0 30.59 30.59 0 0 1 0-42.752L508.736 512 196.864 192a30.59 30.59 0 0 1 0-42.688"
+      })
+    ]));
+  }
+}), d_arrow_right_default = _sfc_main73;
 var _sfc_main133 = /* @__PURE__ */ defineComponent({
   name: "Hide",
   __name: "hide",
@@ -18592,6 +18622,21 @@ var _sfc_main169 = /* @__PURE__ */ defineComponent({
     ]));
   }
 }), minus_default = _sfc_main169;
+var _sfc_main174 = /* @__PURE__ */ defineComponent({
+  name: "MoreFilled",
+  __name: "more-filled",
+  setup(__props) {
+    return (_ctx, _cache) => (openBlock(), createElementBlock("svg", {
+      xmlns: "http://www.w3.org/2000/svg",
+      viewBox: "0 0 1024 1024"
+    }, [
+      createBaseVNode("path", {
+        fill: "currentColor",
+        d: "M176 416a112 112 0 1 1 0 224 112 112 0 0 1 0-224m336 0a112 112 0 1 1 0 224 112 112 0 0 1 0-224m336 0a112 112 0 1 1 0 224 112 112 0 0 1 0-224"
+      })
+    ]));
+  }
+}), more_filled_default = _sfc_main174;
 var _sfc_main201 = /* @__PURE__ */ defineComponent({
   name: "Plus",
   __name: "plus",
@@ -19364,6 +19409,9 @@ const composeEventHandlers = (theirsHandler, oursHandler, { checkForDefaultPreve
   };
   return handleEvent;
 };
+const whenMouse = (handler) => {
+  return (e) => e.pointerType === "mouse" ? handler(e) : void 0;
+};
 const getEventCode = (event) => {
   if (event.code && event.code !== "Unidentified") return event.code;
   const key = getEventKey(event);
@@ -19624,8 +19672,8 @@ var badge_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
 });
 var badge_default = badge_vue_vue_type_script_setup_true_lang_default;
 const ElBadge = withInstall(badge_default);
-const _hoisted_1$V = ["id"];
-const _hoisted_2$D = ["innerHTML"];
+const _hoisted_1$11 = ["id"];
+const _hoisted_2$H = ["innerHTML"];
 var message_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElMessage",
   __name: "message",
@@ -19752,7 +19800,7 @@ var message_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ define
           }, [renderSlot(_ctx.$slots, "default", {}, () => [createTextVNode(toDisplayString(__props.message), 1)])], 2)) : (openBlock(), createElementBlock(Fragment, { key: 3 }, [createCommentVNode(" Caution here, message could've been compromised, never use user's input as message "), createBaseVNode("p", {
             class: normalizeClass(unref(ns).e("content")),
             innerHTML: __props.message
-          }, null, 10, _hoisted_2$D)], 2112)),
+          }, null, 10, _hoisted_2$H)], 2112)),
           __props.showClose ? (openBlock(), createBlock(unref(ElIcon), {
             key: 4,
             class: normalizeClass(unref(ns).e("closeBtn")),
@@ -19761,7 +19809,7 @@ var message_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ define
             default: withCtx(() => [createVNode(unref(Close))]),
             _: 1
           }, 8, ["class"])) : createCommentVNode("v-if", true)
-        ], 46, _hoisted_1$V), [[vShow, visible.value]])]),
+        ], 46, _hoisted_1$11), [[vShow, visible.value]])]),
         _: 3
       }, 8, ["name", "onBeforeLeave"]);
     };
@@ -20123,22 +20171,22 @@ const progressProps = buildProps({
     default: (percentage) => `${percentage}%`
   }
 });
-const _hoisted_1$U = ["aria-valuenow"];
-const _hoisted_2$C = { viewBox: "0 0 100 100" };
-const _hoisted_3$v = [
+const _hoisted_1$10 = ["aria-valuenow"];
+const _hoisted_2$G = { viewBox: "0 0 100 100" };
+const _hoisted_3$x = [
   "d",
   "stroke",
   "stroke-linecap",
   "stroke-width"
 ];
-const _hoisted_4$s = [
+const _hoisted_4$u = [
   "d",
   "stroke",
   "opacity",
   "stroke-linecap",
   "stroke-width"
 ];
-const _hoisted_5$n = { key: 0 };
+const _hoisted_5$p = { key: 0 };
 var progress_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElProgress",
   __name: "progress",
@@ -20265,7 +20313,7 @@ var progress_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defin
           height: `${__props.width}px`,
           width: `${__props.width}px`
         })
-      }, [(openBlock(), createElementBlock("svg", _hoisted_2$C, [createBaseVNode("path", {
+      }, [(openBlock(), createElementBlock("svg", _hoisted_2$G, [createBaseVNode("path", {
         class: normalizeClass(unref(ns).be("circle", "track")),
         d: trackPath.value,
         stroke: `var(${unref(ns).cssVarName("fill-color-light")}, #e5e9f2)`,
@@ -20273,7 +20321,7 @@ var progress_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defin
         "stroke-width": relativeStrokeWidth.value,
         fill: "none",
         style: normalizeStyle(trailPathStyle.value)
-      }, null, 14, _hoisted_3$v), createBaseVNode("path", {
+      }, null, 14, _hoisted_3$x), createBaseVNode("path", {
         class: normalizeClass(unref(ns).be("circle", "path")),
         d: trackPath.value,
         stroke: stroke.value,
@@ -20282,23 +20330,23 @@ var progress_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defin
         "stroke-linecap": __props.strokeLinecap,
         "stroke-width": relativeStrokeWidth.value,
         style: normalizeStyle(circlePathStyle.value)
-      }, null, 14, _hoisted_4$s)]))], 6)), (__props.showText || _ctx.$slots.default) && !__props.textInside ? (openBlock(), createElementBlock("div", {
+      }, null, 14, _hoisted_4$u)]))], 6)), (__props.showText || _ctx.$slots.default) && !__props.textInside ? (openBlock(), createElementBlock("div", {
         key: 2,
         class: normalizeClass(unref(ns).e("text")),
         style: normalizeStyle({ fontSize: `${progressTextSize.value}px` })
-      }, [renderSlot(_ctx.$slots, "default", { percentage: __props.percentage }, () => [!__props.status ? (openBlock(), createElementBlock("span", _hoisted_5$n, toDisplayString(content.value), 1)) : (openBlock(), createBlock(unref(ElIcon), { key: 1 }, {
+      }, [renderSlot(_ctx.$slots, "default", { percentage: __props.percentage }, () => [!__props.status ? (openBlock(), createElementBlock("span", _hoisted_5$p, toDisplayString(content.value), 1)) : (openBlock(), createBlock(unref(ElIcon), { key: 1 }, {
         default: withCtx(() => [(openBlock(), createBlock(resolveDynamicComponent(statusIcon.value)))]),
         _: 1
-      }))])], 6)) : createCommentVNode("v-if", true)], 10, _hoisted_1$U);
+      }))])], 6)) : createCommentVNode("v-if", true)], 10, _hoisted_1$10);
     };
   }
 });
 var progress_default = progress_vue_vue_type_script_setup_true_lang_default;
 const ElProgress = withInstall(progress_default);
-const _hoisted_1$T = ["id"];
-const _hoisted_2$B = ["textContent"];
-const _hoisted_3$u = { key: 0 };
-const _hoisted_4$r = ["innerHTML"];
+const _hoisted_1$$ = ["id"];
+const _hoisted_2$F = ["textContent"];
+const _hoisted_3$w = { key: 0 };
+const _hoisted_4$t = ["innerHTML"];
 var notification_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElNotification",
   __name: "notification",
@@ -20443,11 +20491,11 @@ var notification_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
             createBaseVNode("h2", {
               class: normalizeClass(unref(ns).e("title")),
               textContent: toDisplayString(__props.title)
-            }, null, 10, _hoisted_2$B),
+            }, null, 10, _hoisted_2$F),
             withDirectives(createBaseVNode("div", {
               class: normalizeClass(unref(ns).e("content")),
               style: normalizeStyle(!!__props.title ? void 0 : { margin: 0 })
-            }, [renderSlot(_ctx.$slots, "default", {}, () => [!__props.dangerouslyUseHTMLString ? (openBlock(), createElementBlock("p", _hoisted_3$u, toDisplayString(__props.message), 1)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [createCommentVNode(" Caution here, message could've been compromised, never use user's input as message "), createBaseVNode("p", { innerHTML: __props.message }, null, 8, _hoisted_4$r)], 2112))])], 6), [[vShow, __props.message]]),
+            }, [renderSlot(_ctx.$slots, "default", {}, () => [!__props.dangerouslyUseHTMLString ? (openBlock(), createElementBlock("p", _hoisted_3$w, toDisplayString(__props.message), 1)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [createCommentVNode(" Caution here, message could've been compromised, never use user's input as message "), createBaseVNode("p", { innerHTML: __props.message }, null, 8, _hoisted_4$t)], 2112))])], 6), [[vShow, __props.message]]),
             __props.showClose ? (openBlock(), createBlock(unref(ElIcon), {
               key: 0,
               class: normalizeClass(unref(ns).e("closeBtn")),
@@ -20462,7 +20510,7 @@ var notification_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
             class: normalizeClass(unref(ns).e("progress")),
             "aria-hidden": "true"
           }, [createVNode(unref(ElProgress), mergeProps(progressProps2.value, { percentage: percentage.value }), null, 16, ["percentage"])], 2)) : createCommentVNode("v-if", true)
-        ], 46, _hoisted_1$T), [[vShow, visible.value]])]),
+        ], 46, _hoisted_1$$), [[vShow, visible.value]])]),
         _: 3
       }, 8, ["name", "onBeforeLeave"]);
     };
@@ -20759,9 +20807,9 @@ const __nuxt_component_0$1 = /* @__PURE__ */ defineComponent({
           ]);
           const routeKeepaliveConfig = props.keepalive ?? routeProps.route.meta.keepalive ?? appKeepalive;
           const routerComponentType = routeProps.Component.type;
-          const componentName = routerComponentType.name || routerComponentType.__name;
-          if (routeProps.route.meta.keepalive && componentName) {
-            keepAliveInclude.add(componentName);
+          const componentName2 = routerComponentType.name || routerComponentType.__name;
+          if (routeProps.route.meta.keepalive && componentName2) {
+            keepAliveInclude.add(componentName2);
           }
           let keepaliveConfig;
           const shouldAugmentInclude = keepAliveInclude.size > 0 && props.keepalive == null && (!routeKeepaliveConfig || typeof routeKeepaliveConfig === "object" && routeKeepaliveConfig && routeKeepaliveConfig.include);
@@ -20823,7 +20871,7 @@ const __nuxt_component_0$1 = /* @__PURE__ */ defineComponent({
                   const routeProviderKey = routerComponentType;
                   let PageRouteProvider = _routeProviders.get(routeProviderKey);
                   if (!PageRouteProvider) {
-                    PageRouteProvider = defineRouteProvider(componentName);
+                    PageRouteProvider = defineRouteProvider(componentName2);
                     _routeProviders.set(routeProviderKey, PageRouteProvider);
                   }
                   return h$1(PageRouteProvider, routeProviderProps);
@@ -20887,13 +20935,13 @@ const _export_sfc = (sfc, props) => {
   }
   return target;
 };
-const _sfc_main$u = {};
-function _sfc_render$7(_ctx, _cache) {
+const _sfc_main$v = {};
+function _sfc_render$g(_ctx, _cache) {
   const _component_NuxtPage = __nuxt_component_0$1;
   return openBlock(), createBlock(_component_NuxtPage);
 }
-const AppComponent = /* @__PURE__ */ _export_sfc(_sfc_main$u, [["render", _sfc_render$7]]);
-const _sfc_main$t = {
+const AppComponent = /* @__PURE__ */ _export_sfc(_sfc_main$v, [["render", _sfc_render$g]]);
+const _sfc_main$u = {
   __name: "nuxt-error-page",
   props: {
     error: Object
@@ -20914,8 +20962,8 @@ const _sfc_main$t = {
     };
   }
 };
-const _hoisted_1$S = { key: 0 };
-const _sfc_main$s = {
+const _hoisted_1$_ = { key: 0 };
+const _sfc_main$t = {
   __name: "nuxt-root",
   setup(__props) {
     const IslandRenderer = () => null;
@@ -20961,7 +21009,7 @@ const _sfc_main$s = {
     return (_ctx, _cache) => {
       return openBlock(), createBlock(Suspense, { onResolve: unref(onResolve) }, {
         default: withCtx(() => [
-          unref(abortRender) ? (openBlock(), createElementBlock("div", _hoisted_1$S)) : unref(error) ? (openBlock(), createBlock(unref(_sfc_main$t), {
+          unref(abortRender) ? (openBlock(), createElementBlock("div", _hoisted_1$_)) : unref(error) ? (openBlock(), createBlock(unref(_sfc_main$u), {
             key: 1,
             error: unref(error)
           }, null, 8, ["error"])) : unref(islandContext) ? (openBlock(), createBlock(unref(IslandRenderer), {
@@ -20984,7 +21032,7 @@ let entry;
     const isSSR = Boolean(
       window.__NUXT__?.serverRendered ?? document.getElementById("__NUXT_DATA__")?.dataset.ssr === "true"
     );
-    const vueApp = isSSR ? createSSRApp(_sfc_main$s) : createApp(_sfc_main$s);
+    const vueApp = isSSR ? createSSRApp(_sfc_main$t) : createApp(_sfc_main$t);
     const nuxt = createNuxtApp({ vueApp });
     async function handleVueError(error) {
       await nuxt.callHook("app:error", error);
@@ -24875,7 +24923,7 @@ Schema.register = function register(type4, validator) {
 Schema.warning = warning;
 Schema.messages = messages;
 Schema.validators = validators;
-const _hoisted_1$R = ["role", "aria-labelledby"];
+const _hoisted_1$Z = ["role", "aria-labelledby"];
 var form_item_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElFormItem",
   __name: "form-item",
@@ -25158,7 +25206,7 @@ var form_item_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defi
           role: "alert"
         }, toDisplayString(validateMessage.value), 3)]) : createCommentVNode("v-if", true)]),
         _: 3
-      }, 8, ["name"])], 6)], 10, _hoisted_1$R);
+      }, 8, ["name"])], 6)], 10, _hoisted_1$Z);
     };
   }
 });
@@ -25483,10 +25531,10 @@ var _plugin_vue_export_helper_default = (sfc, props) => {
   for (const [key, val] of props) target[key] = val;
   return target;
 };
-function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$f(_ctx, _cache, $props, $setup, $data, $options) {
   return renderSlot(_ctx.$slots, "default", { handleKeydown: _ctx.onKeydown });
 }
-var focus_trap_default = /* @__PURE__ */ _plugin_vue_export_helper_default(focus_trap_vue_vue_type_script_lang_default, [["render", _sfc_render$6]]);
+var focus_trap_default = /* @__PURE__ */ _plugin_vue_export_helper_default(focus_trap_vue_vue_type_script_lang_default, [["render", _sfc_render$f]]);
 var focus_trap_default$1 = focus_trap_default;
 const buildPopperOptions = (props, modifiers = []) => {
   const { placement, strategy, popperOptions } = props;
@@ -26189,8 +26237,8 @@ var content_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ define
   }
 });
 var content_default = content_vue_vue_type_script_setup_true_lang_default;
-const _hoisted_1$Q = ["innerHTML"];
-const _hoisted_2$A = { key: 1 };
+const _hoisted_1$Y = ["innerHTML"];
+const _hoisted_2$E = { key: 1 };
 var tooltip_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElTooltip",
   __name: "tooltip",
@@ -26349,7 +26397,7 @@ var tooltip_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ define
           default: withCtx(() => [renderSlot(_ctx.$slots, "content", {}, () => [__props.rawContent ? (openBlock(), createElementBlock("span", {
             key: 0,
             innerHTML: __props.content
-          }, null, 8, _hoisted_1$Q)) : (openBlock(), createElementBlock("span", _hoisted_2$A, toDisplayString(__props.content), 1))]), __props.showArrow ? (openBlock(), createBlock(unref(arrow_default), { key: 0 })) : createCommentVNode("v-if", true)]),
+          }, null, 8, _hoisted_1$Y)) : (openBlock(), createElementBlock("span", _hoisted_2$E, toDisplayString(__props.content), 1))]), __props.showArrow ? (openBlock(), createBlock(unref(arrow_default), { key: 0 })) : createCommentVNode("v-if", true)]),
           _: 3
         }, 8, [
           "aria-label",
@@ -26673,7 +26721,7 @@ function calcTextareaHeight(targetElement, minRows = 1, maxRows) {
   hiddenTextarea = void 0;
   return result;
 }
-const _hoisted_1$P = [
+const _hoisted_1$X = [
   "id",
   "name",
   "minlength",
@@ -26690,8 +26738,8 @@ const _hoisted_1$P = [
   "role",
   "inputmode"
 ];
-const _hoisted_2$z = ["aria-label"];
-const _hoisted_3$t = [
+const _hoisted_2$D = ["aria-label"];
+const _hoisted_3$v = [
   "id",
   "name",
   "minlength",
@@ -26708,7 +26756,7 @@ const _hoisted_3$t = [
   "role",
   "inputmode"
 ];
-const _hoisted_4$q = ["aria-label"];
+const _hoisted_4$s = ["aria-label"];
 const COMPONENT_NAME$9 = "ElInput";
 var input_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: COMPONENT_NAME$9,
@@ -27105,7 +27153,7 @@ var input_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
             onInput: handleInput,
             onChange: handleChange,
             onKeydown: handleKeydown
-          }), null, 16, _hoisted_1$P),
+          }), null, 16, _hoisted_1$X),
           createCommentVNode(" suffix slot "),
           suffixVisible.value ? (openBlock(), createElementBlock("span", {
             key: 1,
@@ -27153,7 +27201,7 @@ var input_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
               class: normalizeClass([unref(nsInput).e("count"), unref(nsInput).is("outside", __props.wordLimitPosition === "outside")]),
               "aria-label": wordLimitLabel.value,
               role: "status"
-            }, [createBaseVNode("span", { class: normalizeClass(unref(nsInput).e("count-inner")) }, toDisplayString(textLength.value) + " / " + toDisplayString(maxlength.value), 3)], 10, _hoisted_2$z)) : createCommentVNode("v-if", true),
+            }, [createBaseVNode("span", { class: normalizeClass(unref(nsInput).e("count-inner")) }, toDisplayString(textLength.value) + " / " + toDisplayString(maxlength.value), 3)], 10, _hoisted_2$D)) : createCommentVNode("v-if", true),
             validateState.value && validateIcon.value && needStatusIcon.value ? (openBlock(), createBlock(unref(ElIcon), {
               key: 4,
               class: normalizeClass([
@@ -27207,7 +27255,7 @@ var input_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
           onBlur: _cache[7] || (_cache[7] = (...args) => unref(handleBlur) && unref(handleBlur)(...args)),
           onChange: handleChange,
           onKeydown: handleKeydown
-        }), null, 16, _hoisted_3$t),
+        }), null, 16, _hoisted_3$v),
         showClear.value ? (openBlock(), createBlock(unref(ElIcon), {
           key: 0,
           class: normalizeClass([unref(nsTextarea).e("icon"), unref(nsTextarea).e("clear")]),
@@ -27228,7 +27276,7 @@ var input_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
           class: normalizeClass([unref(nsInput).e("count"), unref(nsInput).is("outside", __props.wordLimitPosition === "outside")]),
           "aria-label": wordLimitLabel.value,
           role: "status"
-        }, toDisplayString(textLength.value) + " / " + toDisplayString(maxlength.value), 15, _hoisted_4$q)) : createCommentVNode("v-if", true)
+        }, toDisplayString(textLength.value) + " / " + toDisplayString(maxlength.value), 15, _hoisted_4$s)) : createCommentVNode("v-if", true)
       ], 64))], 38);
     };
   }
@@ -27732,7 +27780,7 @@ var mask_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCom
   }
 });
 var mask_default = mask_vue_vue_type_script_setup_true_lang_default;
-const _hoisted_1$O = ["tabindex"];
+const _hoisted_1$W = ["tabindex"];
 const COMPONENT_NAME$7 = "ElScrollbar";
 var scrollbar_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: COMPONENT_NAME$7,
@@ -27938,7 +27986,7 @@ var scrollbar_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defi
           "role",
           "aria-label",
           "aria-orientation"
-        ]))], 46, _hoisted_1$O),
+        ]))], 46, _hoisted_1$W),
         createVNode(Transition, { name: unref(ns).b("mask-fade") }, {
           default: withCtx(() => [__props.mask ? (openBlock(), createBlock(mask_default, {
             key: 0,
@@ -29591,7 +29639,7 @@ var button_group_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
 });
 var button_group_default = button_group_vue_vue_type_script_setup_true_lang_default;
 const ElButton = withInstall(button_default$1, { ButtonGroup: button_group_default });
-const ElButtonGroup = withNoopInstall(button_group_default);
+const ElButtonGroup$1 = withNoopInstall(button_group_default);
 const nodeList = /* @__PURE__ */ new Map();
 if (isClient) {
   let startClick;
@@ -29896,8 +29944,8 @@ const tagEmits = {
   close: (evt) => evt instanceof MouseEvent,
   click: (evt) => evt instanceof MouseEvent
 };
-const _hoisted_1$N = ["aria-label"];
-const _hoisted_2$y = ["aria-label"];
+const _hoisted_1$V = ["aria-label"];
+const _hoisted_2$C = ["aria-label"];
 var tag_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElTag",
   __name: "tag",
@@ -29945,7 +29993,7 @@ var tag_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComp
       }, [createVNode(unref(ElIcon), null, {
         default: withCtx(() => [createVNode(unref(close_default))]),
         _: 1
-      })], 10, _hoisted_1$N)) : createCommentVNode("v-if", true)], 6)) : (openBlock(), createBlock(Transition, {
+      })], 10, _hoisted_1$V)) : createCommentVNode("v-if", true)], 6)) : (openBlock(), createBlock(Transition, {
         key: 1,
         name: `${unref(ns).namespace.value}-zoom-in-center`,
         appear: "",
@@ -29964,7 +30012,7 @@ var tag_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComp
         }, [createVNode(unref(ElIcon), null, {
           default: withCtx(() => [createVNode(unref(close_default))]),
           _: 1
-        })], 10, _hoisted_2$y)) : createCommentVNode("v-if", true)], 6)]),
+        })], 10, _hoisted_2$C)) : createCommentVNode("v-if", true)], 6)]),
         _: 3
       }, 8, ["name"]));
     };
@@ -30464,12 +30512,12 @@ var option_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$M = [
+const _hoisted_1$U = [
   "id",
   "aria-disabled",
   "aria-selected"
 ];
-function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$e(_ctx, _cache, $props, $setup, $data, $options) {
   return withDirectives((openBlock(), createElementBlock("li", mergeProps({
     id: _ctx.id,
     class: _ctx.containerKls,
@@ -30479,9 +30527,9 @@ function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
   }, { [toHandlerKey(_ctx.mouseMoveEventName)]: _cache[0] || (_cache[0] = (...args) => _ctx.hoverItem && _ctx.hoverItem(...args)) }, {
     onMousedown: _cache[1] || (_cache[1] = (...args) => _ctx.handleMousedown && _ctx.handleMousedown(...args)),
     onClick: _cache[2] || (_cache[2] = withModifiers((...args) => _ctx.selectOptionClick && _ctx.selectOptionClick(...args), ["stop"]))
-  }), [renderSlot(_ctx.$slots, "default", {}, () => [createBaseVNode("span", null, toDisplayString(_ctx.currentLabel), 1)])], 16, _hoisted_1$M)), [[vShow, _ctx.visible]]);
+  }), [renderSlot(_ctx.$slots, "default", {}, () => [createBaseVNode("span", null, toDisplayString(_ctx.currentLabel), 1)])], 16, _hoisted_1$U)), [[vShow, _ctx.visible]]);
 }
-var option_default = /* @__PURE__ */ _plugin_vue_export_helper_default(option_vue_vue_type_script_lang_default, [["render", _sfc_render$5]]);
+var option_default = /* @__PURE__ */ _plugin_vue_export_helper_default(option_vue_vue_type_script_lang_default, [["render", _sfc_render$e]]);
 var option_group_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElOptionGroup",
   componentName: "ElOptionGroup",
@@ -30532,13 +30580,13 @@ var option_group_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCompon
     };
   }
 });
-function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$d(_ctx, _cache, $props, $setup, $data, $options) {
   return withDirectives((openBlock(), createElementBlock("ul", {
     ref: "groupRef",
     class: normalizeClass(_ctx.ns.be("group", "wrap"))
   }, [createBaseVNode("li", { class: normalizeClass(_ctx.ns.be("group", "title")) }, toDisplayString(_ctx.label), 3), createBaseVNode("li", null, [createBaseVNode("ul", { class: normalizeClass(_ctx.ns.b("group")) }, [renderSlot(_ctx.$slots, "default")], 2)])], 2)), [[vShow, _ctx.visible]]);
 }
-var option_group_default = /* @__PURE__ */ _plugin_vue_export_helper_default(option_group_vue_vue_type_script_lang_default, [["render", _sfc_render$4]]);
+var option_group_default = /* @__PURE__ */ _plugin_vue_export_helper_default(option_group_vue_vue_type_script_lang_default, [["render", _sfc_render$d]]);
 var select_dropdown_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElSelectDropdown",
   componentName: "ElSelectDropdown",
@@ -30569,7 +30617,7 @@ var select_dropdown_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCom
     };
   }
 });
-function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
+function _sfc_render$c(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock("div", {
     class: normalizeClass([
       _ctx.ns.b("dropdown"),
@@ -30589,7 +30637,7 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
     }, [renderSlot(_ctx.$slots, "footer")], 2)) : createCommentVNode("v-if", true)
   ], 6);
 }
-var select_dropdown_default = /* @__PURE__ */ _plugin_vue_export_helper_default(select_dropdown_vue_vue_type_script_lang_default, [["render", _sfc_render$3]]);
+var select_dropdown_default = /* @__PURE__ */ _plugin_vue_export_helper_default(select_dropdown_vue_vue_type_script_lang_default, [["render", _sfc_render$c]]);
 const useSelect = (props, emit2) => {
   const { t } = useLocale();
   const slots = useSlots();
@@ -31341,7 +31389,7 @@ var select_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$L = [
+const _hoisted_1$T = [
   "id",
   "value",
   "name",
@@ -31354,9 +31402,9 @@ const _hoisted_1$L = [
   "aria-expanded",
   "aria-label"
 ];
-const _hoisted_2$x = ["textContent"];
-const _hoisted_3$s = { key: 1 };
-function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
+const _hoisted_2$B = ["textContent"];
+const _hoisted_3$u = { key: 1 };
+function _sfc_render$b(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_tag = resolveComponent("el-tag");
   const _component_el_tooltip = resolveComponent("el-tooltip");
   const _component_el_icon = resolveComponent("el-icon");
@@ -31561,13 +31609,13 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
           onChange: _cache[5] || (_cache[5] = withModifiers(() => {
           }, ["stop"])),
           onClick: _cache[6] || (_cache[6] = withModifiers((...args) => _ctx.toggleMenu && _ctx.toggleMenu(...args), ["stop"]))
-        }, null, 46, _hoisted_1$L), _ctx.filterable ? (openBlock(), createElementBlock("span", {
+        }, null, 46, _hoisted_1$T), _ctx.filterable ? (openBlock(), createElementBlock("span", {
           key: 0,
           ref: "calculatorRef",
           "aria-hidden": "true",
           class: normalizeClass(_ctx.nsSelect.e("input-calculator")),
           textContent: toDisplayString(_ctx.states.inputValue)
-        }, null, 10, _hoisted_2$x)) : createCommentVNode("v-if", true)], 2),
+        }, null, 10, _hoisted_2$B)) : createCommentVNode("v-if", true)], 2),
         _ctx.shouldShowPlaceholder ? (openBlock(), createElementBlock("div", {
           key: 1,
           class: normalizeClass([
@@ -31580,7 +31628,7 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
           index: _ctx.getOption(_ctx.modelValue).index,
           label: _ctx.currentPlaceholder,
           value: _ctx.modelValue
-        }, () => [createBaseVNode("span", null, toDisplayString(_ctx.currentPlaceholder), 1)]) : (openBlock(), createElementBlock("span", _hoisted_3$s, toDisplayString(_ctx.currentPlaceholder), 1))], 2)) : createCommentVNode("v-if", true)
+        }, () => [createBaseVNode("span", null, toDisplayString(_ctx.currentPlaceholder), 1)]) : (openBlock(), createElementBlock("span", _hoisted_3$u, toDisplayString(_ctx.currentPlaceholder), 1))], 2)) : createCommentVNode("v-if", true)
       ], 2),
       createBaseVNode("div", {
         ref: "suffixRef",
@@ -31713,7 +31761,7 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
     _ctx.popperRef
   ]]);
 }
-var select_default = /* @__PURE__ */ _plugin_vue_export_helper_default(select_vue_vue_type_script_lang_default, [["render", _sfc_render$2]]);
+var select_default = /* @__PURE__ */ _plugin_vue_export_helper_default(select_vue_vue_type_script_lang_default, [["render", _sfc_render$b]]);
 const ElSelect = withInstall(select_default, {
   Option: option_default,
   OptionGroup: option_group_default
@@ -32118,7 +32166,7 @@ const useCheckbox = (props, slots) => {
     onClickRoot
   };
 };
-const _hoisted_1$K = [
+const _hoisted_1$S = [
   "id",
   "indeterminate",
   "name",
@@ -32184,7 +32232,7 @@ var checkbox_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defin
           onBlur: _cache[3] || (_cache[3] = ($event) => isFocused.value = false),
           onClick: _cache[4] || (_cache[4] = withModifiers(() => {
           }, ["stop"]))
-        }), null, 16, _hoisted_1$K), [[vModelCheckbox, unref(model)]]), createBaseVNode("span", { class: normalizeClass(unref(ns).e("inner")) }, null, 2)], 2), unref(hasOwnLabel) ? (openBlock(), createElementBlock("span", {
+        }), null, 16, _hoisted_1$S), [[vModelCheckbox, unref(model)]]), createBaseVNode("span", { class: normalizeClass(unref(ns).e("inner")) }, null, 2)], 2), unref(hasOwnLabel) ? (openBlock(), createElementBlock("span", {
           key: 0,
           class: normalizeClass(unref(ns).e("label"))
         }, [renderSlot(_ctx.$slots, "default"), !_ctx.$slots.default ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [createTextVNode(toDisplayString(__props.label), 1)], 64)) : createCommentVNode("v-if", true)], 2)) : createCommentVNode("v-if", true)]),
@@ -32201,7 +32249,7 @@ var checkbox_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defin
   }
 });
 var checkbox_default = checkbox_vue_vue_type_script_setup_true_lang_default;
-const _hoisted_1$J = [
+const _hoisted_1$R = [
   "name",
   "tabindex",
   "disabled"
@@ -32256,7 +32304,7 @@ var checkbox_button_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ *
         onBlur: _cache[3] || (_cache[3] = ($event) => isFocused.value = false),
         onClick: _cache[4] || (_cache[4] = withModifiers(() => {
         }, ["stop"]))
-      }), null, 16, _hoisted_1$J), [[vModelCheckbox, unref(model)]]), _ctx.$slots.default || __props.label ? (openBlock(), createElementBlock("span", {
+      }), null, 16, _hoisted_1$R), [[vModelCheckbox, unref(model)]]), _ctx.$slots.default || __props.label ? (openBlock(), createElementBlock("span", {
         key: 0,
         class: normalizeClass(unref(ns).be("button", "inner")),
         style: normalizeStyle(unref(isChecked) ? activeStyle.value : void 0)
@@ -32540,7 +32588,7 @@ const useRadio = (props, emit2) => {
     actualValue
   };
 };
-const _hoisted_1$I = [
+const _hoisted_1$Q = [
   "value",
   "name",
   "disabled",
@@ -32586,7 +32634,7 @@ var radio_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
         onChange: handleChange,
         onClick: _cache[3] || (_cache[3] = withModifiers(() => {
         }, ["stop"]))
-      }, null, 42, _hoisted_1$I), [[vModelRadio, unref(modelValue)]]), createBaseVNode("span", { class: normalizeClass(unref(ns).e("inner")) }, null, 2)], 2), createBaseVNode("span", {
+      }, null, 42, _hoisted_1$Q), [[vModelRadio, unref(modelValue)]]), createBaseVNode("span", { class: normalizeClass(unref(ns).e("inner")) }, null, 2)], 2), createBaseVNode("span", {
         class: normalizeClass(unref(ns).e("label")),
         onKeydown: _cache[4] || (_cache[4] = withModifiers(() => {
         }, ["stop"]))
@@ -32595,7 +32643,7 @@ var radio_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
   }
 });
 var radio_default = radio_vue_vue_type_script_setup_true_lang_default;
-const _hoisted_1$H = [
+const _hoisted_1$P = [
   "value",
   "name",
   "disabled"
@@ -32636,7 +32684,7 @@ var radio_button_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
         onBlur: _cache[2] || (_cache[2] = ($event) => focus.value = false),
         onClick: _cache[3] || (_cache[3] = withModifiers(() => {
         }, ["stop"]))
-      }, null, 42, _hoisted_1$H), [[vModelRadio, unref(modelValue)]]), createBaseVNode("span", {
+      }, null, 42, _hoisted_1$P), [[vModelRadio, unref(modelValue)]]), createBaseVNode("span", {
         class: normalizeClass(unref(ns).be("button", "inner")),
         style: normalizeStyle(unref(modelValue) === unref(actualValue) ? activeStyle.value : {}),
         onKeydown: _cache[4] || (_cache[4] = withModifiers(() => {
@@ -32646,7 +32694,7 @@ var radio_button_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
   }
 });
 var radio_button_default = radio_button_vue_vue_type_script_setup_true_lang_default;
-const _hoisted_1$G = [
+const _hoisted_1$O = [
   "id",
   "aria-label",
   "aria-labelledby"
@@ -32716,7 +32764,7 @@ var radio_group_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ de
         "aria-labelledby": unref(isLabeledByFormItem) ? unref(formItem).labelId : void 0
       }, [renderSlot(_ctx.$slots, "default", {}, () => [(openBlock(true), createElementBlock(Fragment, null, renderList(__props.options, (item, index2) => {
         return openBlock(), createBlock(resolveDynamicComponent(optionComponent.value), mergeProps({ key: index2 }, { ref_for: true }, getOptionProps(item)), null, 16);
-      }), 128))])], 10, _hoisted_1$G);
+      }), 128))])], 10, _hoisted_1$O);
     };
   }
 });
@@ -32989,7 +33037,7 @@ const useSliderDOM = (props, { namespace, maxValue: maxValue2, bar, thumb, curre
     update
   };
 };
-const _hoisted_1$F = [
+const _hoisted_1$N = [
   "aria-label",
   "aria-valuenow",
   "aria-valuetext",
@@ -33073,12 +33121,12 @@ var alpha_slider_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
         tabindex: __props.disabled ? void 0 : 0,
         "aria-disabled": __props.disabled,
         onKeydown: _cache[1] || (_cache[1] = (...args) => unref(handleKeydown) && unref(handleKeydown)(...args))
-      }, null, 46, _hoisted_1$F)], 2);
+      }, null, 46, _hoisted_1$N)], 2);
     };
   }
 });
 var alpha_slider_default = alpha_slider_vue_vue_type_script_setup_true_lang_default;
-const _hoisted_1$E = [
+const _hoisted_1$M = [
   "aria-label",
   "aria-valuenow",
   "aria-valuetext",
@@ -33154,7 +33202,7 @@ var hue_slider_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ def
         tabindex: __props.disabled ? void 0 : 0,
         "aria-disabled": __props.disabled,
         onKeydown: _cache[1] || (_cache[1] = (...args) => unref(handleKeydown) && unref(handleKeydown)(...args))
-      }, null, 46, _hoisted_1$E)], 2);
+      }, null, 46, _hoisted_1$M)], 2);
     };
   }
 });
@@ -33312,7 +33360,7 @@ const usePredefineDOM = (props) => {
     colorSelectorKls
   };
 };
-const _hoisted_1$D = [
+const _hoisted_1$L = [
   "disabled",
   "aria-label",
   "onClick"
@@ -33338,7 +33386,7 @@ var predefine_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defi
           "aria-label": ariaLabel(item.value),
           class: normalizeClass(unref(colorSelectorKls)(item)),
           onClick: ($event) => unref(handleSelect)(index2)
-        }, [createBaseVNode("div", { style: normalizeStyle({ backgroundColor: item.value }) }, null, 4)], 10, _hoisted_1$D);
+        }, [createBaseVNode("div", { style: normalizeStyle({ backgroundColor: item.value }) }, null, 4)], 10, _hoisted_1$L);
       }), 128))], 2)], 2);
     };
   }
@@ -33467,7 +33515,7 @@ const useSvPanelDOM = (props, { cursorTop, cursorLeft, background, handleDrag })
     update
   };
 };
-const _hoisted_1$C = [
+const _hoisted_1$K = [
   "tabindex",
   "aria-disabled",
   "aria-label",
@@ -33521,7 +33569,7 @@ var sv_panel_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defin
         "aria-valuenow": `${unref(saturation)},${unref(brightness)}`,
         "aria-valuetext": ariaValuetext.value,
         onKeydown: _cache[0] || (_cache[0] = (...args) => unref(handleKeydown) && unref(handleKeydown)(...args))
-      }, null, 46, _hoisted_1$C)], 6);
+      }, null, 46, _hoisted_1$K)], 6);
     };
   }
 });
@@ -33750,7 +33798,7 @@ const colorPickerEmits = {
   blur: (evt) => evt instanceof FocusEvent,
   clear: () => true
 };
-const _hoisted_1$B = [
+const _hoisted_1$J = [
   "id",
   "aria-label",
   "aria-labelledby",
@@ -34030,7 +34078,7 @@ var color_picker_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
         }, 8, ["class"]), [[vShow, __props.modelValue || showPanelColor.value]]), withDirectives(createVNode(unref(ElIcon), { class: normalizeClass([unref(ns).be("picker", "empty"), unref(ns).is("icon-close")]) }, {
           default: withCtx(() => [createVNode(unref(close_default))]),
           _: 1
-        }, 8, ["class"]), [[vShow, !__props.modelValue && !showPanelColor.value]])], 6)], 2)], 2)], 16, _hoisted_1$B)]),
+        }, 8, ["class"]), [[vShow, !__props.modelValue && !showPanelColor.value]])], 6)], 2)], 2)], 16, _hoisted_1$J)]),
         _: 1
       }, 8, [
         "visible",
@@ -34512,9 +34560,9 @@ const composeRefs = (...refs) => {
     });
   };
 };
-const _hoisted_1$A = ["aria-level"];
-const _hoisted_2$w = ["aria-label"];
-const _hoisted_3$r = ["id"];
+const _hoisted_1$I = ["aria-level"];
+const _hoisted_2$A = ["aria-label"];
+const _hoisted_3$t = ["id"];
 var dialog_content_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElDialogContent",
   __name: "dialog-content",
@@ -34561,7 +34609,7 @@ var dialog_content_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */
           role: "heading",
           "aria-level": __props.ariaLevel,
           class: normalizeClass(unref(ns).e("title"))
-        }, toDisplayString(__props.title), 11, _hoisted_1$A)]), __props.showClose ? (openBlock(), createElementBlock("button", {
+        }, toDisplayString(__props.title), 11, _hoisted_1$I)]), __props.showClose ? (openBlock(), createElementBlock("button", {
           key: 0,
           "aria-label": unref(t)("el.dialog.close"),
           class: normalizeClass(unref(ns).e("headerbtn")),
@@ -34570,11 +34618,11 @@ var dialog_content_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */
         }, [createVNode(unref(ElIcon), { class: normalizeClass(unref(ns).e("close")) }, {
           default: withCtx(() => [(openBlock(), createBlock(resolveDynamicComponent(__props.closeIcon || unref(Close))))]),
           _: 1
-        }, 8, ["class"])], 10, _hoisted_2$w)) : createCommentVNode("v-if", true)], 2),
+        }, 8, ["class"])], 10, _hoisted_2$A)) : createCommentVNode("v-if", true)], 2),
         createBaseVNode("div", {
           id: unref(bodyId),
           class: normalizeClass([unref(ns).e("body"), __props.bodyClass])
-        }, [renderSlot(_ctx.$slots, "default")], 10, _hoisted_3$r),
+        }, [renderSlot(_ctx.$slots, "default")], 10, _hoisted_3$t),
         _ctx.$slots.footer ? (openBlock(), createElementBlock("footer", {
           key: 0,
           class: normalizeClass([unref(ns).e("footer"), __props.footerClass])
@@ -34584,7 +34632,7 @@ var dialog_content_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */
   }
 });
 var dialog_content_default = dialog_content_vue_vue_type_script_setup_true_lang_default;
-const _hoisted_1$z = [
+const _hoisted_1$H = [
   "aria-label",
   "aria-labelledby",
   "aria-describedby"
@@ -34719,7 +34767,7 @@ var dialog_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineC
             "onFocusAfterReleased",
             "onFocusoutPrevented",
             "onReleaseRequested"
-          ])], 46, _hoisted_1$z)]),
+          ])], 46, _hoisted_1$H)]),
           _: 3
         }, 8, [
           "mask",
@@ -34786,6 +34834,974 @@ var divider_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ define
 });
 var divider_default = divider_vue_vue_type_script_setup_true_lang_default;
 const ElDivider = withInstall(divider_default);
+const dropdownProps = buildProps({
+  /**
+  * @description how to trigger
+  */
+  trigger: {
+    ...useTooltipTriggerProps.trigger,
+    type: definePropType([String, Array])
+  },
+  triggerKeys: {
+    type: definePropType(Array),
+    default: () => [
+      EVENT_CODE.enter,
+      EVENT_CODE.numpadEnter,
+      EVENT_CODE.space,
+      EVENT_CODE.down
+    ]
+  },
+  /**
+  * @description Indicates whether virtual triggering is enabled
+  */
+  virtualTriggering: useTooltipTriggerProps.virtualTriggering,
+  /**
+  * @description Indicates the reference element to which the dropdown is attached
+  */
+  virtualRef: useTooltipTriggerProps.virtualRef,
+  /**
+  * @description Tooltip theme, built-in theme: `dark` / `light`
+  */
+  effect: {
+    ...useTooltipContentProps.effect,
+    default: "light"
+  },
+  /**
+  * @description menu button type, refer to `Button` Component, only works when `split-button` is true
+  */
+  type: { type: definePropType(String) },
+  /**
+  * @description placement of pop menu
+  */
+  placement: {
+    type: definePropType(String),
+    default: "bottom"
+  },
+  /**
+  * @description [popper.js](https://popper.js.org/docs/v2/) parameters
+  */
+  popperOptions: {
+    type: definePropType(Object),
+    default: () => ({})
+  },
+  id: String,
+  /**
+  * @description menu size, also works on the split button
+  */
+  size: {
+    type: String,
+    default: ""
+  },
+  /**
+  * @description whether a button group is displayed
+  */
+  splitButton: Boolean,
+  /**
+  * @description whether to hide menu after clicking menu-item
+  */
+  hideOnClick: {
+    type: Boolean,
+    default: true
+  },
+  loop: {
+    type: Boolean,
+    default: true
+  },
+  /**
+  * @description whether the tooltip content has an arrow
+  */
+  showArrow: {
+    type: Boolean,
+    default: true
+  },
+  /**
+  * @description delay time before show a dropdown (only works when trigger is `hover`)
+  */
+  showTimeout: {
+    type: Number,
+    default: 150
+  },
+  /**
+  * @description delay time before hide a dropdown (only works when trigger is `hover`)
+  */
+  hideTimeout: {
+    type: Number,
+    default: 150
+  },
+  /**
+  * @description [tabindex](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/tabindex) of Dropdown
+  */
+  tabindex: {
+    type: definePropType([Number, String]),
+    default: 0
+  },
+  /**
+  * @description the max height of menu
+  */
+  maxHeight: {
+    type: definePropType([Number, String]),
+    default: ""
+  },
+  /**
+  * @description custom class name for Dropdown's dropdown
+  */
+  popperClass: useTooltipContentProps.popperClass,
+  /**
+  * @description custom style for Dropdown's dropdown
+  */
+  popperStyle: useTooltipContentProps.popperStyle,
+  /**
+  * @description whether to disable
+  */
+  disabled: Boolean,
+  /**
+  * @description the ARIA role attribute for the dropdown menu. Depending on the use case, you may want to change this to 'navigation'
+  */
+  role: {
+    type: String,
+    values: roleTypes,
+    default: "menu"
+  },
+  buttonProps: { type: definePropType(Object) },
+  /**
+  * @description whether the dropdown popup is teleported to the body
+  */
+  teleported: useTooltipContentProps.teleported,
+  /**
+  * @description which element the dropdown CONTENT appends to
+  */
+  appendTo: useTooltipContentProps.appendTo,
+  /**
+  * @description when dropdown inactive and `persistent` is `false` , dropdown menu will be destroyed
+  */
+  persistent: {
+    type: Boolean,
+    default: true
+  }
+});
+const dropdownItemProps = buildProps({
+  /**
+  * @description a command to be dispatched to Dropdown's `command` callback
+  */
+  command: {
+    type: [
+      Object,
+      String,
+      Number
+    ],
+    default: () => ({})
+  },
+  /**
+  * @description whether the item is disabled
+  */
+  disabled: Boolean,
+  /**
+  * @description whether a divider is displayed
+  */
+  divided: Boolean,
+  textValue: String,
+  /**
+  * @description custom icon
+  */
+  icon: { type: iconPropType }
+});
+const dropdownMenuProps = buildProps({ onKeydown: { type: definePropType(Function) } });
+const DROPDOWN_INJECTION_KEY = /* @__PURE__ */ Symbol("elDropdown");
+const DROPDOWN_INSTANCE_INJECTION_KEY = "elDropdown";
+var collection_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({ inheritAttrs: false });
+function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
+  return renderSlot(_ctx.$slots, "default");
+}
+var collection_default = /* @__PURE__ */ _plugin_vue_export_helper_default(collection_vue_vue_type_script_lang_default, [["render", _sfc_render$a]]);
+var collection_item_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
+  name: "ElCollectionItem",
+  inheritAttrs: false
+});
+function _sfc_render$9(_ctx, _cache, $props, $setup, $data, $options) {
+  return renderSlot(_ctx.$slots, "default");
+}
+var collection_item_default = /* @__PURE__ */ _plugin_vue_export_helper_default(collection_item_vue_vue_type_script_lang_default, [["render", _sfc_render$9]]);
+const COLLECTION_ITEM_SIGN = `data-el-collection-item`;
+const createCollectionWithScope = (name) => {
+  const COLLECTION_NAME = `El${name}Collection`;
+  const COLLECTION_ITEM_NAME = `${COLLECTION_NAME}Item`;
+  const COLLECTION_INJECTION_KEY2 = Symbol(COLLECTION_NAME);
+  const COLLECTION_ITEM_INJECTION_KEY2 = Symbol(COLLECTION_ITEM_NAME);
+  return {
+    COLLECTION_INJECTION_KEY: COLLECTION_INJECTION_KEY2,
+    COLLECTION_ITEM_INJECTION_KEY: COLLECTION_ITEM_INJECTION_KEY2,
+    ElCollection: Object.assign({}, collection_default, {
+      name: COLLECTION_NAME,
+      setup() {
+        const collectionRef = /* @__PURE__ */ ref();
+        const itemMap = /* @__PURE__ */ new Map();
+        const getItems = (() => {
+          const collectionEl = unref(collectionRef);
+          if (!collectionEl) return [];
+          const orderedNodes = Array.from(collectionEl.querySelectorAll(`[${COLLECTION_ITEM_SIGN}]`));
+          return [...itemMap.values()].sort((a2, b2) => orderedNodes.indexOf(a2.ref) - orderedNodes.indexOf(b2.ref));
+        });
+        provide(COLLECTION_INJECTION_KEY2, {
+          itemMap,
+          getItems,
+          collectionRef
+        });
+      }
+    }),
+    ElCollectionItem: Object.assign({}, collection_item_default, {
+      name: COLLECTION_ITEM_NAME,
+      setup(_2, { attrs }) {
+        const collectionItemRef = /* @__PURE__ */ ref();
+        const collectionInjection = inject(COLLECTION_INJECTION_KEY2, void 0);
+        provide(COLLECTION_ITEM_INJECTION_KEY2, { collectionItemRef });
+        onMounted(() => {
+          const collectionItemEl = unref(collectionItemRef);
+          if (collectionItemEl) collectionInjection.itemMap.set(collectionItemEl, {
+            ref: collectionItemEl,
+            ...attrs
+          });
+        });
+        onBeforeUnmount(() => {
+          const collectionItemEl = unref(collectionItemRef);
+          collectionInjection.itemMap.delete(collectionItemEl);
+        });
+      }
+    })
+  };
+};
+const rovingFocusGroupProps = buildProps({
+  style: {
+    type: definePropType([
+      String,
+      Array,
+      Object,
+      Boolean
+    ]),
+    default: void 0
+  },
+  currentTabId: { type: definePropType(String) },
+  defaultCurrentTabId: String,
+  loop: Boolean,
+  dir: {
+    type: String,
+    values: ["ltr", "rtl"],
+    default: "ltr"
+  },
+  orientation: { type: definePropType(String) },
+  onBlur: Function,
+  onFocus: Function,
+  onMousedown: Function
+});
+const { ElCollection, ElCollectionItem, COLLECTION_INJECTION_KEY, COLLECTION_ITEM_INJECTION_KEY } = createCollectionWithScope("RovingFocusGroup");
+const ROVING_FOCUS_GROUP_INJECTION_KEY = /* @__PURE__ */ Symbol("elRovingFocusGroup");
+const ROVING_FOCUS_GROUP_ITEM_INJECTION_KEY = /* @__PURE__ */ Symbol("elRovingFocusGroupItem");
+const MAP_KEY_TO_FOCUS_INTENT = {
+  ArrowLeft: "prev",
+  ArrowUp: "prev",
+  ArrowRight: "next",
+  ArrowDown: "next",
+  PageUp: "first",
+  Home: "first",
+  PageDown: "last",
+  End: "last"
+};
+const getDirectionAwareKey = (key, dir) => {
+  return key;
+};
+const getFocusIntent = (event, orientation, dir) => {
+  const code = getEventCode(event);
+  const key = getDirectionAwareKey(code);
+  return MAP_KEY_TO_FOCUS_INTENT[key];
+};
+const reorderArray = (array4, atIdx) => {
+  return array4.map((_2, idx) => array4[(idx + atIdx) % array4.length]);
+};
+const focusFirst = (elements) => {
+  const { activeElement: prevActive } = document;
+  for (const element of elements) {
+    if (element === prevActive) return;
+    element.focus();
+    if (prevActive !== document.activeElement) return;
+  }
+};
+const CURRENT_TAB_ID_CHANGE_EVT = "currentTabIdChange";
+const ENTRY_FOCUS_EVT = "rovingFocusGroup.entryFocus";
+const EVT_OPTS = {
+  bubbles: false,
+  cancelable: true
+};
+var roving_focus_group_impl_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
+  name: "ElRovingFocusGroupImpl",
+  inheritAttrs: false,
+  props: rovingFocusGroupProps,
+  emits: [CURRENT_TAB_ID_CHANGE_EVT, "entryFocus"],
+  setup(props, { emit: emit2 }) {
+    const currentTabbedId = /* @__PURE__ */ ref((props.currentTabId || props.defaultCurrentTabId) ?? null);
+    const isBackingOut = /* @__PURE__ */ ref(false);
+    const isClickFocus = /* @__PURE__ */ ref(false);
+    const rovingFocusGroupRef = /* @__PURE__ */ ref();
+    const { getItems } = inject(COLLECTION_INJECTION_KEY, void 0);
+    const rovingFocusGroupRootStyle = computed(() => {
+      return [{ outline: "none" }, props.style];
+    });
+    const onItemFocus = (tabbedId) => {
+      emit2(CURRENT_TAB_ID_CHANGE_EVT, tabbedId);
+    };
+    const onItemShiftTab = () => {
+      isBackingOut.value = true;
+    };
+    const onMousedown = composeEventHandlers((e) => {
+      props.onMousedown?.(e);
+    }, () => {
+      isClickFocus.value = true;
+    });
+    const onFocus = composeEventHandlers((e) => {
+      props.onFocus?.(e);
+    }, (e) => {
+      const isKeyboardFocus = !unref(isClickFocus);
+      const { target, currentTarget } = e;
+      if (target === currentTarget && isKeyboardFocus && !unref(isBackingOut)) {
+        const entryFocusEvt = new Event(ENTRY_FOCUS_EVT, EVT_OPTS);
+        currentTarget?.dispatchEvent(entryFocusEvt);
+        if (!entryFocusEvt.defaultPrevented) {
+          const items = getItems().filter((item) => item.focusable);
+          const candidateNodes = [
+            items.find((item) => item.active),
+            items.find((item) => item.id === unref(currentTabbedId)),
+            ...items
+          ].filter(Boolean).map((item) => item.ref);
+          focusFirst(candidateNodes);
+        }
+      }
+      isClickFocus.value = false;
+    });
+    const onBlur = composeEventHandlers((e) => {
+      props.onBlur?.(e);
+    }, () => {
+      isBackingOut.value = false;
+    });
+    const handleEntryFocus = (...args) => {
+      emit2("entryFocus", ...args);
+    };
+    const onKeydown = (e) => {
+      const focusIntent = getFocusIntent(e);
+      if (focusIntent) {
+        e.preventDefault();
+        let elements = getItems().filter((item) => item.focusable).map((item) => item.ref);
+        switch (focusIntent) {
+          case "last":
+            elements.reverse();
+            break;
+          case "prev":
+          case "next": {
+            if (focusIntent === "prev") elements.reverse();
+            const currentIdx = elements.indexOf(e.currentTarget);
+            elements = props.loop ? reorderArray(elements, currentIdx + 1) : elements.slice(currentIdx + 1);
+            break;
+          }
+        }
+        nextTick(() => {
+          focusFirst(elements);
+        });
+      }
+    };
+    provide(ROVING_FOCUS_GROUP_INJECTION_KEY, {
+      currentTabbedId: /* @__PURE__ */ readonly(currentTabbedId),
+      loop: /* @__PURE__ */ toRef(props, "loop"),
+      tabIndex: computed(() => {
+        return unref(isBackingOut) ? -1 : 0;
+      }),
+      rovingFocusGroupRef,
+      rovingFocusGroupRootStyle,
+      orientation: /* @__PURE__ */ toRef(props, "orientation"),
+      dir: /* @__PURE__ */ toRef(props, "dir"),
+      onItemFocus,
+      onItemShiftTab,
+      onBlur,
+      onFocus,
+      onMousedown,
+      onKeydown
+    });
+    watch(() => props.currentTabId, (val) => {
+      currentTabbedId.value = val ?? null;
+    });
+    useEventListener(rovingFocusGroupRef, ENTRY_FOCUS_EVT, handleEntryFocus);
+  }
+});
+function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
+  return renderSlot(_ctx.$slots, "default");
+}
+var roving_focus_group_impl_default = /* @__PURE__ */ _plugin_vue_export_helper_default(roving_focus_group_impl_vue_vue_type_script_lang_default, [["render", _sfc_render$8]]);
+var roving_focus_group_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
+  name: "ElRovingFocusGroup",
+  components: {
+    ElFocusGroupCollection: ElCollection,
+    ElRovingFocusGroupImpl: roving_focus_group_impl_default
+  }
+});
+function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_el_roving_focus_group_impl = resolveComponent("el-roving-focus-group-impl");
+  const _component_el_focus_group_collection = resolveComponent("el-focus-group-collection");
+  return openBlock(), createBlock(_component_el_focus_group_collection, null, {
+    default: withCtx(() => [createVNode(_component_el_roving_focus_group_impl, normalizeProps$1(guardReactiveProps(_ctx.$attrs)), {
+      default: withCtx(() => [renderSlot(_ctx.$slots, "default")]),
+      _: 3
+    }, 16)]),
+    _: 3
+  });
+}
+var roving_focus_group_default = /* @__PURE__ */ _plugin_vue_export_helper_default(roving_focus_group_vue_vue_type_script_lang_default, [["render", _sfc_render$7]]);
+var roving_focus_item_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
+  components: { ElRovingFocusCollectionItem: ElCollectionItem },
+  props: {
+    focusable: {
+      type: Boolean,
+      default: true
+    },
+    active: Boolean
+  },
+  emits: [
+    "mousedown",
+    "focus",
+    "keydown"
+  ],
+  setup(props, { emit: emit2 }) {
+    const { currentTabbedId, onItemFocus, onItemShiftTab, onKeydown } = inject(ROVING_FOCUS_GROUP_INJECTION_KEY, void 0);
+    const id = useId();
+    const rovingFocusGroupItemRef = /* @__PURE__ */ ref();
+    const handleMousedown = composeEventHandlers((e) => {
+      emit2("mousedown", e);
+    }, (e) => {
+      if (!props.focusable) e.preventDefault();
+      else onItemFocus(unref(id));
+    });
+    const handleFocus = composeEventHandlers((e) => {
+      emit2("focus", e);
+    }, () => {
+      onItemFocus(unref(id));
+    });
+    const handleKeydown = composeEventHandlers((e) => {
+      emit2("keydown", e);
+    }, (e) => {
+      const { shiftKey, target, currentTarget } = e;
+      if (getEventCode(e) === EVENT_CODE.tab && shiftKey) {
+        onItemShiftTab();
+        return;
+      }
+      if (target !== currentTarget) return;
+      onKeydown(e);
+    });
+    const isCurrentTab = computed(() => currentTabbedId.value === unref(id));
+    provide(ROVING_FOCUS_GROUP_ITEM_INJECTION_KEY, {
+      rovingFocusGroupItemRef,
+      tabIndex: computed(() => unref(isCurrentTab) ? 0 : -1),
+      handleMousedown,
+      handleFocus,
+      handleKeydown
+    });
+    return {
+      id,
+      handleKeydown,
+      handleFocus,
+      handleMousedown
+    };
+  }
+});
+function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_el_roving_focus_collection_item = resolveComponent("el-roving-focus-collection-item");
+  return openBlock(), createBlock(_component_el_roving_focus_collection_item, {
+    id: _ctx.id,
+    focusable: _ctx.focusable,
+    active: _ctx.active
+  }, {
+    default: withCtx(() => [renderSlot(_ctx.$slots, "default")]),
+    _: 3
+  }, 8, [
+    "id",
+    "focusable",
+    "active"
+  ]);
+}
+var roving_focus_item_default = /* @__PURE__ */ _plugin_vue_export_helper_default(roving_focus_item_vue_vue_type_script_lang_default, [["render", _sfc_render$6]]);
+var roving_focus_group_default$1 = roving_focus_group_default;
+const { ButtonGroup: ElButtonGroup } = ElButton;
+var dropdown_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
+  name: "ElDropdown",
+  components: {
+    ElButton,
+    ElButtonGroup,
+    ElScrollbar,
+    ElTooltip,
+    ElRovingFocusGroup: roving_focus_group_default$1,
+    ElOnlyChild: OnlyChild,
+    ElIcon,
+    ArrowDown: arrow_down_default
+  },
+  props: dropdownProps,
+  emits: [
+    "visible-change",
+    "click",
+    "command"
+  ],
+  setup(props, { emit: emit2 }) {
+    const _instance = getCurrentInstance();
+    const ns = useNamespace("dropdown");
+    const { t } = useLocale();
+    const triggeringElementRef = /* @__PURE__ */ ref();
+    const referenceElementRef = /* @__PURE__ */ ref();
+    const popperRef = /* @__PURE__ */ ref();
+    const contentRef = /* @__PURE__ */ ref();
+    const scrollbar = /* @__PURE__ */ ref(null);
+    const currentTabId = /* @__PURE__ */ ref(null);
+    const isUsingKeyboard = /* @__PURE__ */ ref(false);
+    const wrapStyle = computed(() => ({ maxHeight: addUnit(props.maxHeight) }));
+    const dropdownTriggerKls = computed(() => [ns.m(dropdownSize.value)]);
+    const trigger2 = computed(() => castArray$1(props.trigger));
+    const defaultTriggerId = useId().value;
+    const triggerId = computed(() => props.id || defaultTriggerId);
+    function handleClick() {
+      popperRef.value?.onClose(void 0, 0);
+    }
+    function handleClose() {
+      popperRef.value?.onClose();
+    }
+    function handleOpen() {
+      popperRef.value?.onOpen();
+    }
+    const dropdownSize = useFormSize();
+    function commandHandler(...args) {
+      emit2("command", ...args);
+    }
+    function onItemEnter() {
+    }
+    function onItemLeave() {
+      const contentEl = unref(contentRef);
+      trigger2.value.includes("hover") && contentEl?.focus({ preventScroll: true });
+      currentTabId.value = null;
+    }
+    function handleCurrentTabIdChange(id) {
+      currentTabId.value = id;
+    }
+    function handleBeforeShowTooltip() {
+      emit2("visible-change", true);
+    }
+    function handleShowTooltip(event) {
+      isUsingKeyboard.value = event?.type === "keydown";
+      contentRef.value?.focus();
+    }
+    function handleBeforeHideTooltip() {
+      emit2("visible-change", false);
+    }
+    provide(DROPDOWN_INJECTION_KEY, {
+      contentRef,
+      role: computed(() => props.role),
+      triggerId,
+      isUsingKeyboard,
+      onItemEnter,
+      onItemLeave,
+      handleClose
+    });
+    provide(DROPDOWN_INSTANCE_INJECTION_KEY, {
+      instance: _instance,
+      dropdownSize,
+      handleClick,
+      commandHandler,
+      trigger: /* @__PURE__ */ toRef(props, "trigger"),
+      hideOnClick: /* @__PURE__ */ toRef(props, "hideOnClick")
+    });
+    const handlerMainButtonClick = (event) => {
+      emit2("click", event);
+    };
+    return {
+      t,
+      ns,
+      scrollbar,
+      wrapStyle,
+      dropdownTriggerKls,
+      dropdownSize,
+      triggerId,
+      currentTabId,
+      handleCurrentTabIdChange,
+      handlerMainButtonClick,
+      handleClose,
+      handleOpen,
+      handleBeforeShowTooltip,
+      handleShowTooltip,
+      handleBeforeHideTooltip,
+      popperRef,
+      contentRef,
+      triggeringElementRef,
+      referenceElementRef
+    };
+  }
+});
+function _sfc_render$5(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_el_roving_focus_group = resolveComponent("el-roving-focus-group");
+  const _component_el_scrollbar = resolveComponent("el-scrollbar");
+  const _component_el_only_child = resolveComponent("el-only-child");
+  const _component_el_tooltip = resolveComponent("el-tooltip");
+  const _component_el_button = resolveComponent("el-button");
+  const _component_arrow_down = resolveComponent("arrow-down");
+  const _component_el_icon = resolveComponent("el-icon");
+  const _component_el_button_group = resolveComponent("el-button-group");
+  return openBlock(), createElementBlock("div", { class: normalizeClass([_ctx.ns.b(), _ctx.ns.is("disabled", _ctx.disabled)]) }, [createVNode(_component_el_tooltip, {
+    ref: "popperRef",
+    role: _ctx.role,
+    effect: _ctx.effect,
+    "fallback-placements": ["bottom", "top"],
+    "popper-options": _ctx.popperOptions,
+    "gpu-acceleration": false,
+    placement: _ctx.placement,
+    "popper-class": [_ctx.ns.e("popper"), _ctx.popperClass],
+    "popper-style": _ctx.popperStyle,
+    trigger: _ctx.trigger,
+    "trigger-keys": _ctx.triggerKeys,
+    "trigger-target-el": _ctx.contentRef,
+    "show-arrow": _ctx.showArrow,
+    "show-after": _ctx.trigger === "hover" ? _ctx.showTimeout : 0,
+    "hide-after": _ctx.trigger === "hover" ? _ctx.hideTimeout : 0,
+    "virtual-ref": _ctx.virtualRef ?? _ctx.triggeringElementRef,
+    "virtual-triggering": _ctx.virtualTriggering || _ctx.splitButton,
+    disabled: _ctx.disabled,
+    transition: `${_ctx.ns.namespace.value}-zoom-in-top`,
+    teleported: _ctx.teleported,
+    "append-to": _ctx.appendTo,
+    pure: "",
+    "focus-on-target": "",
+    persistent: _ctx.persistent,
+    onBeforeShow: _ctx.handleBeforeShowTooltip,
+    onShow: _ctx.handleShowTooltip,
+    onBeforeHide: _ctx.handleBeforeHideTooltip
+  }, createSlots({
+    content: withCtx(() => [createVNode(_component_el_scrollbar, {
+      ref: "scrollbar",
+      "wrap-style": _ctx.wrapStyle,
+      tag: "div",
+      "view-class": _ctx.ns.e("list")
+    }, {
+      default: withCtx(() => [createVNode(_component_el_roving_focus_group, {
+        loop: _ctx.loop,
+        "current-tab-id": _ctx.currentTabId,
+        orientation: "horizontal",
+        onCurrentTabIdChange: _ctx.handleCurrentTabIdChange
+      }, {
+        default: withCtx(() => [renderSlot(_ctx.$slots, "dropdown")]),
+        _: 3
+      }, 8, [
+        "loop",
+        "current-tab-id",
+        "onCurrentTabIdChange"
+      ])]),
+      _: 3
+    }, 8, ["wrap-style", "view-class"])]),
+    _: 2
+  }, [!_ctx.splitButton ? {
+    name: "default",
+    fn: withCtx(() => [createVNode(_component_el_only_child, {
+      id: _ctx.triggerId,
+      ref: "triggeringElementRef",
+      role: "button",
+      tabindex: _ctx.tabindex
+    }, {
+      default: withCtx(() => [renderSlot(_ctx.$slots, "default")]),
+      _: 3
+    }, 8, ["id", "tabindex"])]),
+    key: "0"
+  } : void 0]), 1032, [
+    "role",
+    "effect",
+    "popper-options",
+    "placement",
+    "popper-class",
+    "popper-style",
+    "trigger",
+    "trigger-keys",
+    "trigger-target-el",
+    "show-arrow",
+    "show-after",
+    "hide-after",
+    "virtual-ref",
+    "virtual-triggering",
+    "disabled",
+    "transition",
+    "teleported",
+    "append-to",
+    "persistent",
+    "onBeforeShow",
+    "onShow",
+    "onBeforeHide"
+  ]), _ctx.splitButton ? (openBlock(), createBlock(_component_el_button_group, { key: 0 }, {
+    default: withCtx(() => [createVNode(_component_el_button, mergeProps({ ref: "referenceElementRef" }, _ctx.buttonProps, {
+      size: _ctx.dropdownSize,
+      type: _ctx.type,
+      disabled: _ctx.disabled,
+      tabindex: _ctx.tabindex,
+      onClick: _ctx.handlerMainButtonClick
+    }), {
+      default: withCtx(() => [renderSlot(_ctx.$slots, "default")]),
+      _: 3
+    }, 16, [
+      "size",
+      "type",
+      "disabled",
+      "tabindex",
+      "onClick"
+    ]), createVNode(_component_el_button, mergeProps({
+      id: _ctx.triggerId,
+      ref: "triggeringElementRef"
+    }, _ctx.buttonProps, {
+      role: "button",
+      size: _ctx.dropdownSize,
+      type: _ctx.type,
+      class: _ctx.ns.e("caret-button"),
+      disabled: _ctx.disabled,
+      tabindex: _ctx.tabindex,
+      "aria-label": _ctx.t("el.dropdown.toggleDropdown")
+    }), {
+      default: withCtx(() => [createVNode(_component_el_icon, { class: normalizeClass(_ctx.ns.e("icon")) }, {
+        default: withCtx(() => [createVNode(_component_arrow_down)]),
+        _: 1
+      }, 8, ["class"])]),
+      _: 1
+    }, 16, [
+      "id",
+      "size",
+      "type",
+      "class",
+      "disabled",
+      "tabindex",
+      "aria-label"
+    ])]),
+    _: 3
+  })) : createCommentVNode("v-if", true)], 2);
+}
+var dropdown_default = /* @__PURE__ */ _plugin_vue_export_helper_default(dropdown_vue_vue_type_script_lang_default, [["render", _sfc_render$5]]);
+var dropdown_item_impl_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
+  name: "DropdownItemImpl",
+  components: { ElIcon },
+  props: dropdownItemProps,
+  emits: [
+    "pointermove",
+    "pointerleave",
+    "click",
+    "clickimpl"
+  ],
+  setup(_2, { emit: emit2 }) {
+    const ns = useNamespace("dropdown");
+    const { role: menuRole } = inject(DROPDOWN_INJECTION_KEY, void 0);
+    const { collectionItemRef: rovingFocusCollectionItemRef } = inject(COLLECTION_ITEM_INJECTION_KEY, void 0);
+    const { rovingFocusGroupItemRef, tabIndex, handleFocus, handleKeydown: handleItemKeydown, handleMousedown } = inject(ROVING_FOCUS_GROUP_ITEM_INJECTION_KEY, void 0);
+    const itemRef = composeRefs(rovingFocusCollectionItemRef, rovingFocusGroupItemRef);
+    const role = computed(() => {
+      if (menuRole.value === "menu") return "menuitem";
+      else if (menuRole.value === "navigation") return "link";
+      return "button";
+    });
+    const handleKeydown = composeEventHandlers((e) => {
+      const code = getEventCode(e);
+      if ([
+        EVENT_CODE.enter,
+        EVENT_CODE.numpadEnter,
+        EVENT_CODE.space
+      ].includes(code)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        emit2("clickimpl", e);
+        return true;
+      }
+    }, handleItemKeydown);
+    return {
+      ns,
+      itemRef,
+      dataset: { [COLLECTION_ITEM_SIGN]: "" },
+      role,
+      tabIndex,
+      handleFocus,
+      handleKeydown,
+      handleMousedown
+    };
+  }
+});
+const _hoisted_1$G = [
+  "aria-disabled",
+  "tabindex",
+  "role"
+];
+function _sfc_render$4(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_el_icon = resolveComponent("el-icon");
+  return openBlock(), createElementBlock(Fragment, null, [_ctx.divided ? (openBlock(), createElementBlock("li", {
+    key: 0,
+    role: "separator",
+    class: normalizeClass(_ctx.ns.bem("menu", "item", "divided"))
+  }, null, 2)) : createCommentVNode("v-if", true), createBaseVNode("li", mergeProps({ ref: _ctx.itemRef }, {
+    ..._ctx.dataset,
+    ..._ctx.$attrs
+  }, {
+    "aria-disabled": _ctx.disabled,
+    class: [_ctx.ns.be("menu", "item"), _ctx.ns.is("disabled", _ctx.disabled)],
+    tabindex: _ctx.tabIndex,
+    role: _ctx.role,
+    onClick: _cache[0] || (_cache[0] = (e) => _ctx.$emit("clickimpl", e)),
+    onFocus: _cache[1] || (_cache[1] = (...args) => _ctx.handleFocus && _ctx.handleFocus(...args)),
+    onKeydown: _cache[2] || (_cache[2] = withModifiers((...args) => _ctx.handleKeydown && _ctx.handleKeydown(...args), ["self"])),
+    onMousedown: _cache[3] || (_cache[3] = (...args) => _ctx.handleMousedown && _ctx.handleMousedown(...args)),
+    onPointermove: _cache[4] || (_cache[4] = (e) => _ctx.$emit("pointermove", e)),
+    onPointerleave: _cache[5] || (_cache[5] = (e) => _ctx.$emit("pointerleave", e))
+  }), [_ctx.icon || _ctx.$slots.icon ? (openBlock(), createBlock(_component_el_icon, { key: 0 }, {
+    default: withCtx(() => [renderSlot(_ctx.$slots, "icon", {}, () => [(openBlock(), createBlock(resolveDynamicComponent(_ctx.icon)))])]),
+    _: 3
+  })) : createCommentVNode("v-if", true), renderSlot(_ctx.$slots, "default")], 16, _hoisted_1$G)], 64);
+}
+var dropdown_item_impl_default = /* @__PURE__ */ _plugin_vue_export_helper_default(dropdown_item_impl_vue_vue_type_script_lang_default, [["render", _sfc_render$4]]);
+const useDropdown = () => {
+  const elDropdown = inject(DROPDOWN_INSTANCE_INJECTION_KEY, {});
+  return {
+    elDropdown,
+    _elDropdownSize: computed(() => elDropdown?.dropdownSize)
+  };
+};
+var dropdown_item_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
+  name: "ElDropdownItem",
+  components: {
+    ElRovingFocusItem: roving_focus_item_default,
+    ElDropdownItemImpl: dropdown_item_impl_default
+  },
+  inheritAttrs: false,
+  props: dropdownItemProps,
+  emits: [
+    "pointermove",
+    "pointerleave",
+    "click"
+  ],
+  setup(props, { emit: emit2, attrs }) {
+    const { elDropdown } = useDropdown();
+    const _instance = getCurrentInstance();
+    const { onItemEnter, onItemLeave } = inject(DROPDOWN_INJECTION_KEY, void 0);
+    const handlePointerMove = composeEventHandlers((e) => {
+      emit2("pointermove", e);
+      return e.defaultPrevented;
+    }, whenMouse((e) => {
+      if (props.disabled) {
+        onItemLeave(e);
+        return;
+      }
+      const target = e.currentTarget;
+      if (target === document.activeElement || target.contains(document.activeElement)) return;
+      onItemEnter(e);
+      if (!e.defaultPrevented) target?.focus({ preventScroll: true });
+    }));
+    const handlePointerLeave = composeEventHandlers((e) => {
+      emit2("pointerleave", e);
+      return e.defaultPrevented;
+    }, whenMouse(onItemLeave));
+    return {
+      handleClick: composeEventHandlers((e) => {
+        if (props.disabled) return;
+        emit2("click", e);
+        return e.type !== "keydown" && e.defaultPrevented;
+      }, (e) => {
+        if (props.disabled) {
+          e.stopImmediatePropagation();
+          return;
+        }
+        if (elDropdown?.hideOnClick?.value) elDropdown.handleClick?.();
+        elDropdown.commandHandler?.(props.command, _instance, e);
+      }),
+      handlePointerMove,
+      handlePointerLeave,
+      propsAndAttrs: computed(() => ({
+        ...props,
+        ...attrs
+      }))
+    };
+  }
+});
+function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_el_dropdown_item_impl = resolveComponent("el-dropdown-item-impl");
+  const _component_el_roving_focus_item = resolveComponent("el-roving-focus-item");
+  return openBlock(), createBlock(_component_el_roving_focus_item, { focusable: !_ctx.disabled }, {
+    default: withCtx(() => [createVNode(_component_el_dropdown_item_impl, mergeProps(_ctx.propsAndAttrs, {
+      onPointerleave: _ctx.handlePointerLeave,
+      onPointermove: _ctx.handlePointerMove,
+      onClickimpl: _ctx.handleClick
+    }), createSlots({
+      default: withCtx(() => [renderSlot(_ctx.$slots, "default")]),
+      _: 2
+    }, [_ctx.$slots.icon ? {
+      name: "icon",
+      fn: withCtx(() => [renderSlot(_ctx.$slots, "icon")]),
+      key: "0"
+    } : void 0]), 1040, [
+      "onPointerleave",
+      "onPointermove",
+      "onClickimpl"
+    ])]),
+    _: 3
+  }, 8, ["focusable"]);
+}
+var dropdown_item_default = /* @__PURE__ */ _plugin_vue_export_helper_default(dropdown_item_vue_vue_type_script_lang_default, [["render", _sfc_render$3]]);
+var dropdown_menu_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
+  name: "ElDropdownMenu",
+  props: dropdownMenuProps,
+  setup(props) {
+    const ns = useNamespace("dropdown");
+    const { _elDropdownSize } = useDropdown();
+    const size = _elDropdownSize.value;
+    const { contentRef, role, triggerId, isUsingKeyboard, handleClose } = inject(DROPDOWN_INJECTION_KEY, void 0);
+    const { rovingFocusGroupRef, rovingFocusGroupRootStyle, onBlur, onFocus, onKeydown, onMousedown } = inject(ROVING_FOCUS_GROUP_INJECTION_KEY, void 0);
+    const { collectionRef: rovingFocusGroupCollectionRef } = inject(COLLECTION_INJECTION_KEY, void 0);
+    const dropdownKls = computed(() => {
+      return [ns.b("menu"), ns.bm("menu", size?.value)];
+    });
+    const dropdownListWrapperRef = composeRefs(contentRef, rovingFocusGroupRef, rovingFocusGroupCollectionRef);
+    const handleKeydown = composeEventHandlers((e) => {
+      props.onKeydown?.(e);
+    }, (e) => {
+      const { currentTarget, target } = e;
+      const code = getEventCode(e);
+      if (currentTarget.contains(target)) ;
+      if (EVENT_CODE.tab === code) return handleClose();
+      onKeydown(e);
+    });
+    function handleFocus(e) {
+      isUsingKeyboard.value && onFocus(e);
+    }
+    return {
+      size,
+      rovingFocusGroupRootStyle,
+      dropdownKls,
+      role,
+      triggerId,
+      dropdownListWrapperRef,
+      handleKeydown,
+      onBlur,
+      handleFocus,
+      onMousedown
+    };
+  }
+});
+const _hoisted_1$F = ["role", "aria-labelledby"];
+function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("ul", {
+    ref: _ctx.dropdownListWrapperRef,
+    class: normalizeClass(_ctx.dropdownKls),
+    style: normalizeStyle(_ctx.rovingFocusGroupRootStyle),
+    tabindex: -1,
+    role: _ctx.role,
+    "aria-labelledby": _ctx.triggerId,
+    onFocusin: _cache[0] || (_cache[0] = (...args) => _ctx.handleFocus && _ctx.handleFocus(...args)),
+    onFocusout: _cache[1] || (_cache[1] = (...args) => _ctx.onBlur && _ctx.onBlur(...args)),
+    onKeydown: _cache[2] || (_cache[2] = withModifiers((...args) => _ctx.handleKeydown && _ctx.handleKeydown(...args), ["self"])),
+    onMousedown: _cache[3] || (_cache[3] = withModifiers((...args) => _ctx.onMousedown && _ctx.onMousedown(...args), ["self"]))
+  }, [renderSlot(_ctx.$slots, "default")], 46, _hoisted_1$F);
+}
+var dropdown_menu_default = /* @__PURE__ */ _plugin_vue_export_helper_default(dropdown_menu_vue_vue_type_script_lang_default, [["render", _sfc_render$2]]);
+const ElDropdown = withInstall(dropdown_default, {
+  DropdownItem: dropdown_item_default,
+  DropdownMenu: dropdown_menu_default
+});
+const ElDropdownItem = withNoopInstall(dropdown_item_default);
+const ElDropdownMenu = withNoopInstall(dropdown_menu_default);
 const inputNumberProps = buildProps({
   /**
   * @description same as `id` in native input
@@ -34929,8 +35945,8 @@ const inputNumberEmits = {
   [INPUT_EVENT]: (val) => isNumber(val) || isNil(val),
   [UPDATE_MODEL_EVENT]: (val) => isNumber(val) || isNil(val)
 };
-const _hoisted_1$y = ["aria-label"];
-const _hoisted_2$v = ["aria-label"];
+const _hoisted_1$E = ["aria-label"];
+const _hoisted_2$z = ["aria-label"];
 var input_number_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElInputNumber",
   __name: "input-number",
@@ -35166,7 +36182,7 @@ var input_number_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
         }, [renderSlot(_ctx.$slots, "decrease-icon", {}, () => [createVNode(unref(ElIcon), null, {
           default: withCtx(() => [controlsAtRight.value ? (openBlock(), createBlock(unref(arrow_down_default), { key: 0 })) : (openBlock(), createBlock(unref(minus_default), { key: 1 }))]),
           _: 1
-        })])], 42, _hoisted_1$y)), [[unref(vRepeatClick), decrease]]) : createCommentVNode("v-if", true),
+        })])], 42, _hoisted_1$E)), [[unref(vRepeatClick), decrease]]) : createCommentVNode("v-if", true),
         __props.controls ? withDirectives((openBlock(), createElementBlock("span", {
           key: 1,
           role: "button",
@@ -35176,7 +36192,7 @@ var input_number_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
         }, [renderSlot(_ctx.$slots, "increase-icon", {}, () => [createVNode(unref(ElIcon), null, {
           default: withCtx(() => [controlsAtRight.value ? (openBlock(), createBlock(unref(arrow_up_default), { key: 0 })) : (openBlock(), createBlock(unref(plus_default), { key: 1 }))]),
           _: 1
-        })])], 42, _hoisted_2$v)), [[unref(vRepeatClick), increase]]) : createCommentVNode("v-if", true),
+        })])], 42, _hoisted_2$z)), [[unref(vRepeatClick), increase]]) : createCommentVNode("v-if", true),
         createVNode(unref(ElInput), {
           id: __props.id,
           ref_key: "input",
@@ -35234,6 +36250,798 @@ var input_number_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ d
 });
 var input_number_default = input_number_vue_vue_type_script_setup_true_lang_default;
 const ElInputNumber = withInstall(input_number_default);
+const elPaginationKey = /* @__PURE__ */ Symbol("elPaginationKey");
+const paginationPrevProps = buildProps({
+  disabled: Boolean,
+  currentPage: {
+    type: Number,
+    default: 1
+  },
+  prevText: { type: String },
+  prevIcon: { type: iconPropType }
+});
+const paginationPrevEmits = { click: (evt) => evt instanceof MouseEvent };
+const _hoisted_1$D = [
+  "disabled",
+  "aria-label",
+  "aria-disabled"
+];
+const _hoisted_2$y = { key: 0 };
+var prev_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
+  name: "ElPaginationPrev",
+  __name: "prev",
+  props: paginationPrevProps,
+  emits: paginationPrevEmits,
+  setup(__props) {
+    const props = __props;
+    const { t } = useLocale();
+    const internalDisabled = computed(() => props.disabled || props.currentPage <= 1);
+    return (_ctx, _cache) => {
+      return openBlock(), createElementBlock("button", {
+        type: "button",
+        class: "btn-prev",
+        disabled: internalDisabled.value,
+        "aria-label": _ctx.prevText || unref(t)("el.pagination.prev"),
+        "aria-disabled": internalDisabled.value,
+        onClick: _cache[0] || (_cache[0] = ($event) => _ctx.$emit("click", $event))
+      }, [_ctx.prevText ? (openBlock(), createElementBlock("span", _hoisted_2$y, toDisplayString(_ctx.prevText), 1)) : (openBlock(), createBlock(unref(ElIcon), { key: 1 }, {
+        default: withCtx(() => [(openBlock(), createBlock(resolveDynamicComponent(_ctx.prevIcon)))]),
+        _: 1
+      }))], 8, _hoisted_1$D);
+    };
+  }
+});
+var prev_default = prev_vue_vue_type_script_setup_true_lang_default;
+const paginationNextProps = buildProps({
+  disabled: Boolean,
+  currentPage: {
+    type: Number,
+    default: 1
+  },
+  pageCount: {
+    type: Number,
+    default: 50
+  },
+  nextText: { type: String },
+  nextIcon: { type: iconPropType }
+});
+const _hoisted_1$C = [
+  "disabled",
+  "aria-label",
+  "aria-disabled"
+];
+const _hoisted_2$x = { key: 0 };
+var next_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
+  name: "ElPaginationNext",
+  __name: "next",
+  props: paginationNextProps,
+  emits: ["click"],
+  setup(__props) {
+    const props = __props;
+    const { t } = useLocale();
+    const internalDisabled = computed(() => props.disabled || props.currentPage === props.pageCount || props.pageCount === 0);
+    return (_ctx, _cache) => {
+      return openBlock(), createElementBlock("button", {
+        type: "button",
+        class: "btn-next",
+        disabled: internalDisabled.value,
+        "aria-label": _ctx.nextText || unref(t)("el.pagination.next"),
+        "aria-disabled": internalDisabled.value,
+        onClick: _cache[0] || (_cache[0] = ($event) => _ctx.$emit("click", $event))
+      }, [_ctx.nextText ? (openBlock(), createElementBlock("span", _hoisted_2$x, toDisplayString(_ctx.nextText), 1)) : (openBlock(), createBlock(unref(ElIcon), { key: 1 }, {
+        default: withCtx(() => [(openBlock(), createBlock(resolveDynamicComponent(_ctx.nextIcon)))]),
+        _: 1
+      }))], 8, _hoisted_1$C);
+    };
+  }
+});
+var next_default = next_vue_vue_type_script_setup_true_lang_default;
+const usePagination = () => inject(elPaginationKey, {});
+const paginationSizesProps = buildProps({
+  pageSize: {
+    type: Number,
+    required: true
+  },
+  pageSizes: {
+    type: definePropType(Array),
+    default: () => mutable([
+      10,
+      20,
+      30,
+      40,
+      50,
+      100
+    ])
+  },
+  popperClass: {
+    type: definePropType([
+      String,
+      Array,
+      Object,
+      Boolean
+    ]),
+    default: void 0
+  },
+  popperStyle: {
+    type: definePropType([
+      String,
+      Array,
+      Object,
+      Boolean
+    ]),
+    default: void 0
+  },
+  disabled: Boolean,
+  teleported: Boolean,
+  size: {
+    type: String,
+    values: componentSizes
+  },
+  appendSizeTo: String
+});
+var sizes_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
+  name: "ElPaginationSizes",
+  __name: "sizes",
+  props: paginationSizesProps,
+  emits: ["page-size-change"],
+  setup(__props, { emit: __emit }) {
+    const props = __props;
+    const emit2 = __emit;
+    const { t } = useLocale();
+    const ns = useNamespace("pagination");
+    const pagination = usePagination();
+    const innerPageSize = /* @__PURE__ */ ref(props.pageSize);
+    watch(() => props.pageSizes, (newVal, oldVal) => {
+      if (isEqual(newVal, oldVal)) return;
+      if (isArray$2(newVal)) {
+        const pageSize = newVal.includes(props.pageSize) ? props.pageSize : props.pageSizes[0];
+        emit2("page-size-change", pageSize);
+      }
+    });
+    watch(() => props.pageSize, (newVal) => {
+      innerPageSize.value = newVal;
+    });
+    const innerPageSizes = computed(() => props.pageSizes);
+    function handleChange(val) {
+      if (val !== innerPageSize.value) {
+        innerPageSize.value = val;
+        pagination.handleSizeChange?.(Number(val));
+      }
+    }
+    return (_ctx, _cache) => {
+      return openBlock(), createElementBlock("span", { class: normalizeClass(unref(ns).e("sizes")) }, [createVNode(unref(ElSelect), {
+        "model-value": innerPageSize.value,
+        disabled: _ctx.disabled,
+        "popper-class": _ctx.popperClass,
+        "popper-style": _ctx.popperStyle,
+        size: _ctx.size,
+        teleported: _ctx.teleported,
+        "validate-event": false,
+        "append-to": _ctx.appendSizeTo,
+        onChange: handleChange
+      }, {
+        default: withCtx(() => [(openBlock(true), createElementBlock(Fragment, null, renderList(innerPageSizes.value, (item) => {
+          return openBlock(), createBlock(unref(ElOption), {
+            key: item,
+            value: item,
+            label: item + unref(t)("el.pagination.pagesize")
+          }, null, 8, ["value", "label"]);
+        }), 128))]),
+        _: 1
+      }, 8, [
+        "model-value",
+        "disabled",
+        "popper-class",
+        "popper-style",
+        "size",
+        "teleported",
+        "append-to"
+      ])], 2);
+    };
+  }
+});
+var sizes_default = sizes_vue_vue_type_script_setup_true_lang_default;
+const paginationJumperProps = buildProps({ size: {
+  type: String,
+  values: componentSizes
+} });
+const _hoisted_1$B = ["disabled"];
+var jumper_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
+  name: "ElPaginationJumper",
+  __name: "jumper",
+  props: paginationJumperProps,
+  setup(__props) {
+    const { t } = useLocale();
+    const ns = useNamespace("pagination");
+    const { pageCount, disabled, currentPage, changeEvent } = usePagination();
+    const userInput = /* @__PURE__ */ ref();
+    const innerValue = computed(() => userInput.value ?? currentPage?.value);
+    function handleInput(val) {
+      userInput.value = val ? +val : "";
+    }
+    function handleChange(val) {
+      val = Math.trunc(+val);
+      changeEvent?.(val);
+      userInput.value = void 0;
+    }
+    return (_ctx, _cache) => {
+      return openBlock(), createElementBlock("span", {
+        class: normalizeClass(unref(ns).e("jump")),
+        disabled: unref(disabled)
+      }, [
+        createBaseVNode("span", { class: normalizeClass([unref(ns).e("goto")]) }, toDisplayString(unref(t)("el.pagination.goto")), 3),
+        createVNode(unref(ElInput), {
+          size: _ctx.size,
+          class: normalizeClass([unref(ns).e("editor"), unref(ns).is("in-pagination")]),
+          min: 1,
+          max: unref(pageCount),
+          disabled: unref(disabled),
+          "model-value": innerValue.value,
+          "validate-event": false,
+          "aria-label": unref(t)("el.pagination.page"),
+          type: "number",
+          "onUpdate:modelValue": handleInput,
+          onChange: handleChange
+        }, null, 8, [
+          "size",
+          "class",
+          "max",
+          "disabled",
+          "model-value",
+          "aria-label"
+        ]),
+        createBaseVNode("span", { class: normalizeClass([unref(ns).e("classifier")]) }, toDisplayString(unref(t)("el.pagination.pageClassifier")), 3)
+      ], 10, _hoisted_1$B);
+    };
+  }
+});
+var jumper_default = jumper_vue_vue_type_script_setup_true_lang_default;
+const paginationTotalProps = buildProps({ total: {
+  type: Number,
+  default: 1e3
+} });
+const _hoisted_1$A = ["disabled"];
+var total_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
+  name: "ElPaginationTotal",
+  __name: "total",
+  props: paginationTotalProps,
+  setup(__props) {
+    const { t } = useLocale();
+    const ns = useNamespace("pagination");
+    const { disabled } = usePagination();
+    return (_ctx, _cache) => {
+      return openBlock(), createElementBlock("span", {
+        class: normalizeClass(unref(ns).e("total")),
+        disabled: unref(disabled)
+      }, toDisplayString(unref(t)("el.pagination.total", { total: _ctx.total })), 11, _hoisted_1$A);
+    };
+  }
+});
+var total_default = total_vue_vue_type_script_setup_true_lang_default;
+const paginationPagerProps = buildProps({
+  currentPage: {
+    type: Number,
+    default: 1
+  },
+  pageCount: {
+    type: Number,
+    required: true
+  },
+  pagerCount: {
+    type: Number,
+    default: 7
+  },
+  disabled: Boolean
+});
+const _hoisted_1$z = [
+  "aria-current",
+  "aria-label",
+  "tabindex"
+];
+const _hoisted_2$w = ["tabindex", "aria-label"];
+const _hoisted_3$s = [
+  "aria-current",
+  "aria-label",
+  "tabindex"
+];
+const _hoisted_4$r = ["tabindex", "aria-label"];
+const _hoisted_5$o = [
+  "aria-current",
+  "aria-label",
+  "tabindex"
+];
+var pager_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
+  name: "ElPaginationPager",
+  __name: "pager",
+  props: paginationPagerProps,
+  emits: [CHANGE_EVENT],
+  setup(__props, { emit: __emit }) {
+    const props = __props;
+    const emit2 = __emit;
+    const nsPager = useNamespace("pager");
+    const nsIcon = useNamespace("icon");
+    const { t } = useLocale();
+    const showPrevMore = /* @__PURE__ */ ref(false);
+    const showNextMore = /* @__PURE__ */ ref(false);
+    const quickPrevHover = /* @__PURE__ */ ref(false);
+    const quickNextHover = /* @__PURE__ */ ref(false);
+    const quickPrevFocus = /* @__PURE__ */ ref(false);
+    const quickNextFocus = /* @__PURE__ */ ref(false);
+    const pagers = computed(() => {
+      const pagerCount = props.pagerCount;
+      const halfPagerCount = (pagerCount - 1) / 2;
+      const currentPage = Number(props.currentPage);
+      const pageCount = Number(props.pageCount);
+      let showPrevMore2 = false;
+      let showNextMore2 = false;
+      if (pageCount > pagerCount) {
+        if (currentPage > pagerCount - halfPagerCount) showPrevMore2 = true;
+        if (currentPage < pageCount - halfPagerCount) showNextMore2 = true;
+      }
+      const array4 = [];
+      if (showPrevMore2 && !showNextMore2) {
+        const startPage = pageCount - (pagerCount - 2);
+        for (let i = startPage; i < pageCount; i++) array4.push(i);
+      } else if (!showPrevMore2 && showNextMore2) for (let i = 2; i < pagerCount; i++) array4.push(i);
+      else if (showPrevMore2 && showNextMore2) {
+        const offset = Math.floor(pagerCount / 2) - 1;
+        for (let i = currentPage - offset; i <= currentPage + offset; i++) array4.push(i);
+      } else for (let i = 2; i < pageCount; i++) array4.push(i);
+      return array4;
+    });
+    const prevMoreKls = computed(() => [
+      "more",
+      "btn-quickprev",
+      nsIcon.b(),
+      nsPager.is("disabled", props.disabled)
+    ]);
+    const nextMoreKls = computed(() => [
+      "more",
+      "btn-quicknext",
+      nsIcon.b(),
+      nsPager.is("disabled", props.disabled)
+    ]);
+    const tabindex = computed(() => props.disabled ? -1 : 0);
+    watch(() => [
+      props.pageCount,
+      props.pagerCount,
+      props.currentPage
+    ], ([pageCount, pagerCount, currentPage]) => {
+      const halfPagerCount = (pagerCount - 1) / 2;
+      let showPrev = false;
+      let showNext = false;
+      if (pageCount > pagerCount) {
+        showPrev = currentPage > pagerCount - halfPagerCount;
+        showNext = currentPage < pageCount - halfPagerCount;
+      }
+      quickPrevHover.value &&= showPrev;
+      quickNextHover.value &&= showNext;
+      showPrevMore.value = showPrev;
+      showNextMore.value = showNext;
+    }, { immediate: true });
+    function onMouseEnter(forward = false) {
+      if (props.disabled) return;
+      if (forward) quickPrevHover.value = true;
+      else quickNextHover.value = true;
+    }
+    function onFocus(forward = false) {
+      if (forward) quickPrevFocus.value = true;
+      else quickNextFocus.value = true;
+    }
+    function onEnter(e) {
+      const target = e.target;
+      if (target.tagName.toLowerCase() === "li" && Array.from(target.classList).includes("number")) {
+        const newPage = Number(target.textContent);
+        if (newPage !== props.currentPage) emit2(CHANGE_EVENT, newPage);
+      } else if (target.tagName.toLowerCase() === "li" && Array.from(target.classList).includes("more")) onPagerClick(e);
+    }
+    function onPagerClick(event) {
+      const target = event.target;
+      if (target.tagName.toLowerCase() === "ul" || props.disabled) return;
+      let newPage = Number(target.textContent);
+      const pageCount = props.pageCount;
+      const currentPage = props.currentPage;
+      const pagerCountOffset = props.pagerCount - 2;
+      if (target.className.includes("more")) {
+        if (target.className.includes("quickprev")) newPage = currentPage - pagerCountOffset;
+        else if (target.className.includes("quicknext")) newPage = currentPage + pagerCountOffset;
+      }
+      if (!Number.isNaN(+newPage)) {
+        if (newPage < 1) newPage = 1;
+        if (newPage > pageCount) newPage = pageCount;
+      }
+      if (newPage !== currentPage) emit2(CHANGE_EVENT, newPage);
+    }
+    return (_ctx, _cache) => {
+      return openBlock(), createElementBlock("ul", {
+        class: normalizeClass(unref(nsPager).b()),
+        onClick: onPagerClick,
+        onKeyup: withKeys(onEnter, ["enter"])
+      }, [
+        _ctx.pageCount > 0 ? (openBlock(), createElementBlock("li", {
+          key: 0,
+          class: normalizeClass([[unref(nsPager).is("active", _ctx.currentPage === 1), unref(nsPager).is("disabled", _ctx.disabled)], "number"]),
+          "aria-current": _ctx.currentPage === 1,
+          "aria-label": unref(t)("el.pagination.currentPage", { pager: 1 }),
+          tabindex: tabindex.value
+        }, " 1 ", 10, _hoisted_1$z)) : createCommentVNode("v-if", true),
+        showPrevMore.value ? (openBlock(), createElementBlock("li", {
+          key: 1,
+          class: normalizeClass(prevMoreKls.value),
+          tabindex: tabindex.value,
+          "aria-label": unref(t)("el.pagination.prevPages", { pager: _ctx.pagerCount - 2 }),
+          onMouseenter: _cache[0] || (_cache[0] = ($event) => onMouseEnter(true)),
+          onMouseleave: _cache[1] || (_cache[1] = ($event) => quickPrevHover.value = false),
+          onFocus: _cache[2] || (_cache[2] = ($event) => onFocus(true)),
+          onBlur: _cache[3] || (_cache[3] = ($event) => quickPrevFocus.value = false)
+        }, [(quickPrevHover.value || quickPrevFocus.value) && !_ctx.disabled ? (openBlock(), createBlock(unref(d_arrow_left_default), { key: 0 })) : (openBlock(), createBlock(unref(more_filled_default), { key: 1 }))], 42, _hoisted_2$w)) : createCommentVNode("v-if", true),
+        (openBlock(true), createElementBlock(Fragment, null, renderList(pagers.value, (pager) => {
+          return openBlock(), createElementBlock("li", {
+            key: pager,
+            class: normalizeClass([[unref(nsPager).is("active", _ctx.currentPage === pager), unref(nsPager).is("disabled", _ctx.disabled)], "number"]),
+            "aria-current": _ctx.currentPage === pager,
+            "aria-label": unref(t)("el.pagination.currentPage", { pager }),
+            tabindex: tabindex.value
+          }, toDisplayString(pager), 11, _hoisted_3$s);
+        }), 128)),
+        showNextMore.value ? (openBlock(), createElementBlock("li", {
+          key: 2,
+          class: normalizeClass(nextMoreKls.value),
+          tabindex: tabindex.value,
+          "aria-label": unref(t)("el.pagination.nextPages", { pager: _ctx.pagerCount - 2 }),
+          onMouseenter: _cache[4] || (_cache[4] = ($event) => onMouseEnter()),
+          onMouseleave: _cache[5] || (_cache[5] = ($event) => quickNextHover.value = false),
+          onFocus: _cache[6] || (_cache[6] = ($event) => onFocus()),
+          onBlur: _cache[7] || (_cache[7] = ($event) => quickNextFocus.value = false)
+        }, [(quickNextHover.value || quickNextFocus.value) && !_ctx.disabled ? (openBlock(), createBlock(unref(d_arrow_right_default), { key: 0 })) : (openBlock(), createBlock(unref(more_filled_default), { key: 1 }))], 42, _hoisted_4$r)) : createCommentVNode("v-if", true),
+        _ctx.pageCount > 1 ? (openBlock(), createElementBlock("li", {
+          key: 3,
+          class: normalizeClass([[unref(nsPager).is("active", _ctx.currentPage === _ctx.pageCount), unref(nsPager).is("disabled", _ctx.disabled)], "number"]),
+          "aria-current": _ctx.currentPage === _ctx.pageCount,
+          "aria-label": unref(t)("el.pagination.currentPage", { pager: _ctx.pageCount }),
+          tabindex: tabindex.value
+        }, toDisplayString(_ctx.pageCount), 11, _hoisted_5$o)) : createCommentVNode("v-if", true)
+      ], 34);
+    };
+  }
+});
+var pager_default = pager_vue_vue_type_script_setup_true_lang_default;
+const isAbsent = (v2) => typeof v2 !== "number";
+const paginationProps = buildProps({
+  /**
+  * @description options of item count per page
+  */
+  pageSize: Number,
+  /**
+  * @description default initial value of page size, not setting is the same as setting 10
+  */
+  defaultPageSize: Number,
+  /**
+  * @description total item count
+  */
+  total: Number,
+  /**
+  * @description total page count. Set either `total` or `page-count` and pages will be displayed; if you need `page-sizes`, `total` is required
+  */
+  pageCount: Number,
+  /**
+  * @description number of pagers. Pagination collapses when the total page count exceeds this value
+  */
+  pagerCount: {
+    type: Number,
+    validator: (value) => {
+      return isNumber(value) && Math.trunc(value) === value && value > 4 && value < 22 && value % 2 === 1;
+    },
+    default: 7
+  },
+  /**
+  * @description current page number
+  */
+  currentPage: Number,
+  /**
+  * @description default initial value of current-page, not setting is the same as setting 1
+  */
+  defaultCurrentPage: Number,
+  /**
+  * @description layout of Pagination, elements separated with a comma
+  */
+  layout: {
+    type: String,
+    default: [
+      "prev",
+      "pager",
+      "next",
+      "jumper",
+      "->",
+      "total"
+    ].join(", ")
+  },
+  /**
+  * @description item count of each page
+  */
+  pageSizes: {
+    type: definePropType(Array),
+    default: () => mutable([
+      10,
+      20,
+      30,
+      40,
+      50,
+      100
+    ])
+  },
+  /**
+  * @description custom class name for the page size Select's dropdown
+  */
+  popperClass: {
+    type: definePropType([
+      String,
+      Array,
+      Object,
+      Boolean
+    ]),
+    default: ""
+  },
+  /**
+  * @description custom style for the page size Select's dropdown
+  */
+  popperStyle: {
+    type: definePropType([
+      String,
+      Array,
+      Object,
+      Boolean
+    ]),
+    default: void 0
+  },
+  /**
+  * @description text for the prev button
+  */
+  prevText: {
+    type: String,
+    default: ""
+  },
+  /**
+  * @description icon for the prev button, higher priority of `prev-text`
+  */
+  prevIcon: {
+    type: iconPropType,
+    default: () => arrow_left_default
+  },
+  /**
+  * @description text for the next button
+  */
+  nextText: {
+    type: String,
+    default: ""
+  },
+  /**
+  * @description icon for the next button, higher priority of `next-text`
+  */
+  nextIcon: {
+    type: iconPropType,
+    default: () => arrow_right_default
+  },
+  /**
+  * @description whether Pagination size is teleported to body
+  */
+  teleported: {
+    type: Boolean,
+    default: true
+  },
+  /**
+  * @description whether to use small pagination
+  */
+  small: Boolean,
+  /**
+  * @description set page size
+  */
+  size: useSizeProp,
+  /**
+  * @description whether the buttons have a background color
+  */
+  background: Boolean,
+  /**
+  * @description whether Pagination is disabled
+  */
+  disabled: Boolean,
+  /**
+  * @description whether to hide when there's only one page
+  */
+  hideOnSinglePage: Boolean,
+  /**
+  * @description which element the size dropdown appends to.
+  */
+  appendSizeTo: String
+});
+const paginationEmits = {
+  "update:current-page": (val) => isNumber(val),
+  "update:page-size": (val) => isNumber(val),
+  "size-change": (val) => isNumber(val),
+  change: (currentPage, pageSize) => isNumber(currentPage) && isNumber(pageSize),
+  "current-change": (val) => isNumber(val),
+  "prev-click": (val) => isNumber(val),
+  "next-click": (val) => isNumber(val)
+};
+const componentName = "ElPagination";
+var pagination_default = /* @__PURE__ */ defineComponent({
+  name: componentName,
+  props: paginationProps,
+  emits: paginationEmits,
+  setup(props, { emit: emit2, slots }) {
+    const { t } = useLocale();
+    const ns = useNamespace("pagination");
+    const vnodeProps = getCurrentInstance().vnode.props || {};
+    const _globalSize = useGlobalSize();
+    const _size = computed(() => props.small ? "small" : props.size ?? _globalSize.value);
+    useDeprecated({
+      from: "small",
+      replacement: "size",
+      version: "3.0.0",
+      scope: "el-pagination",
+      ref: "https://element-plus.org/zh-CN/component/pagination.html"
+    }, computed(() => !!props.small));
+    const hasCurrentPageListener = "onUpdate:currentPage" in vnodeProps || "onUpdate:current-page" in vnodeProps || "onCurrentChange" in vnodeProps;
+    const hasPageSizeListener = "onUpdate:pageSize" in vnodeProps || "onUpdate:page-size" in vnodeProps || "onSizeChange" in vnodeProps;
+    const assertValidUsage = computed(() => {
+      if (isAbsent(props.total) && isAbsent(props.pageCount)) return false;
+      if (!isAbsent(props.currentPage) && !hasCurrentPageListener) return false;
+      if (props.layout.includes("sizes")) {
+        if (!isAbsent(props.pageCount)) {
+          if (!hasPageSizeListener) return false;
+        } else if (!isAbsent(props.total)) {
+          if (!isAbsent(props.pageSize)) {
+            if (!hasPageSizeListener) return false;
+          }
+        }
+      }
+      return true;
+    });
+    const innerPageSize = /* @__PURE__ */ ref(isAbsent(props.defaultPageSize) ? 10 : props.defaultPageSize);
+    const innerCurrentPage = /* @__PURE__ */ ref(isAbsent(props.defaultCurrentPage) ? 1 : props.defaultCurrentPage);
+    const pageSizeBridge = computed({
+      get() {
+        return isAbsent(props.pageSize) ? innerPageSize.value : props.pageSize;
+      },
+      set(v2) {
+        if (isAbsent(props.pageSize)) innerPageSize.value = v2;
+        if (hasPageSizeListener) {
+          emit2("update:page-size", v2);
+          emit2("size-change", v2);
+        }
+      }
+    });
+    const pageCountBridge = computed(() => {
+      let pageCount = 0;
+      if (!isAbsent(props.pageCount)) pageCount = props.pageCount;
+      else if (!isAbsent(props.total)) pageCount = Math.max(1, Math.ceil(props.total / pageSizeBridge.value));
+      return pageCount;
+    });
+    const currentPageBridge = computed({
+      get() {
+        return isAbsent(props.currentPage) ? innerCurrentPage.value : props.currentPage;
+      },
+      set(v2) {
+        let newCurrentPage = v2;
+        if (v2 < 1) newCurrentPage = 1;
+        else if (v2 > pageCountBridge.value) newCurrentPage = pageCountBridge.value;
+        if (isAbsent(props.currentPage)) innerCurrentPage.value = newCurrentPage;
+        if (hasCurrentPageListener) {
+          emit2("update:current-page", newCurrentPage);
+          emit2("current-change", newCurrentPage);
+        }
+      }
+    });
+    watch(pageCountBridge, (val) => {
+      if (currentPageBridge.value > val) currentPageBridge.value = val;
+    });
+    watch([currentPageBridge, pageSizeBridge], (value) => {
+      emit2(CHANGE_EVENT, ...value);
+    }, { flush: "post" });
+    function handleCurrentChange(val) {
+      currentPageBridge.value = val;
+    }
+    function handleSizeChange(val) {
+      pageSizeBridge.value = val;
+      const newPageCount = pageCountBridge.value;
+      if (currentPageBridge.value > newPageCount) currentPageBridge.value = newPageCount;
+    }
+    function prev() {
+      if (props.disabled) return;
+      currentPageBridge.value -= 1;
+      emit2("prev-click", currentPageBridge.value);
+    }
+    function next() {
+      if (props.disabled) return;
+      currentPageBridge.value += 1;
+      emit2("next-click", currentPageBridge.value);
+    }
+    function addClass2(element, cls) {
+      if (element) {
+        if (!element.props) element.props = {};
+        element.props.class = [element.props.class, cls].join(" ");
+      }
+    }
+    provide(elPaginationKey, {
+      pageCount: pageCountBridge,
+      disabled: computed(() => props.disabled),
+      currentPage: currentPageBridge,
+      changeEvent: handleCurrentChange,
+      handleSizeChange
+    });
+    return () => {
+      if (!assertValidUsage.value) {
+        debugWarn(componentName, t("el.pagination.deprecationWarning"));
+        return null;
+      }
+      if (!props.layout) return null;
+      if (props.hideOnSinglePage && pageCountBridge.value <= 1) return null;
+      const rootChildren = [];
+      const rightWrapperChildren = [];
+      const rightWrapperRoot = h$1("div", { class: ns.e("rightwrapper") }, rightWrapperChildren);
+      const TEMPLATE_MAP = {
+        prev: h$1(prev_default, {
+          disabled: props.disabled,
+          currentPage: currentPageBridge.value,
+          prevText: props.prevText,
+          prevIcon: props.prevIcon,
+          onClick: prev
+        }),
+        jumper: h$1(jumper_default, { size: _size.value }),
+        pager: h$1(pager_default, {
+          currentPage: currentPageBridge.value,
+          pageCount: pageCountBridge.value,
+          pagerCount: props.pagerCount,
+          onChange: handleCurrentChange,
+          disabled: props.disabled
+        }),
+        next: h$1(next_default, {
+          disabled: props.disabled,
+          currentPage: currentPageBridge.value,
+          pageCount: pageCountBridge.value,
+          nextText: props.nextText,
+          nextIcon: props.nextIcon,
+          onClick: next
+        }),
+        sizes: h$1(sizes_default, {
+          pageSize: pageSizeBridge.value,
+          pageSizes: props.pageSizes,
+          popperClass: props.popperClass,
+          popperStyle: props.popperStyle,
+          disabled: props.disabled,
+          teleported: props.teleported,
+          size: _size.value,
+          appendSizeTo: props.appendSizeTo
+        }),
+        slot: slots?.default?.() ?? null,
+        total: h$1(total_default, { total: isAbsent(props.total) ? 0 : props.total })
+      };
+      const components = props.layout.split(",").map((item) => item.trim());
+      let haveRightWrapper = false;
+      components.forEach((c2) => {
+        if (c2 === "->") {
+          haveRightWrapper = true;
+          return;
+        }
+        if (!haveRightWrapper) rootChildren.push(TEMPLATE_MAP[c2]);
+        else rightWrapperChildren.push(TEMPLATE_MAP[c2]);
+      });
+      addClass2(rootChildren[0], ns.is("first"));
+      addClass2(rootChildren[rootChildren.length - 1], ns.is("last"));
+      if (haveRightWrapper && rightWrapperChildren.length > 0) {
+        addClass2(rightWrapperChildren[0], ns.is("first"));
+        addClass2(rightWrapperChildren[rightWrapperChildren.length - 1], ns.is("last"));
+        rootChildren.push(rightWrapperRoot);
+      }
+      return h$1("div", { class: [
+        ns.b(),
+        ns.is("background", props.background),
+        ns.m(_size.value)
+      ] }, rootChildren);
+    };
+  }
+});
+const ElPagination = withInstall(pagination_default);
 const sliderContextKey = /* @__PURE__ */ Symbol("sliderContextKey");
 const sliderProps = buildProps({
   /**
@@ -35907,7 +37715,7 @@ const sliderButtonProps = buildProps({
   }
 });
 const sliderButtonEmits = { [UPDATE_MODEL_EVENT]: (value) => isNumber(value) };
-const _hoisted_1$x = ["tabindex"];
+const _hoisted_1$y = ["tabindex"];
 var button_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElSliderButton",
   __name: "button",
@@ -35983,7 +37791,7 @@ var button_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineC
         "popper-class",
         "disabled",
         "persistent"
-      ])], 46, _hoisted_1$x);
+      ])], 46, _hoisted_1$y);
     };
   }
 });
@@ -36007,13 +37815,13 @@ var marker_default = /* @__PURE__ */ defineComponent({
     }, label.value);
   }
 });
-const _hoisted_1$w = [
+const _hoisted_1$x = [
   "id",
   "role",
   "aria-label",
   "aria-labelledby"
 ];
-const _hoisted_2$u = { key: 1 };
+const _hoisted_2$v = { key: 1 };
 var slider_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "ElSlider",
   __name: "slider",
@@ -36189,7 +37997,7 @@ var slider_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineC
           "aria-disabled",
           "onUpdate:modelValue"
         ])) : createCommentVNode("v-if", true),
-        _ctx.showStops ? (openBlock(), createElementBlock("div", _hoisted_2$u, [(openBlock(true), createElementBlock(Fragment, null, renderList(unref(stops), (item, key) => {
+        _ctx.showStops ? (openBlock(), createElementBlock("div", _hoisted_2$v, [(openBlock(true), createElementBlock(Fragment, null, renderList(unref(stops), (item, key) => {
           return openBlock(), createElementBlock("div", {
             key,
             class: normalizeClass(unref(ns).e("stop")),
@@ -36240,7 +38048,7 @@ var slider_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineC
         "size",
         "onUpdate:modelValue",
         "onChange"
-      ])) : createCommentVNode("v-if", true)], 10, _hoisted_1$w);
+      ])) : createCommentVNode("v-if", true)], 10, _hoisted_1$x);
     };
   }
 });
@@ -36373,7 +38181,7 @@ const switchEmits = {
   [CHANGE_EVENT]: (val) => isBoolean(val) || isString(val) || isNumber(val),
   [INPUT_EVENT]: (val) => isBoolean(val) || isString(val) || isNumber(val)
 };
-const _hoisted_1$v = [
+const _hoisted_1$w = [
   "id",
   "aria-checked",
   "aria-disabled",
@@ -36384,10 +38192,10 @@ const _hoisted_1$v = [
   "disabled",
   "tabindex"
 ];
-const _hoisted_2$t = ["aria-hidden"];
-const _hoisted_3$q = { key: 1 };
-const _hoisted_4$p = { key: 1 };
-const _hoisted_5$m = ["aria-hidden"];
+const _hoisted_2$u = ["aria-hidden"];
+const _hoisted_3$r = { key: 1 };
+const _hoisted_4$q = { key: 1 };
+const _hoisted_5$n = ["aria-hidden"];
 const COMPONENT_NAME$3 = "ElSwitch";
 var switch_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: COMPONENT_NAME$3,
@@ -36503,7 +38311,7 @@ var switch_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineC
           tabindex: __props.tabindex,
           onChange: handleChange,
           onKeydown: withKeys(switchValue, ["enter"])
-        }, null, 42, _hoisted_1$v),
+        }, null, 42, _hoisted_1$w),
         !__props.inlinePrompt && (__props.inactiveIcon || __props.inactiveText || _ctx.$slots.inactive) ? (openBlock(), createElementBlock("span", {
           key: 0,
           class: normalizeClass(labelLeftKls.value)
@@ -36513,7 +38321,7 @@ var switch_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineC
         })) : createCommentVNode("v-if", true), !__props.inactiveIcon && __props.inactiveText ? (openBlock(), createElementBlock("span", {
           key: 1,
           "aria-hidden": checked.value
-        }, toDisplayString(__props.inactiveText), 9, _hoisted_2$t)) : createCommentVNode("v-if", true)])], 2)) : createCommentVNode("v-if", true),
+        }, toDisplayString(__props.inactiveText), 9, _hoisted_2$u)) : createCommentVNode("v-if", true)])], 2)) : createCommentVNode("v-if", true),
         createBaseVNode("span", {
           class: normalizeClass(unref(ns).e("core")),
           style: normalizeStyle(coreStyle.value)
@@ -36526,13 +38334,13 @@ var switch_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineC
         }, [renderSlot(_ctx.$slots, "inactive", {}, () => [__props.inactiveIcon ? (openBlock(), createBlock(unref(ElIcon), { key: 0 }, {
           default: withCtx(() => [(openBlock(), createBlock(resolveDynamicComponent(__props.inactiveIcon)))]),
           _: 1
-        })) : createCommentVNode("v-if", true), !__props.inactiveIcon && __props.inactiveText ? (openBlock(), createElementBlock("span", _hoisted_3$q, toDisplayString(__props.inactiveText), 1)) : createCommentVNode("v-if", true)])], 2)) : (openBlock(), createElementBlock("div", {
+        })) : createCommentVNode("v-if", true), !__props.inactiveIcon && __props.inactiveText ? (openBlock(), createElementBlock("span", _hoisted_3$r, toDisplayString(__props.inactiveText), 1)) : createCommentVNode("v-if", true)])], 2)) : (openBlock(), createElementBlock("div", {
           key: 1,
           class: normalizeClass(unref(ns).e("inner-wrapper"))
         }, [renderSlot(_ctx.$slots, "active", {}, () => [__props.activeIcon ? (openBlock(), createBlock(unref(ElIcon), { key: 0 }, {
           default: withCtx(() => [(openBlock(), createBlock(resolveDynamicComponent(__props.activeIcon)))]),
           _: 1
-        })) : createCommentVNode("v-if", true), !__props.activeIcon && __props.activeText ? (openBlock(), createElementBlock("span", _hoisted_4$p, toDisplayString(__props.activeText), 1)) : createCommentVNode("v-if", true)])], 2))], 2)) : createCommentVNode("v-if", true), createBaseVNode("div", { class: normalizeClass(unref(ns).e("action")) }, [__props.loading ? (openBlock(), createBlock(unref(ElIcon), {
+        })) : createCommentVNode("v-if", true), !__props.activeIcon && __props.activeText ? (openBlock(), createElementBlock("span", _hoisted_4$q, toDisplayString(__props.activeText), 1)) : createCommentVNode("v-if", true)])], 2))], 2)) : createCommentVNode("v-if", true), createBaseVNode("div", { class: normalizeClass(unref(ns).e("action")) }, [__props.loading ? (openBlock(), createBlock(unref(ElIcon), {
           key: 0,
           class: normalizeClass(unref(ns).is("loading"))
         }, {
@@ -36554,7 +38362,7 @@ var switch_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineC
         })) : createCommentVNode("v-if", true), !__props.activeIcon && __props.activeText ? (openBlock(), createElementBlock("span", {
           key: 1,
           "aria-hidden": !checked.value
-        }, toDisplayString(__props.activeText), 9, _hoisted_5$m)) : createCommentVNode("v-if", true)])], 2)) : createCommentVNode("v-if", true)
+        }, toDisplayString(__props.activeText), 9, _hoisted_5$n)) : createCommentVNode("v-if", true)])], 2)) : createCommentVNode("v-if", true)
       ], 2);
     };
   }
@@ -38549,14 +40357,14 @@ var filter_panel_vue_vue_type_script_lang_default = /* @__PURE__ */ defineCompon
     };
   }
 });
-const _hoisted_1$u = ["disabled"];
-const _hoisted_2$s = ["tabindex", "aria-checked"];
-const _hoisted_3$p = [
+const _hoisted_1$v = ["disabled"];
+const _hoisted_2$t = ["tabindex", "aria-checked"];
+const _hoisted_3$q = [
   "tabindex",
   "aria-checked",
   "onClick"
 ];
-const _hoisted_4$o = ["aria-label"];
+const _hoisted_4$p = ["aria-label"];
 function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_checkbox = resolveComponent("el-checkbox");
   const _component_el_checkbox_group = resolveComponent("el-checkbox-group");
@@ -38611,7 +40419,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
       disabled: _ctx.filteredValue.length === 0,
       type: "button",
       onClick: _cache[1] || (_cache[1] = (...args) => _ctx.handleConfirm && _ctx.handleConfirm(...args))
-    }, toDisplayString(_ctx.t("el.table.confirmFilter")), 11, _hoisted_1$u), createBaseVNode("button", {
+    }, toDisplayString(_ctx.t("el.table.confirmFilter")), 11, _hoisted_1$v), createBaseVNode("button", {
       type: "button",
       onClick: _cache[2] || (_cache[2] = (...args) => _ctx.handleReset && _ctx.handleReset(...args))
     }, toDisplayString(_ctx.t("el.table.resetFilter")), 1)], 2)], 2)) : (openBlock(), createElementBlock("ul", {
@@ -38627,7 +40435,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
       tabindex: _ctx.checkedIndex === 0 ? 0 : -1,
       "aria-checked": _ctx.isPropAbsent(_ctx.filterValue),
       onClick: _cache[3] || (_cache[3] = ($event) => _ctx.handleSelect(null, 0))
-    }, toDisplayString(_ctx.t("el.table.clearFilter")), 11, _hoisted_2$s), (openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.filters, (filter, idx) => {
+    }, toDisplayString(_ctx.t("el.table.clearFilter")), 11, _hoisted_2$t), (openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.filters, (filter, idx) => {
       return openBlock(), createElementBlock("li", {
         key: filter.value,
         role: "radio",
@@ -38635,7 +40443,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
         tabindex: _ctx.checkedIndex === idx + 1 ? 0 : -1,
         "aria-checked": _ctx.isActive(filter),
         onClick: ($event) => _ctx.handleSelect(filter.value, idx + 1)
-      }, toDisplayString(filter.text), 11, _hoisted_3$p);
+      }, toDisplayString(filter.text), 11, _hoisted_3$q);
     }), 128))], 34))]),
     default: withCtx(() => [createBaseVNode("button", {
       type: "button",
@@ -38644,7 +40452,7 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
     }, [createVNode(_component_el_icon, null, {
       default: withCtx(() => [renderSlot(_ctx.$slots, "filter-icon", {}, () => [_ctx.column?.filterOpened ? (openBlock(), createBlock(_component_arrow_up, { key: 0 })) : (openBlock(), createBlock(_component_arrow_down, { key: 1 }))])]),
       _: 3
-    })], 10, _hoisted_4$o)]),
+    })], 10, _hoisted_4$p)]),
     _: 3
   }, 8, [
     "placement",
@@ -39275,7 +41083,7 @@ function useStyles(props) {
     getColspanRealWidth
   };
 }
-const _hoisted_1$t = ["colspan", "rowspan"];
+const _hoisted_1$u = ["colspan", "rowspan"];
 var td_wrapper_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   name: "TableTdWrapper",
   __name: "td-wrapper",
@@ -39294,7 +41102,7 @@ var td_wrapper_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ def
       return openBlock(), createElementBlock("td", {
         colspan: __props.colspan,
         rowspan: __props.rowspan
-      }, [renderSlot(_ctx.$slots, "default")], 8, _hoisted_1$t);
+      }, [renderSlot(_ctx.$slots, "default")], 8, _hoisted_1$u);
     };
   }
 });
@@ -40012,8 +41820,8 @@ const useScrollbar = () => {
     setScrollLeft
   };
 };
-const _hoisted_1$s = ["data-prefix"];
-const _hoisted_2$r = {
+const _hoisted_1$t = ["data-prefix"];
+const _hoisted_2$s = {
   ref: "hiddenColumns",
   class: "hidden-columns"
 };
@@ -40209,7 +42017,7 @@ var table_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
         ref: "tableInnerWrapper",
         class: normalizeClass(unref(ns).e("inner-wrapper"))
       }, [
-        createBaseVNode("div", _hoisted_2$r, [renderSlot(_ctx.$slots, "default")], 512),
+        createBaseVNode("div", _hoisted_2$s, [renderSlot(_ctx.$slots, "default")], 512),
         __props.showHeader && unref(tableLayout) === "fixed" ? withDirectives((openBlock(), createElementBlock("div", {
           key: 0,
           ref: "headerWrapper",
@@ -40375,7 +42183,7 @@ var table_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
       ], 2), withDirectives(createBaseVNode("div", {
         ref: "resizeProxy",
         class: normalizeClass(unref(ns).e("column-resize-proxy"))
-      }, null, 2), [[vShow, unref(resizeProxyVisible)]])], 46, _hoisted_1$s);
+      }, null, 2), [[vShow, unref(resizeProxyVisible)]])], 46, _hoisted_1$t);
     };
   }
 });
@@ -41681,7 +43489,7 @@ const tabPaneProps = buildProps({
   */
   lazy: Boolean
 });
-const _hoisted_1$r = [
+const _hoisted_1$s = [
   "id",
   "aria-hidden",
   "aria-labelledby"
@@ -41739,7 +43547,7 @@ var tab_pane_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defin
         role: "tabpanel",
         "aria-hidden": !active.value,
         "aria-labelledby": `tab-${paneName.value}`
-      }, [renderSlot(_ctx.$slots, "default")], 10, _hoisted_1$r)), [[vShow, active.value]]) : createCommentVNode("v-if", true);
+      }, [renderSlot(_ctx.$slots, "default")], 10, _hoisted_1$s)), [[vShow, active.value]]) : createCommentVNode("v-if", true);
     };
   }
 });
@@ -42225,9 +44033,9 @@ var index_vue_vue_type_script_lang_default = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$q = ["aria-label", "aria-describedby"];
-const _hoisted_2$q = ["aria-label"];
-const _hoisted_3$o = ["id"];
+const _hoisted_1$r = ["aria-label", "aria-describedby"];
+const _hoisted_2$r = ["aria-label"];
+const _hoisted_3$p = ["id"];
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_icon = resolveComponent("el-icon");
   const _component_el_input = resolveComponent("el-input");
@@ -42294,7 +44102,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
           }, [createVNode(_component_el_icon, { class: normalizeClass(_ctx.ns.e("close")) }, {
             default: withCtx(() => [(openBlock(), createBlock(resolveDynamicComponent(_ctx.closeIcon || "close")))]),
             _: 1
-          }, 8, ["class"])], 42, _hoisted_2$q)) : createCommentVNode("v-if", true)], 2)) : createCommentVNode("v-if", true),
+          }, 8, ["class"])], 42, _hoisted_2$r)) : createCommentVNode("v-if", true)], 2)) : createCommentVNode("v-if", true),
           createBaseVNode("div", {
             id: _ctx.contentId,
             class: normalizeClass(_ctx.ns.e("content"))
@@ -42336,7 +44144,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
           ]), createBaseVNode("div", {
             class: normalizeClass(_ctx.ns.e("errormsg")),
             style: normalizeStyle({ visibility: !!_ctx.editorErrorMessage ? "visible" : "hidden" })
-          }, toDisplayString(_ctx.editorErrorMessage), 7)], 2), [[vShow, _ctx.showInput]])], 10, _hoisted_3$o),
+          }, toDisplayString(_ctx.editorErrorMessage), 7)], 2), [[vShow, _ctx.showInput]])], 10, _hoisted_3$p),
           _ctx.showCancelButton || _ctx.showConfirmButton ? (openBlock(), createElementBlock("div", {
             key: 1,
             class: normalizeClass(_ctx.ns.e("btns"))
@@ -42394,7 +44202,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
         "focus-trap-el",
         "focus-start-el",
         "onReleaseRequested"
-      ])], 42, _hoisted_1$q)]),
+      ])], 42, _hoisted_1$r)]),
       _: 3
     }, 8, [
       "z-index",
@@ -42683,6 +44491,9 @@ function setupContentArticleApi(api) {
     listArticlePersons() {
       return http.get("/content_article_person/get_list");
     },
+    importArticlePersons() {
+      return post("/content_article_person/import");
+    },
     createArticlePerson(data) {
       return post("/content_article_person/add", data);
     },
@@ -42698,8 +44509,23 @@ function setupContentArticleApi(api) {
     listArticlePersonThings(personId) {
       return http.get("/content_article_person_thing/get_list", { person_id: personId });
     },
+    createArticlePersonThing(data) {
+      return post("/content_article_person_thing/add", data);
+    },
+    updateArticlePersonThing(id, data) {
+      return post("/content_article_person_thing/edit", { id, ...data });
+    },
     deleteArticlePersonThing(id) {
       return post("/content_article_person_thing/del", { id });
+    },
+    listArticleThingImportFiles() {
+      return http.get("/content_article_person_thing/import_list");
+    },
+    importArticleThings(personId, records) {
+      return post("/content_article_person_thing/import_confirm", { person_id: personId, records });
+    },
+    deleteArticleThingImportFiles(files) {
+      return post("/content_article_person_thing/import_del", { files });
     },
     listArticleKeywords(params = {}) {
       return http.get("/content_keyword/get_list", params);
@@ -42731,11 +44557,58 @@ function setupContentArticleApi(api) {
     deleteArticleRefer(id) {
       return post("/content_article_refer/del", { id });
     },
+    deleteArticleRefers(ids) {
+      return post("/content_article_refer/del_batch", { ids });
+    },
     fetchArticleReferContent(ids) {
       return post("/content_article_refer/fetch_content", { ids });
     },
     importArticleReferOutline(ids, skillPrompt) {
       return post("/content_article_refer/import_outline", { ids, skill_prompt: skillPrompt });
+    },
+    writeArticlesByRefer(ids, skillPrompt, personPrompt) {
+      return post("/content_article_refer/write_article", {
+        ids,
+        skill_prompt: skillPrompt || "",
+        person_prompt: personPrompt || ""
+      });
+    },
+    async writeArticlesByReferStream(ids, skillPrompt, personPrompt, onEvent) {
+      const config = /* @__PURE__ */ useRuntimeConfig();
+      const apiBase = String(config.public.apiBase || "/api").replace(/\/$/, "");
+      const response = await fetch(`${apiBase}/content_article_refer/write_article_stream`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ids,
+          skill_prompt: skillPrompt || "",
+          person_prompt: personPrompt || ""
+        })
+      });
+      if (!response.ok || !response.body) {
+        const text = await response.text();
+        throw new Error(text || `请求失败：${response.status}`);
+      }
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder("utf-8");
+      let buffer = "";
+      const dispatch = (line) => {
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        try {
+          onEvent(JSON.parse(trimmed));
+        } catch {
+        }
+      };
+      for (; ; ) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() || "";
+        lines.forEach(dispatch);
+      }
+      if (buffer.trim()) dispatch(buffer);
     },
     listArticleHotCategories() {
       return http.get("/content_article_hot/get_categories");
@@ -42899,6 +44772,12 @@ function setupContentVideoTextApi(api) {
     },
     deleteScript(id) {
       return http.post("/content_video_text/del", { id });
+    },
+    getCopywritingTemplate() {
+      return http.get("/template_video_text/get_list");
+    },
+    saveCopywritingTemplate(templates) {
+      return http.post("/template_video_text/edit", { template: templates });
     }
   });
 }
@@ -42965,6 +44844,17 @@ function setupTemplateMusicPromptApi(api) {
     },
     saveMusicTemplate(list) {
       return http.post("/template_music_prompt/edit", { list });
+    }
+  });
+}
+function setupTemplateVideoDraftApi(api) {
+  const http = api.http;
+  Object.assign(api, {
+    getVideoDraftTemplate() {
+      return http.get("/template_video_draft/get_list");
+    },
+    saveVideoDraftTemplate(templates) {
+      return http.post("/template_video_draft/edit", { template: templates });
     }
   });
 }
@@ -43040,6 +44930,7 @@ const useViyaApi = () => {
   setupContentMusicApi(api);
   setupContentMusicTextApi(api);
   setupTemplateMusicPromptApi(api);
+  setupTemplateVideoDraftApi(api);
   setupVideoDraftImagePromptApi(api);
   nuxtApp.$viyaApi = api;
   return api;
@@ -43316,17 +45207,17 @@ const useWorkspaceStore = /* @__PURE__ */ defineStore("workspace", {
     }
   }
 });
-const _hoisted_1$p = { class: "home-page" };
-const _hoisted_2$p = { class: "home-groups" };
-const _hoisted_3$n = { class: "home-group-title" };
-const _hoisted_4$n = { class: "home-grid" };
-const _hoisted_5$l = ["onClick"];
-const _hoisted_6$g = { class: "home-card-name" };
-const _hoisted_7$g = {
+const _hoisted_1$q = { class: "home-page" };
+const _hoisted_2$q = { class: "home-groups" };
+const _hoisted_3$o = { class: "home-group-title" };
+const _hoisted_4$o = { class: "home-grid" };
+const _hoisted_5$m = ["onClick"];
+const _hoisted_6$i = { class: "home-card-name" };
+const _hoisted_7$i = {
   key: 0,
   class: "home-card-badge"
 };
-const _sfc_main$r = /* @__PURE__ */ defineComponent({
+const _sfc_main$s = /* @__PURE__ */ defineComponent({
   __name: "index",
   setup(__props) {
     const groups = [
@@ -43385,27 +45276,27 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
       }
     };
     return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("div", _hoisted_1$p, [
+      return openBlock(), createElementBlock("div", _hoisted_1$q, [
         _cache[0] || (_cache[0] = createBaseVNode("div", { class: "home-header" }, [
           createBaseVNode("div", { class: "home-title" }, "媒体工作台")
         ], -1)),
-        createBaseVNode("div", _hoisted_2$p, [
+        createBaseVNode("div", _hoisted_2$q, [
           (openBlock(), createElementBlock(Fragment, null, renderList(groups, (group) => {
             return createBaseVNode("div", {
               key: group.name,
               class: "home-group"
             }, [
-              createBaseVNode("div", _hoisted_3$n, toDisplayString(group.name), 1),
-              createBaseVNode("div", _hoisted_4$n, [
+              createBaseVNode("div", _hoisted_3$o, toDisplayString(group.name), 1),
+              createBaseVNode("div", _hoisted_4$o, [
                 (openBlock(true), createElementBlock(Fragment, null, renderList(group.items, (item) => {
                   return openBlock(), createElementBlock("div", {
                     key: item.key,
                     class: normalizeClass(["home-card", { "is-disabled": !item.migrated }]),
                     onClick: ($event) => go(item)
                   }, [
-                    createBaseVNode("div", _hoisted_6$g, toDisplayString(item.name), 1),
-                    !item.migrated ? (openBlock(), createElementBlock("div", _hoisted_7$g, "待迁移")) : createCommentVNode("", true)
-                  ], 10, _hoisted_5$l);
+                    createBaseVNode("div", _hoisted_6$i, toDisplayString(item.name), 1),
+                    !item.migrated ? (openBlock(), createElementBlock("div", _hoisted_7$i, "待迁移")) : createCommentVNode("", true)
+                  ], 10, _hoisted_5$m);
                 }), 128))
               ])
             ]);
@@ -43415,12 +45306,12 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$e = /* @__PURE__ */ _export_sfc(_sfc_main$r, [["__scopeId", "data-v-e2f6f37f"]]);
+const index$e = /* @__PURE__ */ _export_sfc(_sfc_main$s, [["__scopeId", "data-v-e2f6f37f"]]);
 const index$f = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: index$e
 }, Symbol.toStringTag, { value: "Module" }));
-const _sfc_main$q = /* @__PURE__ */ defineComponent({
+const _sfc_main$r = /* @__PURE__ */ defineComponent({
   __name: "BackToHomeButton",
   emits: ["click"],
   setup(__props) {
@@ -43443,13 +45334,13 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const __nuxt_component_0 = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["__scopeId", "data-v-da481143"]]);
-const _hoisted_1$o = {
+const __nuxt_component_0 = /* @__PURE__ */ _export_sfc(_sfc_main$r, [["__scopeId", "data-v-da481143"]]);
+const _hoisted_1$p = {
   key: 0,
   class: "image-preview-empty"
 };
-const _hoisted_2$o = { class: "image-preview-hint" };
-const _sfc_main$p = /* @__PURE__ */ defineComponent({
+const _hoisted_2$p = { class: "image-preview-hint" };
+const _sfc_main$q = /* @__PURE__ */ defineComponent({
   __name: "ImagePreview",
   props: {
     width: {},
@@ -43488,36 +45379,36 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
               style: normalizeStyle(layerStyle(layer))
             }, toDisplayString(layer.sample_text), 5);
           }), 128)),
-          !__props.layers.length ? (openBlock(), createElementBlock("div", _hoisted_1$o, "图片预览区")) : createCommentVNode("", true)
+          !__props.layers.length ? (openBlock(), createElementBlock("div", _hoisted_1$p, "图片预览区")) : createCommentVNode("", true)
         ], 4),
-        createBaseVNode("div", _hoisted_2$o, "画布 " + toDisplayString(__props.width) + "×" + toDisplayString(__props.height) + " · 简化预览", 1)
+        createBaseVNode("div", _hoisted_2$p, "画布 " + toDisplayString(__props.width) + "×" + toDisplayString(__props.height) + " · 简化预览", 1)
       ]);
     };
   }
 });
-const ImagePreview = /* @__PURE__ */ _export_sfc(_sfc_main$p, [["__scopeId", "data-v-c4c38fc1"]]);
-const _hoisted_1$n = { class: "settings-wrapper" };
-const _hoisted_2$n = { class: "panel-pad" };
-const _hoisted_3$m = { class: "form-grid-2" };
-const _hoisted_4$m = {
+const ImagePreview = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["__scopeId", "data-v-c4c38fc1"]]);
+const _hoisted_1$o = { class: "settings-wrapper" };
+const _hoisted_2$o = { class: "panel-pad" };
+const _hoisted_3$n = { class: "form-grid-2" };
+const _hoisted_4$n = {
   key: 5,
   class: "form-grid-2"
 };
-const _hoisted_5$k = {
+const _hoisted_5$l = {
   key: 6,
   class: "template-layout"
 };
-const _hoisted_6$f = { class: "template-list" };
-const _hoisted_7$f = ["onClick"];
-const _hoisted_8$f = { class: "field-hint" };
-const _hoisted_9$d = { class: "template-form" };
-const _hoisted_10$c = { class: "form-grid-2 layer-form" };
-const _hoisted_11$a = {
+const _hoisted_6$h = { class: "template-list" };
+const _hoisted_7$h = ["onClick"];
+const _hoisted_8$h = { class: "field-hint" };
+const _hoisted_9$f = { class: "template-form" };
+const _hoisted_10$e = { class: "form-grid-2 layer-form" };
+const _hoisted_11$c = {
   key: 0,
   class: "field-hint"
 };
-const _hoisted_12$a = { class: "settings-footer" };
-const _sfc_main$o = /* @__PURE__ */ defineComponent({
+const _hoisted_12$c = { class: "settings-footer" };
+const _sfc_main$p = /* @__PURE__ */ defineComponent({
   __name: "ImageSettings",
   props: {
     mode: { default: "publish" }
@@ -43723,7 +45614,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
       const _component_el_checkbox = ElCheckbox;
       const _component_el_tab_pane = ElTabPane;
       const _component_el_tabs = ElTabs;
-      return openBlock(), createElementBlock("div", _hoisted_1$n, [
+      return openBlock(), createElementBlock("div", _hoisted_1$o, [
         createVNode(_component_el_tabs, {
           modelValue: unref(activeTab),
           "onUpdate:modelValue": _cache[38] || (_cache[38] = ($event) => /* @__PURE__ */ isRef(activeTab) ? activeTab.value = $event : null),
@@ -43737,9 +45628,9 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
                 name: tab.name
               }, {
                 default: withCtx(() => [
-                  createBaseVNode("div", _hoisted_2$n, [
+                  createBaseVNode("div", _hoisted_2$o, [
                     unref(activeTab) === "comfyui" ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                      createBaseVNode("div", _hoisted_3$m, [
+                      createBaseVNode("div", _hoisted_3$n, [
                         createVNode(_component_el_form_item, { label: "图片宽度" }, {
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
@@ -44013,7 +45904,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
                         ]),
                         _: 1
                       })
-                    ], 64)) : unref(activeTab) === "rule" ? (openBlock(), createElementBlock("div", _hoisted_4$m, [
+                    ], 64)) : unref(activeTab) === "rule" ? (openBlock(), createElementBlock("div", _hoisted_4$n, [
                       createVNode(_component_el_form_item, { label: "画布宽" }, {
                         default: withCtx(() => [
                           createVNode(_component_el_input_number, {
@@ -44115,8 +46006,8 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
                         ]),
                         _: 1
                       })
-                    ])) : unref(activeTab) === "template" ? (openBlock(), createElementBlock("div", _hoisted_5$k, [
-                      createBaseVNode("div", _hoisted_6$f, [
+                    ])) : unref(activeTab) === "template" ? (openBlock(), createElementBlock("div", _hoisted_5$l, [
+                      createBaseVNode("div", _hoisted_6$h, [
                         (openBlock(true), createElementBlock(Fragment, null, renderList(unref(layers), (layer, index2) => {
                           return openBlock(), createElementBlock("div", {
                             key: index2,
@@ -44124,7 +46015,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
                             onClick: ($event) => selectLayer(index2)
                           }, [
                             createBaseVNode("span", null, toDisplayString(layer.name || `图层 ${index2 + 1}`), 1),
-                            createBaseVNode("span", _hoisted_8$f, toDisplayString(layer.sample_text), 1),
+                            createBaseVNode("span", _hoisted_8$h, toDisplayString(layer.sample_text), 1),
                             createVNode(_component_el_button, {
                               size: "small",
                               type: "danger",
@@ -44135,7 +46026,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
                               ])]),
                               _: 1
                             }, 8, ["onClick"])
-                          ], 10, _hoisted_7$f);
+                          ], 10, _hoisted_7$h);
                         }), 128)),
                         createVNode(_component_el_button, {
                           size: "small",
@@ -44147,13 +46038,13 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
                           _: 1
                         })
                       ]),
-                      createBaseVNode("div", _hoisted_9$d, [
+                      createBaseVNode("div", _hoisted_9$f, [
                         createVNode(ImagePreview, {
                           width: unref(rule).width,
                           height: unref(rule).height,
                           layers: unref(layers)
                         }, null, 8, ["width", "height", "layers"]),
-                        createBaseVNode("div", _hoisted_10$c, [
+                        createBaseVNode("div", _hoisted_10$e, [
                           createVNode(_component_el_form_item, { label: "名称" }, {
                             default: withCtx(() => [
                               createVNode(_component_el_input, {
@@ -44358,7 +46249,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
                           }), 128))
                         ], 64);
                       }), 256)),
-                      !unref(dedupOptions).length ? (openBlock(), createElementBlock("div", _hoisted_11$a, "当前没有可用的去重选项，请稍后重新加载。")) : createCommentVNode("", true)
+                      !unref(dedupOptions).length ? (openBlock(), createElementBlock("div", _hoisted_11$c, "当前没有可用的去重选项，请稍后重新加载。")) : createCommentVNode("", true)
                     ], 64)) : createCommentVNode("", true)
                   ])
                 ]),
@@ -44368,7 +46259,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
           ]),
           _: 1
         }, 8, ["modelValue"]),
-        createBaseVNode("div", _hoisted_12$a, [
+        createBaseVNode("div", _hoisted_12$c, [
           createVNode(_component_el_button, {
             size: "small",
             type: "primary",
@@ -44384,30 +46275,30 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const ImageSettings = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["__scopeId", "data-v-8a08a345"]]);
-const _hoisted_1$m = { class: "workspace-layout" };
-const _hoisted_2$m = { class: "workspace-top" };
-const _hoisted_3$l = { class: "workspace-top-back" };
-const _hoisted_4$l = { class: "workspace-top-main" };
-const _hoisted_5$j = { class: "app-toolbar" };
-const _hoisted_6$e = { class: "left" };
-const _hoisted_7$e = { class: "right" };
-const _hoisted_8$e = { class: "workspace-body" };
-const _hoisted_9$c = { class: "workspace-body-inner" };
-const _hoisted_10$b = { class: "workspace-left" };
-const _hoisted_11$9 = {
+const ImageSettings = /* @__PURE__ */ _export_sfc(_sfc_main$p, [["__scopeId", "data-v-8a08a345"]]);
+const _hoisted_1$n = { class: "workspace-layout" };
+const _hoisted_2$n = { class: "workspace-top" };
+const _hoisted_3$m = { class: "workspace-top-back" };
+const _hoisted_4$m = { class: "workspace-top-main" };
+const _hoisted_5$k = { class: "app-toolbar" };
+const _hoisted_6$g = { class: "left" };
+const _hoisted_7$g = { class: "right" };
+const _hoisted_8$g = { class: "workspace-body" };
+const _hoisted_9$e = { class: "workspace-body-inner" };
+const _hoisted_10$d = { class: "workspace-left" };
+const _hoisted_11$b = {
   key: 0,
   class: "material-panel"
 };
-const _hoisted_12$9 = { class: "material-toolbar" };
-const _hoisted_13$7 = { class: "material-footer" };
-const _hoisted_14$6 = {
+const _hoisted_12$b = { class: "material-toolbar" };
+const _hoisted_13$8 = { class: "material-footer" };
+const _hoisted_14$8 = {
   key: 1,
   class: "material-panel"
 };
-const _hoisted_15$6 = { class: "material-toolbar" };
-const _hoisted_16$6 = { class: "workspace-right" };
-const _sfc_main$n = /* @__PURE__ */ defineComponent({
+const _hoisted_15$8 = { class: "material-toolbar" };
+const _hoisted_16$8 = { class: "workspace-right" };
+const _sfc_main$o = /* @__PURE__ */ defineComponent({
   __name: "index",
   setup(__props) {
     const categories = ["图片提示词", "作图设置"];
@@ -44424,6 +46315,18 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
     const idMax = /* @__PURE__ */ ref();
     const dialogVisible = /* @__PURE__ */ ref(false);
     const editing = /* @__PURE__ */ reactive({ id: void 0, title: "", product_name: "", keyword: "", tag: "", content: "", source_path: "", prompt: "" });
+    const publishing = /* @__PURE__ */ ref(false);
+    const uploadingPan = /* @__PURE__ */ ref(false);
+    const currentPage = /* @__PURE__ */ ref(1);
+    const pageSize = /* @__PURE__ */ ref(50);
+    const pagedItems = computed(() => {
+      const start = (currentPage.value - 1) * pageSize.value;
+      return items.value.slice(start, start + pageSize.value);
+    });
+    watch(() => items.value.length, (length) => {
+      const maxPage = Math.max(1, Math.ceil(length / pageSize.value));
+      if (currentPage.value > maxPage) currentPage.value = maxPage;
+    });
     const loadPrompts = async () => {
       materialStore.setCategory("图片提示词");
       materialStore.setLoading(true);
@@ -44452,6 +46355,19 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
     };
     const openAdd = () => {
       Object.assign(editing, { id: void 0, title: "", product_name: "", keyword: "", tag: "", content: "", source_path: "", prompt: "" });
+      dialogVisible.value = true;
+    };
+    const openEdit = (row) => {
+      Object.assign(editing, {
+        id: row.id,
+        title: row.title || "",
+        product_name: row.product_name || "",
+        keyword: row.keyword || "",
+        tag: row.tag || "",
+        content: row.content || "",
+        source_path: row.source_path || "",
+        prompt: row.prompt || ""
+      });
       dialogVisible.value = true;
     };
     const savePrompt = async () => {
@@ -44493,11 +46409,51 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
       const ids = selectedIds();
       if (!ids.length) return;
       try {
-        await api.setContentAiDrawFlag(ids, field, value);
+        const res = await api.setContentAiDrawFlag(ids, field, value);
+        ElMessage.success(res?.message || "状态已更新");
         await loadPrompts();
       } catch (error) {
         ElMessage.error(error?.message || "操作失败");
       }
+    };
+    const publishItems = async () => {
+      const ids = selectedIds();
+      if (!ids.length) return;
+      publishing.value = true;
+      try {
+        const res = await api.publishContentAiDraw(ids, {});
+        ElMessage.success(res?.message || "发布任务已提交");
+        await loadPrompts();
+      } catch (error) {
+        ElMessage.error(error?.message || "发布失败");
+      } finally {
+        publishing.value = false;
+      }
+    };
+    const uploadPan = async () => {
+      const ids = selectedIds();
+      if (!ids.length) return;
+      uploadingPan.value = true;
+      try {
+        const res = await api.uploadContentAiDrawPan(ids, "");
+        ElMessage.success(res?.message || "已获取网盘链接");
+        await loadPrompts();
+      } catch (error) {
+        ElMessage.error(error?.message || "获取网盘链接失败");
+      } finally {
+        uploadingPan.value = false;
+      }
+    };
+    const onBatchCommand = (command) => {
+      if (command === "generated") return void setGenerated(true);
+      if (command === "ungenerated") return void setGenerated(false);
+      if (command === "xhs_published") return void setFlag("xiaohongshu", true);
+      if (command === "xhs_unpublished") return void setFlag("xiaohongshu", false);
+      if (command === "product_published") return void setFlag("product", true);
+      if (command === "product_unpublished") return void setFlag("product", false);
+      if (command === "publish") return void publishItems();
+      if (command === "uploadPan") return void uploadPan();
+      if (command === "delete") return void removeSelected();
     };
     const removeSelected = async () => {
       const ids = selectedIds();
@@ -44553,25 +46509,29 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       const _component_BackToHomeButton = __nuxt_component_0;
       const _component_el_button = ElButton;
-      const _component_el_button_group = ElButtonGroup;
+      const _component_el_button_group = ElButtonGroup$1;
       const _component_el_input_number = ElInputNumber;
       const _component_el_option = ElOption;
       const _component_el_select = ElSelect;
+      const _component_el_dropdown_item = ElDropdownItem;
+      const _component_el_dropdown_menu = ElDropdownMenu;
+      const _component_el_dropdown = ElDropdown;
       const _component_el_table_column = ElTableColumn;
       const _component_el_tag = ElTag;
       const _component_el_table = ElTable;
+      const _component_el_pagination = ElPagination;
       const _component_el_input = ElInput;
       const _component_el_form_item = ElFormItem;
       const _component_el_form = ElForm;
       const _component_el_dialog = ElDialog;
-      return openBlock(), createElementBlock("div", _hoisted_1$m, [
-        createBaseVNode("div", _hoisted_2$m, [
-          createBaseVNode("div", _hoisted_3$l, [
+      return openBlock(), createElementBlock("div", _hoisted_1$n, [
+        createBaseVNode("div", _hoisted_2$n, [
+          createBaseVNode("div", _hoisted_3$m, [
             createVNode(_component_BackToHomeButton, { onClick: goHome })
           ]),
-          createBaseVNode("div", _hoisted_4$l, [
-            createBaseVNode("div", _hoisted_5$j, [
-              createBaseVNode("div", _hoisted_6$e, [
+          createBaseVNode("div", _hoisted_4$m, [
+            createBaseVNode("div", _hoisted_5$k, [
+              createBaseVNode("div", _hoisted_6$g, [
                 createVNode(_component_el_button_group, null, {
                   default: withCtx(() => [
                     (openBlock(), createElementBlock(Fragment, null, renderList(categories, (item) => {
@@ -44591,16 +46551,16 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }),
-                _cache[19] || (_cache[19] = createBaseVNode("span", { class: "toolbar-index-file" }, "image/image-index.html", -1))
+                _cache[18] || (_cache[18] = createBaseVNode("span", { class: "toolbar-index-file" }, "image/image-index.html", -1))
               ]),
-              createBaseVNode("div", _hoisted_7$e, [
+              createBaseVNode("div", _hoisted_7$g, [
                 createVNode(_component_el_button, {
                   size: "small",
                   type: "success",
                   disabled: unref(actionStore).running,
                   onClick: startImage
                 }, {
-                  default: withCtx(() => [..._cache[20] || (_cache[20] = [
+                  default: withCtx(() => [..._cache[19] || (_cache[19] = [
                     createTextVNode("开始作图", -1)
                   ])]),
                   _: 1
@@ -44611,7 +46571,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                   disabled: !unref(actionStore).running,
                   onClick: _cache[0] || (_cache[0] = ($event) => unref(actionStore).stop())
                 }, {
-                  default: withCtx(() => [..._cache[21] || (_cache[21] = [
+                  default: withCtx(() => [..._cache[20] || (_cache[20] = [
                     createTextVNode("停止作图", -1)
                   ])]),
                   _: 1
@@ -44620,16 +46580,16 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
             ])
           ])
         ]),
-        createBaseVNode("div", _hoisted_8$e, [
-          createBaseVNode("div", _hoisted_9$c, [
-            createBaseVNode("div", _hoisted_10$b, [
-              unref(category) === "图片提示词" ? (openBlock(), createElementBlock("div", _hoisted_11$9, [
-                createBaseVNode("div", _hoisted_12$9, [
+        createBaseVNode("div", _hoisted_8$g, [
+          createBaseVNode("div", _hoisted_9$e, [
+            createBaseVNode("div", _hoisted_10$d, [
+              unref(category) === "图片提示词" ? (openBlock(), createElementBlock("div", _hoisted_11$b, [
+                createBaseVNode("div", _hoisted_12$b, [
                   createVNode(_component_el_button, {
                     size: "small",
                     onClick: importPrompts
                   }, {
-                    default: withCtx(() => [..._cache[22] || (_cache[22] = [
+                    default: withCtx(() => [..._cache[21] || (_cache[21] = [
                       createTextVNode("导入", -1)
                     ])]),
                     _: 1
@@ -44638,7 +46598,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: openAdd
                   }, {
-                    default: withCtx(() => [..._cache[23] || (_cache[23] = [
+                    default: withCtx(() => [..._cache[22] || (_cache[22] = [
                       createTextVNode("添加", -1)
                     ])]),
                     _: 1
@@ -44663,7 +46623,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: selectByIdRange
                   }, {
-                    default: withCtx(() => [..._cache[24] || (_cache[24] = [
+                    default: withCtx(() => [..._cache[23] || (_cache[23] = [
                       createTextVNode("选中", -1)
                     ])]),
                     _: 1
@@ -44672,7 +46632,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: _cache[3] || (_cache[3] = ($event) => selectedRows.value = [])
                   }, {
-                    default: withCtx(() => [..._cache[25] || (_cache[25] = [
+                    default: withCtx(() => [..._cache[24] || (_cache[24] = [
                       createTextVNode("取消", -1)
                     ])]),
                     _: 1
@@ -44752,53 +46712,100 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                     disabled: !unref(selectedRows).length,
                     onClick: generateImages
                   }, {
-                    default: withCtx(() => [..._cache[26] || (_cache[26] = [
+                    default: withCtx(() => [..._cache[25] || (_cache[25] = [
                       createTextVNode("生成图片", -1)
                     ])]),
                     _: 1
                   }, 8, ["disabled"]),
-                  createVNode(_component_el_button, {
-                    size: "small",
-                    onClick: _cache[7] || (_cache[7] = ($event) => setGenerated(true))
+                  createVNode(_component_el_dropdown, {
+                    trigger: "click",
+                    onCommand: onBatchCommand
                   }, {
-                    default: withCtx(() => [..._cache[27] || (_cache[27] = [
-                      createTextVNode("标记已生成", -1)
-                    ])]),
+                    dropdown: withCtx(() => [
+                      createVNode(_component_el_dropdown_menu, null, {
+                        default: withCtx(() => [
+                          createVNode(_component_el_dropdown_item, { command: "generated" }, {
+                            default: withCtx(() => [..._cache[27] || (_cache[27] = [
+                              createTextVNode("标记为已生成", -1)
+                            ])]),
+                            _: 1
+                          }),
+                          createVNode(_component_el_dropdown_item, { command: "ungenerated" }, {
+                            default: withCtx(() => [..._cache[28] || (_cache[28] = [
+                              createTextVNode("标记为未生成", -1)
+                            ])]),
+                            _: 1
+                          }),
+                          createVNode(_component_el_dropdown_item, { command: "xhs_published" }, {
+                            default: withCtx(() => [..._cache[29] || (_cache[29] = [
+                              createTextVNode("标记小红书已发布", -1)
+                            ])]),
+                            _: 1
+                          }),
+                          createVNode(_component_el_dropdown_item, { command: "xhs_unpublished" }, {
+                            default: withCtx(() => [..._cache[30] || (_cache[30] = [
+                              createTextVNode("标记小红书未发布", -1)
+                            ])]),
+                            _: 1
+                          }),
+                          createVNode(_component_el_dropdown_item, { command: "product_published" }, {
+                            default: withCtx(() => [..._cache[31] || (_cache[31] = [
+                              createTextVNode("标记商品已发布", -1)
+                            ])]),
+                            _: 1
+                          }),
+                          createVNode(_component_el_dropdown_item, { command: "product_unpublished" }, {
+                            default: withCtx(() => [..._cache[32] || (_cache[32] = [
+                              createTextVNode("标记商品未发布", -1)
+                            ])]),
+                            _: 1
+                          }),
+                          createVNode(_component_el_dropdown_item, {
+                            command: "publish",
+                            divided: ""
+                          }, {
+                            default: withCtx(() => [..._cache[33] || (_cache[33] = [
+                              createTextVNode("发布小红书", -1)
+                            ])]),
+                            _: 1
+                          }),
+                          createVNode(_component_el_dropdown_item, { command: "uploadPan" }, {
+                            default: withCtx(() => [..._cache[34] || (_cache[34] = [
+                              createTextVNode("获取网盘链接", -1)
+                            ])]),
+                            _: 1
+                          }),
+                          createVNode(_component_el_dropdown_item, {
+                            command: "delete",
+                            divided: ""
+                          }, {
+                            default: withCtx(() => [..._cache[35] || (_cache[35] = [
+                              createTextVNode("删除", -1)
+                            ])]),
+                            _: 1
+                          })
+                        ]),
+                        _: 1
+                      })
+                    ]),
+                    default: withCtx(() => [
+                      createVNode(_component_el_button, {
+                        size: "small",
+                        disabled: !unref(selectedRows).length,
+                        loading: unref(publishing) || unref(uploadingPan)
+                      }, {
+                        default: withCtx(() => [..._cache[26] || (_cache[26] = [
+                          createTextVNode("批量操作", -1)
+                        ])]),
+                        _: 1
+                      }, 8, ["disabled", "loading"])
+                    ]),
                     _: 1
-                  }),
-                  createVNode(_component_el_button, {
-                    size: "small",
-                    onClick: _cache[8] || (_cache[8] = ($event) => setFlag("xiaohongshu", true))
-                  }, {
-                    default: withCtx(() => [..._cache[28] || (_cache[28] = [
-                      createTextVNode("标记小红书", -1)
-                    ])]),
-                    _: 1
-                  }),
-                  createVNode(_component_el_button, {
-                    size: "small",
-                    onClick: _cache[9] || (_cache[9] = ($event) => setFlag("product", true))
-                  }, {
-                    default: withCtx(() => [..._cache[29] || (_cache[29] = [
-                      createTextVNode("标记商品", -1)
-                    ])]),
-                    _: 1
-                  }),
-                  createVNode(_component_el_button, {
-                    size: "small",
-                    type: "danger",
-                    disabled: !unref(selectedRows).length,
-                    onClick: removeSelected
-                  }, {
-                    default: withCtx(() => [..._cache[30] || (_cache[30] = [
-                      createTextVNode("删除", -1)
-                    ])]),
-                    _: 1
-                  }, 8, ["disabled"])
+                  })
                 ]),
                 createVNode(_component_el_table, {
                   class: "material-data-table",
-                  data: unref(items),
+                  data: unref(pagedItems),
                   loading: unref(loading),
                   height: "100%",
                   border: "",
@@ -44836,15 +46843,89 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                       _: 1
                     }),
                     createVNode(_component_el_table_column, {
-                      prop: "title",
                       label: "标题",
                       "min-width": "140",
                       "show-overflow-tooltip": ""
+                    }, {
+                      default: withCtx(({ row }) => [
+                        createVNode(_component_el_button, {
+                          size: "small",
+                          type: "primary",
+                          link: "",
+                          onClick: ($event) => openEdit(row)
+                        }, {
+                          default: withCtx(() => [
+                            createTextVNode(toDisplayString(row.title), 1)
+                          ]),
+                          _: 2
+                        }, 1032, ["onClick"])
+                      ]),
+                      _: 1
                     }),
                     createVNode(_component_el_table_column, {
                       prop: "product_name",
                       label: "商品名",
                       "min-width": "120",
+                      "show-overflow-tooltip": ""
+                    }),
+                    createVNode(_component_el_table_column, {
+                      label: "小红书",
+                      width: "90",
+                      align: "center"
+                    }, {
+                      default: withCtx(({ row }) => [
+                        createVNode(_component_el_tag, {
+                          type: row.xiaohongshu ? "success" : "info",
+                          size: "small"
+                        }, {
+                          default: withCtx(() => [
+                            createTextVNode(toDisplayString(row.xiaohongshu ? "是" : "否"), 1)
+                          ]),
+                          _: 2
+                        }, 1032, ["type"])
+                      ]),
+                      _: 1
+                    }),
+                    createVNode(_component_el_table_column, {
+                      label: "商品",
+                      width: "80",
+                      align: "center"
+                    }, {
+                      default: withCtx(({ row }) => [
+                        createVNode(_component_el_tag, {
+                          type: row.product ? "success" : "info",
+                          size: "small"
+                        }, {
+                          default: withCtx(() => [
+                            createTextVNode(toDisplayString(row.product ? "是" : "否"), 1)
+                          ]),
+                          _: 2
+                        }, 1032, ["type"])
+                      ]),
+                      _: 1
+                    }),
+                    createVNode(_component_el_table_column, {
+                      prop: "pan_link",
+                      label: "网盘链接",
+                      "min-width": "180",
+                      "show-overflow-tooltip": ""
+                    }),
+                    createVNode(_component_el_table_column, {
+                      prop: "keyword",
+                      label: "关键词",
+                      "min-width": "120",
+                      "show-overflow-tooltip": ""
+                    }),
+                    createVNode(_component_el_table_column, {
+                      prop: "tag",
+                      label: "标签",
+                      "min-width": "140",
+                      "show-overflow-tooltip": ""
+                    }),
+                    createVNode(_component_el_table_column, {
+                      prop: "content",
+                      label: "正文",
+                      "min-width": "200",
                       "show-overflow-tooltip": ""
                     }),
                     createVNode(_component_el_table_column, {
@@ -44862,26 +46943,36 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }, 8, ["data", "loading"]),
-                createBaseVNode("div", _hoisted_13$7, [
+                createBaseVNode("div", _hoisted_13$8, [
                   createBaseVNode("span", null, "当前：图片提示词 · " + toDisplayString(unref(items).length) + " 项", 1),
-                  createBaseVNode("span", null, "已选 " + toDisplayString(unref(selectedRows).length), 1)
+                  createBaseVNode("span", null, "已选 " + toDisplayString(unref(selectedRows).length), 1),
+                  createVNode(_component_el_pagination, {
+                    "current-page": unref(currentPage),
+                    "onUpdate:currentPage": _cache[7] || (_cache[7] = ($event) => /* @__PURE__ */ isRef(currentPage) ? currentPage.value = $event : null),
+                    "page-size": unref(pageSize),
+                    "onUpdate:pageSize": _cache[8] || (_cache[8] = ($event) => /* @__PURE__ */ isRef(pageSize) ? pageSize.value = $event : null),
+                    total: unref(items).length,
+                    "page-sizes": [20, 50, 100, 200],
+                    layout: "total, sizes, prev, pager, next",
+                    small: ""
+                  }, null, 8, ["current-page", "page-size", "total"])
                 ])
-              ])) : (openBlock(), createElementBlock("div", _hoisted_14$6, [
-                createBaseVNode("div", _hoisted_15$6, [
+              ])) : (openBlock(), createElementBlock("div", _hoisted_14$8, [
+                createBaseVNode("div", _hoisted_15$8, [
                   createVNode(_component_el_button, {
                     size: "small",
                     onClick: openDirectory
                   }, {
-                    default: withCtx(() => [..._cache[31] || (_cache[31] = [
+                    default: withCtx(() => [..._cache[36] || (_cache[36] = [
                       createTextVNode("打开图片目录", -1)
                     ])]),
                     _: 1
                   })
                 ]),
-                _cache[32] || (_cache[32] = createBaseVNode("div", { class: "field-hint panel-pad" }, "切换到「作图设置」可配置 ComfyUI、模板、去重与发布目录。", -1))
+                _cache[37] || (_cache[37] = createBaseVNode("div", { class: "field-hint panel-pad" }, "切换到「作图设置」可配置 ComfyUI、模板、去重与发布目录。", -1))
               ]))
             ]),
-            createBaseVNode("div", _hoisted_16$6, [
+            createBaseVNode("div", _hoisted_16$8, [
               createVNode(ImageSettings, {
                 mode: unref(category) === "作图设置" ? "publish" : "publish"
               }, null, 8, ["mode"])
@@ -44890,16 +46981,16 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
         ]),
         createVNode(_component_el_dialog, {
           modelValue: unref(dialogVisible),
-          "onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => /* @__PURE__ */ isRef(dialogVisible) ? dialogVisible.value = $event : null),
+          "onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => /* @__PURE__ */ isRef(dialogVisible) ? dialogVisible.value = $event : null),
           title: "图片提示词",
           width: "720px"
         }, {
           footer: withCtx(() => [
             createVNode(_component_el_button, {
               size: "small",
-              onClick: _cache[17] || (_cache[17] = ($event) => dialogVisible.value = false)
+              onClick: _cache[16] || (_cache[16] = ($event) => dialogVisible.value = false)
             }, {
-              default: withCtx(() => [..._cache[33] || (_cache[33] = [
+              default: withCtx(() => [..._cache[38] || (_cache[38] = [
                 createTextVNode("取消", -1)
               ])]),
               _: 1
@@ -44909,7 +47000,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
               type: "primary",
               onClick: savePrompt
             }, {
-              default: withCtx(() => [..._cache[34] || (_cache[34] = [
+              default: withCtx(() => [..._cache[39] || (_cache[39] = [
                 createTextVNode("保存", -1)
               ])]),
               _: 1
@@ -44922,7 +47013,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                   default: withCtx(() => [
                     createVNode(_component_el_input, {
                       modelValue: unref(editing).title,
-                      "onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => unref(editing).title = $event)
+                      "onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => unref(editing).title = $event)
                     }, null, 8, ["modelValue"])
                   ]),
                   _: 1
@@ -44931,7 +47022,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                   default: withCtx(() => [
                     createVNode(_component_el_input, {
                       modelValue: unref(editing).product_name,
-                      "onUpdate:modelValue": _cache[11] || (_cache[11] = ($event) => unref(editing).product_name = $event)
+                      "onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => unref(editing).product_name = $event)
                     }, null, 8, ["modelValue"])
                   ]),
                   _: 1
@@ -44940,7 +47031,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                   default: withCtx(() => [
                     createVNode(_component_el_input, {
                       modelValue: unref(editing).keyword,
-                      "onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => unref(editing).keyword = $event)
+                      "onUpdate:modelValue": _cache[11] || (_cache[11] = ($event) => unref(editing).keyword = $event)
                     }, null, 8, ["modelValue"])
                   ]),
                   _: 1
@@ -44949,7 +47040,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                   default: withCtx(() => [
                     createVNode(_component_el_input, {
                       modelValue: unref(editing).tag,
-                      "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => unref(editing).tag = $event)
+                      "onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => unref(editing).tag = $event)
                     }, null, 8, ["modelValue"])
                   ]),
                   _: 1
@@ -44958,7 +47049,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                   default: withCtx(() => [
                     createVNode(_component_el_input, {
                       modelValue: unref(editing).content,
-                      "onUpdate:modelValue": _cache[14] || (_cache[14] = ($event) => unref(editing).content = $event),
+                      "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => unref(editing).content = $event),
                       type: "textarea",
                       rows: 4
                     }, null, 8, ["modelValue"])
@@ -44969,7 +47060,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                   default: withCtx(() => [
                     createVNode(_component_el_input, {
                       modelValue: unref(editing).source_path,
-                      "onUpdate:modelValue": _cache[15] || (_cache[15] = ($event) => unref(editing).source_path = $event)
+                      "onUpdate:modelValue": _cache[14] || (_cache[14] = ($event) => unref(editing).source_path = $event)
                     }, null, 8, ["modelValue"])
                   ]),
                   _: 1
@@ -44978,7 +47069,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
                   default: withCtx(() => [
                     createVNode(_component_el_input, {
                       modelValue: unref(editing).prompt,
-                      "onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => unref(editing).prompt = $event),
+                      "onUpdate:modelValue": _cache[15] || (_cache[15] = ($event) => unref(editing).prompt = $event),
                       type: "textarea",
                       rows: 6
                     }, null, 8, ["modelValue"])
@@ -44997,24 +47088,24 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
 });
 const index$d = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  default: _sfc_main$n
+  default: _sfc_main$o
 }, Symbol.toStringTag, { value: "Module" }));
-const _hoisted_1$l = { class: "workspace-layout" };
-const _hoisted_2$l = { class: "workspace-top" };
-const _hoisted_3$k = { class: "workspace-top-back" };
-const _hoisted_4$k = { class: "workspace-top-main" };
-const _hoisted_5$i = { class: "app-toolbar" };
-const _hoisted_6$d = { class: "left" };
-const _hoisted_7$d = { class: "right" };
-const _hoisted_8$d = { class: "workspace-body" };
-const _hoisted_9$b = { class: "workspace-body-inner" };
-const _hoisted_10$a = { class: "workspace-left" };
-const _hoisted_11$8 = { class: "material-panel" };
-const _hoisted_12$8 = { class: "material-toolbar" };
-const _hoisted_13$6 = { class: "material-footer" };
-const _hoisted_14$5 = { class: "workspace-right" };
-const _hoisted_15$5 = { class: "music-settings" };
-const _hoisted_16$5 = { class: "music-template-panel" };
+const _hoisted_1$m = { class: "workspace-layout" };
+const _hoisted_2$m = { class: "workspace-top" };
+const _hoisted_3$l = { class: "workspace-top-back" };
+const _hoisted_4$l = { class: "workspace-top-main" };
+const _hoisted_5$j = { class: "app-toolbar" };
+const _hoisted_6$f = { class: "left" };
+const _hoisted_7$f = { class: "right" };
+const _hoisted_8$f = { class: "workspace-body" };
+const _hoisted_9$d = { class: "workspace-body-inner" };
+const _hoisted_10$c = { class: "workspace-left" };
+const _hoisted_11$a = { class: "material-panel" };
+const _hoisted_12$a = { class: "material-toolbar" };
+const _hoisted_13$7 = { class: "material-footer" };
+const _hoisted_14$7 = { class: "workspace-right" };
+const _hoisted_15$7 = { class: "music-settings" };
+const _hoisted_16$7 = { class: "music-template-panel" };
 const _hoisted_17$4 = { class: "music-template-head" };
 const _hoisted_18$3 = { class: "music-template-count" };
 const _hoisted_19$2 = { class: "music-template-list" };
@@ -45023,10 +47114,10 @@ const _hoisted_21$2 = {
   key: 0,
   class: "music-template-empty"
 };
-const _hoisted_22$1 = { class: "music-template-actions" };
-const _hoisted_23$1 = { class: "music-form panel-pad" };
-const _hoisted_24$1 = { class: "form-grid-2" };
-const _sfc_main$m = /* @__PURE__ */ defineComponent({
+const _hoisted_22$2 = { class: "music-template-actions" };
+const _hoisted_23$2 = { class: "music-form panel-pad" };
+const _hoisted_24$2 = { class: "form-grid-2" };
+const _sfc_main$n = /* @__PURE__ */ defineComponent({
   __name: "index",
   setup(__props) {
     const defaultTemplate = () => ({
@@ -45240,7 +47331,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       const _component_BackToHomeButton = __nuxt_component_0;
       const _component_el_button = ElButton;
-      const _component_el_button_group = ElButtonGroup;
+      const _component_el_button_group = ElButtonGroup$1;
       const _component_el_input_number = ElInputNumber;
       const _component_el_table_column = ElTableColumn;
       const _component_el_table = ElTable;
@@ -45252,14 +47343,14 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
       const _component_el_select = ElSelect;
       const _component_el_form = ElForm;
       const _component_el_dialog = ElDialog;
-      return openBlock(), createElementBlock("div", _hoisted_1$l, [
-        createBaseVNode("div", _hoisted_2$l, [
-          createBaseVNode("div", _hoisted_3$k, [
+      return openBlock(), createElementBlock("div", _hoisted_1$m, [
+        createBaseVNode("div", _hoisted_2$m, [
+          createBaseVNode("div", _hoisted_3$l, [
             createVNode(_component_BackToHomeButton, { onClick: goHome })
           ]),
-          createBaseVNode("div", _hoisted_4$k, [
-            createBaseVNode("div", _hoisted_5$i, [
-              createBaseVNode("div", _hoisted_6$d, [
+          createBaseVNode("div", _hoisted_4$l, [
+            createBaseVNode("div", _hoisted_5$j, [
+              createBaseVNode("div", _hoisted_6$f, [
                 createVNode(_component_el_button_group, null, {
                   default: withCtx(() => [
                     createVNode(_component_el_button, {
@@ -45287,7 +47378,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                 }),
                 _cache[25] || (_cache[25] = createBaseVNode("span", { class: "toolbar-index-file" }, "music/music-index.html", -1))
               ]),
-              createBaseVNode("div", _hoisted_7$d, [
+              createBaseVNode("div", _hoisted_7$f, [
                 createVNode(_component_el_button, {
                   size: "small",
                   type: "success",
@@ -45314,11 +47405,11 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
             ])
           ])
         ]),
-        createBaseVNode("div", _hoisted_8$d, [
-          createBaseVNode("div", _hoisted_9$b, [
-            createBaseVNode("div", _hoisted_10$a, [
-              createBaseVNode("div", _hoisted_11$8, [
-                createBaseVNode("div", _hoisted_12$8, [
+        createBaseVNode("div", _hoisted_8$f, [
+          createBaseVNode("div", _hoisted_9$d, [
+            createBaseVNode("div", _hoisted_10$c, [
+              createBaseVNode("div", _hoisted_11$a, [
+                createBaseVNode("div", _hoisted_12$a, [
                   unref(category) === "歌词素材" ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
                     createVNode(_component_el_button, {
                       size: "small",
@@ -45461,15 +47552,15 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }, 8, ["data", "loading"]),
-                createBaseVNode("div", _hoisted_13$6, [
+                createBaseVNode("div", _hoisted_13$7, [
                   createBaseVNode("span", null, "当前：" + toDisplayString(unref(category)) + " · " + toDisplayString(unref(items).length) + " 项", 1),
                   createBaseVNode("span", null, "已选 " + toDisplayString(unref(selectedRows).length), 1)
                 ])
               ])
             ]),
-            createBaseVNode("div", _hoisted_14$5, [
-              createBaseVNode("div", _hoisted_15$5, [
-                createBaseVNode("div", _hoisted_16$5, [
+            createBaseVNode("div", _hoisted_14$7, [
+              createBaseVNode("div", _hoisted_15$7, [
+                createBaseVNode("div", _hoisted_16$7, [
                   createBaseVNode("div", _hoisted_17$4, [
                     _cache[35] || (_cache[35] = createBaseVNode("span", { class: "music-template-title" }, "提示词模板", -1)),
                     createBaseVNode("span", _hoisted_18$3, toDisplayString(unref(templates).length), 1)
@@ -45493,7 +47584,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                     }), 128)),
                     !unref(templates).length ? (openBlock(), createElementBlock("div", _hoisted_21$2, "暂无模板，点击下方新增")) : createCommentVNode("", true)
                   ]),
-                  createBaseVNode("div", _hoisted_22$1, [
+                  createBaseVNode("div", _hoisted_22$2, [
                     createVNode(_component_el_button, {
                       size: "small",
                       onClick: addTemplate
@@ -45525,7 +47616,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                     })
                   ])
                 ]),
-                createBaseVNode("div", _hoisted_23$1, [
+                createBaseVNode("div", _hoisted_23$2, [
                   createVNode(_component_el_form_item, { label: "名称" }, {
                     default: withCtx(() => [
                       createVNode(_component_el_input, {
@@ -45579,7 +47670,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
                     ]),
                     _: 1
                   }),
-                  createBaseVNode("div", _hoisted_24$1, [
+                  createBaseVNode("div", _hoisted_24$2, [
                     createVNode(_component_el_form_item, { label: "采样步数" }, {
                       default: withCtx(() => [
                         createVNode(_component_el_input_number, {
@@ -45769,7 +47860,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$b = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["__scopeId", "data-v-62e83207"]]);
+const index$b = /* @__PURE__ */ _export_sfc(_sfc_main$n, [["__scopeId", "data-v-62e83207"]]);
 const index$c = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: index$b
@@ -45792,12 +47883,26 @@ const useDictStore = /* @__PURE__ */ defineStore("dict", {
     }
   }
 });
-const _hoisted_1$k = { class: "material-panel" };
-const _hoisted_2$k = ["title"];
-const _hoisted_3$j = { class: "material-toolbar" };
-const _hoisted_4$j = { class: "toolbar-index-file" };
-const _hoisted_5$h = { class: "material-footer" };
-const _sfc_main$l = /* @__PURE__ */ defineComponent({
+const _hoisted_1$l = { class: "material-panel" };
+const _hoisted_2$l = ["title"];
+const _hoisted_3$k = { class: "material-toolbar" };
+const _hoisted_4$k = { class: "toolbar-index-file" };
+const _hoisted_5$i = { class: "material-footer" };
+const _hoisted_6$e = { class: "form-grid-2" };
+const _hoisted_7$e = { class: "form-grid-2" };
+const _hoisted_8$e = { class: "script-batch-heading" };
+const _hoisted_9$c = { class: "form-grid-2" };
+const _hoisted_10$b = { class: "form-grid-2" };
+const _hoisted_11$9 = { class: "ai-dialog-body" };
+const _hoisted_12$9 = { class: "ai-template-list" };
+const _hoisted_13$6 = ["onClick"];
+const _hoisted_14$6 = {
+  key: 0,
+  class: "ai-template-empty"
+};
+const _hoisted_15$6 = { class: "ai-template-actions" };
+const _hoisted_16$6 = { class: "ai-editor" };
+const _sfc_main$m = /* @__PURE__ */ defineComponent({
   __name: "MaterialPanel",
   props: {
     category: {},
@@ -45808,7 +47913,33 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
   setup(__props, { emit: __emit }) {
     const props = __props;
     const emit2 = __emit;
+    const api = useViyaApi();
     const selectedRows = /* @__PURE__ */ ref([]);
+    const idMin = /* @__PURE__ */ ref();
+    const idMax = /* @__PURE__ */ ref();
+    const importing = /* @__PURE__ */ ref(false);
+    const scriptVisible = /* @__PURE__ */ ref(false);
+    const scriptEditingId = /* @__PURE__ */ ref();
+    const scriptKeepAdding = /* @__PURE__ */ ref(false);
+    const savingScript = /* @__PURE__ */ ref(false);
+    const scriptForm = /* @__PURE__ */ reactive({
+      title: "",
+      subtitle1: "",
+      subtitle2: "",
+      content: "",
+      voiceover: "",
+      comment: ""
+    });
+    const batchVisible = /* @__PURE__ */ ref(false);
+    const batchForms = /* @__PURE__ */ ref([]);
+    const batchSaving = /* @__PURE__ */ ref(false);
+    const aiVisible = /* @__PURE__ */ ref(false);
+    const aiTemplates = /* @__PURE__ */ reactive({});
+    const aiCurrentName = /* @__PURE__ */ ref("");
+    const aiPrompt = /* @__PURE__ */ ref("");
+    const aiResult = /* @__PURE__ */ ref("");
+    const aiGenerating = /* @__PURE__ */ ref(false);
+    const isText = computed(() => props.category === "文案素材");
     const pageFile = computed(() => {
       if (props.category === "文案素材") return "video/video-text-table.html";
       if (props.category === "视频素材") return "video/video-table.html";
@@ -45818,39 +47949,354 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
       selectedRows.value = rows;
       emit2("update:selected", rows);
     };
-    const toggleEnabled = (row) => {
-      row.enabled = !row.enabled;
+    const clearSelection = () => {
+      selectedRows.value = [];
+      emit2("update:selected", []);
+      emit2("reload");
+    };
+    const selectByIdRange = (selected) => {
+      if (!selected) {
+        clearSelection();
+        return;
+      }
+      const rows = props.items.filter((row) => {
+        return (idMin.value === void 0 || row.id >= idMin.value) && (idMax.value === void 0 || row.id <= idMax.value);
+      });
+      selectedRows.value = rows;
+      emit2("update:selected", rows);
+    };
+    const toggleEnabled = async (row) => {
+      if (!isText.value) {
+        row.enabled = !row.enabled;
+        return;
+      }
+      const enabled = !row.enabled;
+      try {
+        await api.setScriptsEnabled([row.id], enabled);
+        row.enabled = enabled;
+        emit2("reload");
+      } catch (error) {
+        ElMessage.error(error?.message || "操作失败");
+      }
+    };
+    const importScripts = async () => {
+      importing.value = true;
+      try {
+        const res = await api.importScripts();
+        ElMessage.success(res?.message || "导入完成");
+        emit2("reload");
+      } catch (error) {
+        ElMessage.error(error?.message || "导入失败");
+      } finally {
+        importing.value = false;
+      }
+    };
+    const openScriptDialog = (row, keepAdding = false) => {
+      scriptEditingId.value = row?.id;
+      scriptKeepAdding.value = keepAdding;
+      Object.assign(scriptForm, {
+        title: "",
+        subtitle1: "",
+        subtitle2: "",
+        content: "",
+        voiceover: "",
+        comment: ""
+      });
+      scriptVisible.value = true;
+    };
+    const saveScript = async () => {
+      savingScript.value = true;
+      try {
+        const payload = { ...scriptForm };
+        if (scriptEditingId.value === void 0) await api.createScript(payload);
+        else await api.updateScript(scriptEditingId.value, payload);
+        ElMessage.success("已保存");
+        emit2("reload");
+        if (scriptKeepAdding.value && scriptEditingId.value === void 0) {
+          Object.assign(scriptForm, { title: "", subtitle1: "", subtitle2: "", content: "", voiceover: "", comment: "" });
+        } else {
+          scriptVisible.value = false;
+        }
+      } catch (error) {
+        ElMessage.error(error?.message || "保存失败");
+      } finally {
+        savingScript.value = false;
+      }
+    };
+    const openBatchEdit = () => {
+      batchForms.value = selectedRows.value.map((row) => ({
+        id: row.id,
+        title: row.title || "",
+        subtitle1: row.subtitle1 || "",
+        subtitle2: row.subtitle2 || "",
+        content: row.content || "",
+        voiceover: row.voiceover || "",
+        comment: row.comment || ""
+      }));
+      batchVisible.value = true;
+    };
+    const saveBatch = async () => {
+      batchSaving.value = true;
+      try {
+        await Promise.all(batchForms.value.map((form) => {
+          const { id, ...data } = form;
+          return api.updateScript(id, data);
+        }));
+        ElMessage.success("批量保存完成");
+        batchVisible.value = false;
+        emit2("reload");
+      } catch (error) {
+        ElMessage.error(error?.message || "保存失败");
+      } finally {
+        batchSaving.value = false;
+      }
+    };
+    const setSelectedEnabled = async (command) => {
+      const ids = selectedRows.value.map((row) => row.id);
+      if (!ids.length) return;
+      if (command === "batch-edit") {
+        openBatchEdit();
+        return;
+      }
+      if (command === "delete") {
+        try {
+          await ElMessageBox.confirm(`确定删除选中的 ${ids.length} 条文案？`, "提示", { type: "warning" });
+        } catch {
+          return;
+        }
+        try {
+          await Promise.all(ids.map((id) => api.deleteScript(id)));
+          ElMessage.success("已删除");
+          clearSelection();
+        } catch (error) {
+          ElMessage.error(error?.message || "删除失败");
+        }
+        return;
+      }
+      try {
+        await api.setScriptsEnabled(ids, command === "enable");
+        ElMessage.success(command === "enable" ? "已设为启用" : "已设为不启用");
+        emit2("reload");
+      } catch (error) {
+        ElMessage.error(error?.message || "操作失败");
+      }
+    };
+    const templateList = computed(() => Object.keys(aiTemplates).map((name) => ({ name, prompt: aiTemplates[name] })));
+    const selectAiTemplate = (row) => {
+      aiCurrentName.value = row.name;
+      aiPrompt.value = String(row.prompt || "").trim() || "请围绕{关键词}生成文案";
+    };
+    const onAiOpen = async () => {
+      aiResult.value = "";
+      try {
+        const res = await api.getCopywritingTemplate();
+        Object.keys(aiTemplates).forEach((key) => delete aiTemplates[key]);
+        Object.assign(aiTemplates, res.data?.template || {});
+        const names2 = Object.keys(aiTemplates);
+        if (names2.length) selectAiTemplate({ name: names2[0], prompt: aiTemplates[names2[0]] });
+      } catch (error) {
+        ElMessage.error(error?.message || "模板加载失败");
+      }
+    };
+    const addAiTemplate = async () => {
+      try {
+        const { value } = await ElMessageBox.prompt("模板名称", "新增文案模板");
+        if (!value) return;
+        aiTemplates[value] = aiPrompt.value || "请围绕{关键词}生成文案";
+        aiCurrentName.value = value;
+      } catch {
+      }
+    };
+    const removeAiTemplate = () => {
+      if (!aiCurrentName.value) return;
+      delete aiTemplates[aiCurrentName.value];
+      aiCurrentName.value = "";
+      aiPrompt.value = "";
+    };
+    const saveAiTemplates = async () => {
+      if (aiCurrentName.value) aiTemplates[aiCurrentName.value] = aiPrompt.value;
+      try {
+        await api.saveCopywritingTemplate({ ...aiTemplates });
+        ElMessage.success("文案模板已保存");
+      } catch (error) {
+        ElMessage.error(error?.message || "保存失败");
+      }
+    };
+    const generateAi = async () => {
+      if (!aiPrompt.value.trim()) {
+        ElMessage.warning("请填写提示词");
+        return;
+      }
+      aiGenerating.value = true;
+      try {
+        const res = await api.generate({ prompt: aiPrompt.value });
+        aiResult.value = res.data?.text || "";
+      } catch (error) {
+        ElMessage.error(error?.message || "生成失败");
+      } finally {
+        aiGenerating.value = false;
+      }
+    };
+    const useAiAsScript = async () => {
+      if (!aiResult.value) return;
+      const title = aiResult.value.split("\n")[0].slice(0, 30) || "AI 文案";
+      try {
+        await api.createScript({ title, content: aiResult.value, voiceover: "" });
+        ElMessage.success("已保存到文案库");
+        aiVisible.value = false;
+        emit2("reload");
+      } catch (error) {
+        ElMessage.error(error?.message || "保存失败");
+      }
     };
     return (_ctx, _cache) => {
       const _component_el_button = ElButton;
+      const _component_el_input_number = ElInputNumber;
+      const _component_el_dropdown_item = ElDropdownItem;
+      const _component_el_dropdown_menu = ElDropdownMenu;
+      const _component_el_dropdown = ElDropdown;
       const _component_el_table_column = ElTableColumn;
       const _component_el_tag = ElTag;
       const _component_el_table = ElTable;
-      return openBlock(), createElementBlock("div", _hoisted_1$k, [
+      const _component_el_input = ElInput;
+      const _component_el_form_item = ElFormItem;
+      const _component_el_form = ElForm;
+      const _component_el_checkbox = ElCheckbox;
+      const _component_el_dialog = ElDialog;
+      const _component_el_alert = ElAlert;
+      return openBlock(), createElementBlock("div", _hoisted_1$l, [
         createBaseVNode("div", {
           class: "viya-page-file",
           title: unref(pageFile)
-        }, toDisplayString(unref(pageFile)), 9, _hoisted_2$k),
-        createBaseVNode("div", _hoisted_3$j, [
+        }, toDisplayString(unref(pageFile)), 9, _hoisted_2$l),
+        createBaseVNode("div", _hoisted_3$k, [
           createVNode(_component_el_button, {
             size: "small",
             onClick: _cache[0] || (_cache[0] = ($event) => emit2("reload"))
           }, {
-            default: withCtx(() => [..._cache[1] || (_cache[1] = [
+            default: withCtx(() => [..._cache[22] || (_cache[22] = [
               createTextVNode("刷新", -1)
             ])]),
             _: 1
           }),
-          createVNode(_component_el_button, {
-            size: "small",
-            disabled: !unref(selectedRows).length
-          }, {
-            default: withCtx(() => [..._cache[2] || (_cache[2] = [
-              createTextVNode("批量操作", -1)
-            ])]),
-            _: 1
-          }, 8, ["disabled"]),
-          createBaseVNode("span", _hoisted_4$j, toDisplayString(unref(pageFile)), 1)
+          unref(isText) ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
+            createVNode(_component_el_button, {
+              size: "small",
+              loading: unref(importing),
+              onClick: importScripts
+            }, {
+              default: withCtx(() => [..._cache[23] || (_cache[23] = [
+                createTextVNode("导入", -1)
+              ])]),
+              _: 1
+            }, 8, ["loading"]),
+            createVNode(_component_el_button, {
+              size: "small",
+              onClick: _cache[1] || (_cache[1] = ($event) => openScriptDialog(void 0, true))
+            }, {
+              default: withCtx(() => [..._cache[24] || (_cache[24] = [
+                createTextVNode("添加", -1)
+              ])]),
+              _: 1
+            }),
+            createVNode(_component_el_button, {
+              size: "small",
+              onClick: _cache[2] || (_cache[2] = ($event) => aiVisible.value = true)
+            }, {
+              default: withCtx(() => [..._cache[25] || (_cache[25] = [
+                createTextVNode("AI 文案", -1)
+              ])]),
+              _: 1
+            }),
+            createVNode(_component_el_input_number, {
+              modelValue: unref(idMin),
+              "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => /* @__PURE__ */ isRef(idMin) ? idMin.value = $event : null),
+              min: 0,
+              controls: false,
+              size: "small",
+              placeholder: "ID 最小",
+              style: { "width": "84px" }
+            }, null, 8, ["modelValue"]),
+            createVNode(_component_el_input_number, {
+              modelValue: unref(idMax),
+              "onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => /* @__PURE__ */ isRef(idMax) ? idMax.value = $event : null),
+              min: 0,
+              controls: false,
+              size: "small",
+              placeholder: "ID 最大",
+              style: { "width": "84px" }
+            }, null, 8, ["modelValue"]),
+            createVNode(_component_el_button, {
+              size: "small",
+              onClick: _cache[5] || (_cache[5] = ($event) => selectByIdRange(true))
+            }, {
+              default: withCtx(() => [..._cache[26] || (_cache[26] = [
+                createTextVNode("选中", -1)
+              ])]),
+              _: 1
+            }),
+            createVNode(_component_el_button, {
+              size: "small",
+              onClick: _cache[6] || (_cache[6] = ($event) => selectByIdRange(false))
+            }, {
+              default: withCtx(() => [..._cache[27] || (_cache[27] = [
+                createTextVNode("取消", -1)
+              ])]),
+              _: 1
+            }),
+            createVNode(_component_el_dropdown, {
+              trigger: "click",
+              onCommand: setSelectedEnabled
+            }, {
+              dropdown: withCtx(() => [
+                createVNode(_component_el_dropdown_menu, null, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_dropdown_item, { command: "batch-edit" }, {
+                      default: withCtx(() => [..._cache[29] || (_cache[29] = [
+                        createTextVNode("批量编辑", -1)
+                      ])]),
+                      _: 1
+                    }),
+                    createVNode(_component_el_dropdown_item, { command: "enable" }, {
+                      default: withCtx(() => [..._cache[30] || (_cache[30] = [
+                        createTextVNode("设为启用", -1)
+                      ])]),
+                      _: 1
+                    }),
+                    createVNode(_component_el_dropdown_item, { command: "disable" }, {
+                      default: withCtx(() => [..._cache[31] || (_cache[31] = [
+                        createTextVNode("设为不启用", -1)
+                      ])]),
+                      _: 1
+                    }),
+                    createVNode(_component_el_dropdown_item, {
+                      command: "delete",
+                      divided: ""
+                    }, {
+                      default: withCtx(() => [..._cache[32] || (_cache[32] = [
+                        createTextVNode("删除", -1)
+                      ])]),
+                      _: 1
+                    })
+                  ]),
+                  _: 1
+                })
+              ]),
+              default: withCtx(() => [
+                createVNode(_component_el_button, {
+                  size: "small",
+                  disabled: !unref(selectedRows).length
+                }, {
+                  default: withCtx(() => [..._cache[28] || (_cache[28] = [
+                    createTextVNode("批量操作", -1)
+                  ])]),
+                  _: 1
+                }, 8, ["disabled"])
+              ]),
+              _: 1
+            })
+          ], 64)) : createCommentVNode("", true),
+          createBaseVNode("span", _hoisted_4$k, toDisplayString(unref(pageFile)), 1)
         ]),
         createVNode(_component_el_table, {
           class: "material-data-table",
@@ -45862,7 +48308,7 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
           size: "small",
           onSelectionChange
         }, {
-          empty: withCtx(() => [..._cache[3] || (_cache[3] = [
+          empty: withCtx(() => [..._cache[33] || (_cache[33] = [
             createBaseVNode("div", { class: "table-empty" }, "暂无数据，请确认后端 API 已启动", -1)
           ])]),
           default: withCtx(() => [
@@ -45945,15 +48391,1110 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
           ]),
           _: 1
         }, 8, ["data", "loading"]),
-        createBaseVNode("div", _hoisted_5$h, [
+        createBaseVNode("div", _hoisted_5$i, [
           createBaseVNode("span", null, "当前：" + toDisplayString(__props.category) + " · " + toDisplayString(__props.items.length) + " 项", 1),
           createBaseVNode("span", null, "已选 " + toDisplayString(unref(selectedRows).length), 1)
-        ])
+        ]),
+        createVNode(_component_el_dialog, {
+          modelValue: unref(scriptVisible),
+          "onUpdate:modelValue": _cache[15] || (_cache[15] = ($event) => /* @__PURE__ */ isRef(scriptVisible) ? scriptVisible.value = $event : null),
+          title: unref(scriptEditingId) === void 0 ? "添加文案" : "编辑文案",
+          width: "860px",
+          "append-to-body": ""
+        }, {
+          footer: withCtx(() => [
+            unref(scriptEditingId) === void 0 ? (openBlock(), createBlock(_component_el_checkbox, {
+              key: 0,
+              modelValue: unref(scriptKeepAdding),
+              "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => /* @__PURE__ */ isRef(scriptKeepAdding) ? scriptKeepAdding.value = $event : null)
+            }, {
+              default: withCtx(() => [..._cache[34] || (_cache[34] = [
+                createTextVNode("保存后继续添加", -1)
+              ])]),
+              _: 1
+            }, 8, ["modelValue"])) : createCommentVNode("", true),
+            createVNode(_component_el_button, {
+              size: "small",
+              onClick: _cache[14] || (_cache[14] = ($event) => scriptVisible.value = false)
+            }, {
+              default: withCtx(() => [..._cache[35] || (_cache[35] = [
+                createTextVNode("取消", -1)
+              ])]),
+              _: 1
+            }),
+            createVNode(_component_el_button, {
+              size: "small",
+              type: "primary",
+              loading: unref(savingScript),
+              onClick: saveScript
+            }, {
+              default: withCtx(() => [..._cache[36] || (_cache[36] = [
+                createTextVNode("保存", -1)
+              ])]),
+              _: 1
+            }, 8, ["loading"])
+          ]),
+          default: withCtx(() => [
+            createVNode(_component_el_form, { "label-width": "80px" }, {
+              default: withCtx(() => [
+                createVNode(_component_el_form_item, { label: "标题" }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_input, {
+                      modelValue: unref(scriptForm).title,
+                      "onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => unref(scriptForm).title = $event),
+                      placeholder: "文案标题"
+                    }, null, 8, ["modelValue"])
+                  ]),
+                  _: 1
+                }),
+                createBaseVNode("div", _hoisted_6$e, [
+                  createVNode(_component_el_form_item, { label: "小标题1" }, {
+                    default: withCtx(() => [
+                      createVNode(_component_el_input, {
+                        modelValue: unref(scriptForm).subtitle1,
+                        "onUpdate:modelValue": _cache[8] || (_cache[8] = ($event) => unref(scriptForm).subtitle1 = $event)
+                      }, null, 8, ["modelValue"])
+                    ]),
+                    _: 1
+                  }),
+                  createVNode(_component_el_form_item, { label: "小标题2" }, {
+                    default: withCtx(() => [
+                      createVNode(_component_el_input, {
+                        modelValue: unref(scriptForm).subtitle2,
+                        "onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => unref(scriptForm).subtitle2 = $event)
+                      }, null, 8, ["modelValue"])
+                    ]),
+                    _: 1
+                  })
+                ]),
+                createBaseVNode("div", _hoisted_7$e, [
+                  createVNode(_component_el_form_item, { label: "文案" }, {
+                    default: withCtx(() => [
+                      createVNode(_component_el_input, {
+                        modelValue: unref(scriptForm).content,
+                        "onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => unref(scriptForm).content = $event),
+                        type: "textarea",
+                        rows: 9,
+                        placeholder: "正文。空行=换画面；| = 软换行（仅字幕拆分）"
+                      }, null, 8, ["modelValue"])
+                    ]),
+                    _: 1
+                  }),
+                  createVNode(_component_el_form_item, { label: "配音" }, {
+                    default: withCtx(() => [
+                      createVNode(_component_el_input, {
+                        modelValue: unref(scriptForm).voiceover,
+                        "onUpdate:modelValue": _cache[11] || (_cache[11] = ($event) => unref(scriptForm).voiceover = $event),
+                        type: "textarea",
+                        rows: 9,
+                        placeholder: "可选。留空则使用文案正文配音"
+                      }, null, 8, ["modelValue"])
+                    ]),
+                    _: 1
+                  })
+                ]),
+                createVNode(_component_el_form_item, { label: "评论引导" }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_input, {
+                      modelValue: unref(scriptForm).comment,
+                      "onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => unref(scriptForm).comment = $event),
+                      type: "textarea",
+                      rows: 3
+                    }, null, 8, ["modelValue"])
+                  ]),
+                  _: 1
+                })
+              ]),
+              _: 1
+            })
+          ]),
+          _: 1
+        }, 8, ["modelValue", "title"]),
+        createVNode(_component_el_dialog, {
+          modelValue: unref(batchVisible),
+          "onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => /* @__PURE__ */ isRef(batchVisible) ? batchVisible.value = $event : null),
+          title: "批量编辑文案",
+          width: "960px",
+          top: "5vh",
+          "append-to-body": ""
+        }, {
+          footer: withCtx(() => [
+            createVNode(_component_el_button, {
+              size: "small",
+              onClick: _cache[16] || (_cache[16] = ($event) => batchVisible.value = false)
+            }, {
+              default: withCtx(() => [..._cache[37] || (_cache[37] = [
+                createTextVNode("取消", -1)
+              ])]),
+              _: 1
+            }),
+            createVNode(_component_el_button, {
+              size: "small",
+              type: "primary",
+              loading: unref(batchSaving),
+              onClick: saveBatch
+            }, {
+              default: withCtx(() => [..._cache[38] || (_cache[38] = [
+                createTextVNode("保存全部", -1)
+              ])]),
+              _: 1
+            }, 8, ["loading"])
+          ]),
+          default: withCtx(() => [
+            createVNode(_component_el_alert, {
+              type: "info",
+              closable: false,
+              title: `已选择 ${unref(batchForms).length} 条文案，可从上往下依次修改后统一保存`
+            }, null, 8, ["title"]),
+            (openBlock(true), createElementBlock(Fragment, null, renderList(unref(batchForms), (form, index2) => {
+              return openBlock(), createElementBlock("div", {
+                key: form.id,
+                class: "script-batch-item"
+              }, [
+                createBaseVNode("div", _hoisted_8$e, "第 " + toDisplayString(index2 + 1) + " 条", 1),
+                createVNode(_component_el_form, {
+                  "label-width": "70px",
+                  size: "small"
+                }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_form_item, { label: "标题" }, {
+                      default: withCtx(() => [
+                        createVNode(_component_el_input, {
+                          modelValue: form.title,
+                          "onUpdate:modelValue": ($event) => form.title = $event
+                        }, null, 8, ["modelValue", "onUpdate:modelValue"])
+                      ]),
+                      _: 2
+                    }, 1024),
+                    createBaseVNode("div", _hoisted_9$c, [
+                      createVNode(_component_el_form_item, { label: "小标题1" }, {
+                        default: withCtx(() => [
+                          createVNode(_component_el_input, {
+                            modelValue: form.subtitle1,
+                            "onUpdate:modelValue": ($event) => form.subtitle1 = $event
+                          }, null, 8, ["modelValue", "onUpdate:modelValue"])
+                        ]),
+                        _: 2
+                      }, 1024),
+                      createVNode(_component_el_form_item, { label: "小标题2" }, {
+                        default: withCtx(() => [
+                          createVNode(_component_el_input, {
+                            modelValue: form.subtitle2,
+                            "onUpdate:modelValue": ($event) => form.subtitle2 = $event
+                          }, null, 8, ["modelValue", "onUpdate:modelValue"])
+                        ]),
+                        _: 2
+                      }, 1024)
+                    ]),
+                    createBaseVNode("div", _hoisted_10$b, [
+                      createVNode(_component_el_form_item, { label: "文案" }, {
+                        default: withCtx(() => [
+                          createVNode(_component_el_input, {
+                            modelValue: form.content,
+                            "onUpdate:modelValue": ($event) => form.content = $event,
+                            type: "textarea",
+                            rows: 5
+                          }, null, 8, ["modelValue", "onUpdate:modelValue"])
+                        ]),
+                        _: 2
+                      }, 1024),
+                      createVNode(_component_el_form_item, { label: "配音" }, {
+                        default: withCtx(() => [
+                          createVNode(_component_el_input, {
+                            modelValue: form.voiceover,
+                            "onUpdate:modelValue": ($event) => form.voiceover = $event,
+                            type: "textarea",
+                            rows: 5
+                          }, null, 8, ["modelValue", "onUpdate:modelValue"])
+                        ]),
+                        _: 2
+                      }, 1024)
+                    ]),
+                    createVNode(_component_el_form_item, { label: "评论引导" }, {
+                      default: withCtx(() => [
+                        createVNode(_component_el_input, {
+                          modelValue: form.comment,
+                          "onUpdate:modelValue": ($event) => form.comment = $event,
+                          type: "textarea",
+                          rows: 2
+                        }, null, 8, ["modelValue", "onUpdate:modelValue"])
+                      ]),
+                      _: 2
+                    }, 1024)
+                  ]),
+                  _: 2
+                }, 1024)
+              ]);
+            }), 128))
+          ]),
+          _: 1
+        }, 8, ["modelValue"]),
+        createVNode(_component_el_dialog, {
+          modelValue: unref(aiVisible),
+          "onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => /* @__PURE__ */ isRef(aiVisible) ? aiVisible.value = $event : null),
+          title: "AI 文案",
+          width: "860px",
+          "append-to-body": "",
+          onOpen: onAiOpen
+        }, {
+          footer: withCtx(() => [
+            createVNode(_component_el_button, {
+              size: "small",
+              onClick: _cache[20] || (_cache[20] = ($event) => aiVisible.value = false)
+            }, {
+              default: withCtx(() => [..._cache[43] || (_cache[43] = [
+                createTextVNode("关闭", -1)
+              ])]),
+              _: 1
+            }),
+            createVNode(_component_el_button, {
+              size: "small",
+              type: "success",
+              disabled: !unref(aiResult),
+              onClick: useAiAsScript
+            }, {
+              default: withCtx(() => [..._cache[44] || (_cache[44] = [
+                createTextVNode("保存为文案", -1)
+              ])]),
+              _: 1
+            }, 8, ["disabled"])
+          ]),
+          default: withCtx(() => [
+            createBaseVNode("div", _hoisted_11$9, [
+              createBaseVNode("div", _hoisted_12$9, [
+                (openBlock(true), createElementBlock(Fragment, null, renderList(unref(templateList), (item) => {
+                  return openBlock(), createElementBlock("div", {
+                    key: item.name,
+                    class: normalizeClass(["ai-template-item", { "is-active": unref(aiCurrentName) === item.name }]),
+                    onClick: ($event) => selectAiTemplate(item)
+                  }, toDisplayString(item.name), 11, _hoisted_13$6);
+                }), 128)),
+                !unref(templateList).length ? (openBlock(), createElementBlock("div", _hoisted_14$6, "暂无模板")) : createCommentVNode("", true),
+                createBaseVNode("div", _hoisted_15$6, [
+                  createVNode(_component_el_button, {
+                    size: "small",
+                    onClick: addAiTemplate
+                  }, {
+                    default: withCtx(() => [..._cache[39] || (_cache[39] = [
+                      createTextVNode("新增", -1)
+                    ])]),
+                    _: 1
+                  }),
+                  createVNode(_component_el_button, {
+                    size: "small",
+                    onClick: saveAiTemplates
+                  }, {
+                    default: withCtx(() => [..._cache[40] || (_cache[40] = [
+                      createTextVNode("保存", -1)
+                    ])]),
+                    _: 1
+                  }),
+                  createVNode(_component_el_button, {
+                    size: "small",
+                    type: "danger",
+                    plain: "",
+                    onClick: removeAiTemplate
+                  }, {
+                    default: withCtx(() => [..._cache[41] || (_cache[41] = [
+                      createTextVNode("删除", -1)
+                    ])]),
+                    _: 1
+                  })
+                ])
+              ]),
+              createBaseVNode("div", _hoisted_16$6, [
+                createVNode(_component_el_form, {
+                  "label-width": "70px",
+                  size: "small"
+                }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_form_item, { label: "提示词" }, {
+                      default: withCtx(() => [
+                        createVNode(_component_el_input, {
+                          modelValue: unref(aiPrompt),
+                          "onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => /* @__PURE__ */ isRef(aiPrompt) ? aiPrompt.value = $event : null),
+                          type: "textarea",
+                          rows: 8,
+                          placeholder: "支持 {关键词} 等占位"
+                        }, null, 8, ["modelValue"])
+                      ]),
+                      _: 1
+                    }),
+                    createVNode(_component_el_form_item, null, {
+                      default: withCtx(() => [
+                        createVNode(_component_el_button, {
+                          type: "primary",
+                          loading: unref(aiGenerating),
+                          onClick: generateAi
+                        }, {
+                          default: withCtx(() => [..._cache[42] || (_cache[42] = [
+                            createTextVNode("生成", -1)
+                          ])]),
+                          _: 1
+                        }, 8, ["loading"])
+                      ]),
+                      _: 1
+                    }),
+                    createVNode(_component_el_form_item, { label: "结果" }, {
+                      default: withCtx(() => [
+                        createVNode(_component_el_input, {
+                          modelValue: unref(aiResult),
+                          "onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => /* @__PURE__ */ isRef(aiResult) ? aiResult.value = $event : null),
+                          type: "textarea",
+                          rows: 10
+                        }, null, 8, ["modelValue"])
+                      ]),
+                      _: 1
+                    })
+                  ]),
+                  _: 1
+                })
+              ])
+            ])
+          ]),
+          _: 1
+        }, 8, ["modelValue"])
       ]);
     };
   }
 });
-const MaterialPanel = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["__scopeId", "data-v-c6fdb9b6"]]);
+const MaterialPanel = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["__scopeId", "data-v-59c3b533"]]);
+const _hoisted_1$k = { class: "layer-editor" };
+const _hoisted_2$k = { class: "layer-editor-left" };
+const _hoisted_3$j = ["src"];
+const _hoisted_4$j = { class: "field-hint" };
+const _hoisted_5$h = { class: "layer-toolbar" };
+const _hoisted_6$d = { class: "layer-list" };
+const _hoisted_7$d = ["onClick"];
+const _hoisted_8$d = {
+  key: 0,
+  class: "layer-list-empty"
+};
+const _hoisted_9$b = {
+  key: 0,
+  class: "layer-preset-bar"
+};
+const _hoisted_10$a = { class: "layer-preset-actions" };
+const _hoisted_11$8 = {
+  key: 0,
+  class: "layer-editor-right"
+};
+const _hoisted_12$8 = {
+  key: 1,
+  class: "layer-editor-right layer-editor-empty"
+};
+const _sfc_main$l = /* @__PURE__ */ defineComponent({
+  __name: "LayerEditor",
+  props: {
+    kind: {}
+  },
+  setup(__props) {
+    const props = __props;
+    const api = useViyaApi();
+    const dictStore = useDictStore();
+    const settingStore = useVideoSettingStore();
+    const setting = computed(() => settingStore.setting);
+    const dict = computed(() => dictStore.options || {});
+    const isCover = computed(() => props.kind === "cover");
+    const layersKey = computed(() => isCover.value ? "cover_layers" : "template_layers");
+    const enabledKey = computed(() => isCover.value ? "cover_enabled" : "template_enabled");
+    const mediaKey = computed(() => isCover.value ? "cover_media_paths" : "template_media_paths");
+    const previewTypes = ["纯文本", "随机文本", '自动取"标题"列', '自动取"文案"列', "图片"];
+    const fonts = computed(() => dict.value.fonts?.length ? dict.value.fonts : ["STKaiti", "SimSun", "SimHei", "Microsoft YaHei", "KaiTi"]);
+    const colors = computed(() => dict.value.colors?.length ? dict.value.colors : ["#FFFF00", "#FFFFFF", "#000000", "#FF0000", "#00FF00", "#00FFFF", "#FF00FF", "#FFA500"]);
+    const layers = computed(() => {
+      const value = setting.value?.[layersKey.value];
+      return Array.isArray(value) ? value : [];
+    });
+    const currentIndex = /* @__PURE__ */ ref(0);
+    const current = computed(() => layers.value[currentIndex.value] || null);
+    watch(layers, (list) => {
+      if (currentIndex.value >= list.length) currentIndex.value = Math.max(0, list.length - 1);
+    }, { deep: true });
+    const canvasW = computed(() => Number(setting.value?.width || 1080));
+    const canvasH = computed(() => Number(setting.value?.height || 1920));
+    const previewScale = computed(() => Math.min(240 / Math.max(1, canvasW.value), 250 / Math.max(1, canvasH.value)));
+    const canvasStyle = computed(() => ({
+      width: `${Math.max(1, Math.round(canvasW.value * previewScale.value))}px`,
+      height: `${Math.max(1, Math.round(canvasH.value * previewScale.value))}px`,
+      aspectRatio: `${canvasW.value} / ${canvasH.value}`
+    }));
+    const isImageLayer = (layer) => String(layer?.preview_type || "") === "图片";
+    const wrapPreviewText = (text, maxChars) => {
+      const src = String(text || "");
+      const size = Math.max(1, parseInt(String(maxChars), 10) || 12);
+      const lines = [];
+      for (let i = 0; i < src.length; i += size) lines.push(src.slice(i, i + size));
+      return lines.join("\n");
+    };
+    const displayText = (layer) => {
+      if (!layer) return "";
+      let text = String(layer.text || "");
+      const type4 = String(layer.preview_type || "");
+      if (type4 === '自动取"标题"列' && !text) text = "自动取文案标题";
+      if (type4 === '自动取"文案"列' && !text) text = "自动取文案内容";
+      if (type4 === "随机文本" && !text) text = "随机文本示例";
+      return wrapPreviewText(text, layer.max_chars_per_line);
+    };
+    const pathToFileUrl = (path) => {
+      const value = String(path || "").trim();
+      if (!value) return "";
+      if (/^(https?:|data:|blob:|file:)/i.test(value)) return value;
+      const normalized = value.replace(/\\/g, "/");
+      if (/^[A-Za-z]:/.test(normalized)) return `file:///${normalized}`;
+      if (normalized.startsWith("/")) return `file://${normalized}`;
+      return normalized;
+    };
+    const layerMediaUrl = (layer) => pathToFileUrl(layer?.media_paths?.[0] || "");
+    const textLayerStyle = (layer) => {
+      const scale = previewScale.value;
+      const fontPx = Math.max(10, Math.round(Number(layer.size || 40) * scale));
+      const stroke = Math.max(0, Number(layer.stroke || 0) * scale);
+      const strokeColor = layer.stroke_color || "#000";
+      const pos = String(layer.position || "center");
+      const mx = Math.round(Number(layer.margin_x || 24) * scale);
+      const style = {
+        color: layer.color || "#FFFF00",
+        fontFamily: layer.font || "STKaiti, sans-serif",
+        fontSize: `${fontPx}px`,
+        fontWeight: layer.bold ? "700" : "400",
+        fontStyle: layer.italic ? "italic" : "normal",
+        textAlign: layer.text_align || "center",
+        left: `${mx}px`,
+        right: `${mx}px`,
+        textShadow: stroke > 0 ? [`-${stroke}px 0 ${strokeColor}`, `${stroke}px 0 ${strokeColor}`, `0 -${stroke}px ${strokeColor}`, `0 ${stroke}px ${strokeColor}`].join(",") : "none"
+      };
+      if (pos === "top") style.top = `${Math.round(Number(layer.margin_y || 40) * scale)}px`;
+      else if (pos === "bottom") style.bottom = `${Math.round(Number(layer.offset_bottom || 60) * scale)}px`;
+      else {
+        style.top = "50%";
+        style.transform = `translateY(calc(-50% + ${Math.round(Number(layer.offset_center || 0) * scale)}px))`;
+      }
+      return style;
+    };
+    const imageLayerStyle = (layer) => {
+      const scale = previewScale.value;
+      const imgScale = Number(layer.image_scale || 100) / 100;
+      const pos = String(layer.position || "center");
+      const align = layer.text_align || "center";
+      const mx = Math.round(Number(layer.margin_x || 24) * scale);
+      const style = {
+        width: `${Math.round(100 * imgScale)}%`,
+        maxHeight: `${Math.round(100 * imgScale)}%`
+      };
+      if (align === "left") {
+        style.left = `${mx}px`;
+        style.right = "auto";
+      } else if (align === "right") {
+        style.right = `${mx}px`;
+        style.left = "auto";
+      } else {
+        style.left = "50%";
+        style.transform = "translateX(-50%)";
+      }
+      if (pos === "top") style.top = `${Math.round(Number(layer.margin_y || 40) * scale)}px`;
+      else if (pos === "bottom") style.bottom = `${Math.round(Number(layer.offset_bottom || 60) * scale)}px`;
+      else {
+        style.top = "50%";
+        style.transform = `${style.transform ? `${style.transform} ` : ""}translateY(calc(-50% + ${Math.round(Number(layer.offset_center || 0) * scale)}px))`;
+      }
+      return style;
+    };
+    const currentMediaPath = computed({
+      get: () => current.value?.media_paths?.[0] || "",
+      set: (value) => {
+        if (!current.value) return;
+        const text = String(value || "").trim();
+        current.value.media_paths = text ? [text] : [];
+        commit();
+      }
+    });
+    const newLayer = (name, defaults = {}) => ({
+      name,
+      preview_type: "纯文本",
+      text: name || "示例文案",
+      font: "STKaiti",
+      size: 180,
+      max_chars_per_line: 12,
+      color: "#FFFF00",
+      stroke: 3,
+      stroke_color: "#000000",
+      bold: true,
+      italic: false,
+      position: isCover.value ? "center" : "top",
+      offset_bottom: 200,
+      margin_y: 200,
+      offset_center: 0,
+      text_align: "center",
+      margin_x: 24,
+      media_paths: [],
+      image_scale: 100,
+      ...defaults
+    });
+    const commit = () => {
+      const next = layers.value.map((layer) => ({
+        ...layer,
+        media_paths: Array.isArray(layer.media_paths) ? [...layer.media_paths] : []
+      }));
+      const media = [];
+      next.forEach((layer) => {
+        (layer.media_paths || []).forEach((path) => {
+          if (path && !media.includes(path)) media.push(path);
+        });
+      });
+      settingStore.patchSetting({ [layersKey.value]: next, [mediaKey.value]: media });
+    };
+    const toggleEnabled = () => {
+      settingStore.patchSetting({ [enabledKey.value]: !setting.value?.[enabledKey.value] });
+    };
+    const addLayer = () => {
+      const layer = newLayer(`图层${layers.value.length + 1}`);
+      const next = [...layers.value, layer];
+      settingStore.patchSetting({ [layersKey.value]: next });
+      currentIndex.value = next.length - 1;
+    };
+    const removeLayer = () => {
+      if (!current.value) return;
+      const index2 = currentIndex.value;
+      settingStore.patchSetting({ [layersKey.value]: layers.value.filter((_2, i) => i !== index2) });
+      currentIndex.value = Math.max(0, index2 - 1);
+    };
+    const renameLayer = async () => {
+      if (!current.value) return;
+      try {
+        const { value } = await ElMessageBox.prompt("图层名称", "重命名", { inputValue: current.value.name || "" });
+        if (!value?.trim()) return;
+        current.value.name = value.trim();
+        commit();
+      } catch {
+      }
+    };
+    const presets = /* @__PURE__ */ ref({});
+    const selectedPreset = /* @__PURE__ */ ref("");
+    const loadPresets = async () => {
+      try {
+        const res = await api.getVideoDraftTemplate();
+        presets.value = res.data?.template || {};
+      } catch (error) {
+        ElMessage.error(error?.message || "预设模板加载失败");
+      }
+    };
+    const loadPreset = (name) => {
+      const preset = presets.value[name];
+      if (!preset) return;
+      settingStore.setSetting({ ...setting.value || {}, ...preset });
+      currentIndex.value = 0;
+      ElMessage.success(`已加载模板：${name}`);
+    };
+    const savePreset = async () => {
+      try {
+        const { value } = await ElMessageBox.prompt("模板名称", "保存视频编辑模板", {
+          inputValue: selectedPreset.value || "默认模板"
+        });
+        if (!value) return;
+        const next = { ...presets.value, [value]: { ...setting.value || {} } };
+        await api.saveVideoDraftTemplate(next);
+        presets.value = next;
+        selectedPreset.value = value;
+        ElMessage.success("模板已保存");
+      } catch (error) {
+        if (error?.message) ElMessage.error(error.message);
+      }
+    };
+    const removePreset = async () => {
+      if (!selectedPreset.value) return;
+      const next = { ...presets.value };
+      delete next[selectedPreset.value];
+      try {
+        await api.saveVideoDraftTemplate(next);
+        presets.value = next;
+        selectedPreset.value = "";
+        ElMessage.success("模板已删除");
+      } catch (error) {
+        ElMessage.error(error?.message || "删除失败");
+      }
+    };
+    onMounted(() => {
+      if (!isCover.value) void loadPresets();
+    });
+    return (_ctx, _cache) => {
+      const _component_el_button = ElButton;
+      const _component_el_option = ElOption;
+      const _component_el_select = ElSelect;
+      const _component_el_form_item = ElFormItem;
+      const _component_el_input = ElInput;
+      const _component_el_slider = ElSlider;
+      const _component_el_input_number = ElInputNumber;
+      const _component_el_color_picker = ElColorPicker;
+      const _component_el_checkbox = ElCheckbox;
+      const _component_el_switch = ElSwitch;
+      const _component_el_form = ElForm;
+      return openBlock(), createElementBlock("div", _hoisted_1$k, [
+        createBaseVNode("div", _hoisted_2$k, [
+          createVNode(_component_el_button, {
+            size: "small",
+            type: unref(setting)?.[unref(enabledKey)] ? "primary" : "danger",
+            onClick: toggleEnabled
+          }, {
+            default: withCtx(() => [
+              createTextVNode(toDisplayString(unref(setting)?.[unref(enabledKey)] ? "已启用" : "已停用"), 1)
+            ]),
+            _: 1
+          }, 8, ["type"]),
+          createBaseVNode("div", {
+            class: "layer-canvas",
+            style: normalizeStyle(unref(canvasStyle))
+          }, [
+            (openBlock(true), createElementBlock(Fragment, null, renderList(unref(layers), (layer, index2) => {
+              return withDirectives((openBlock(), createElementBlock("img", {
+                key: `img-${index2}`,
+                src: layerMediaUrl(layer),
+                style: normalizeStyle(imageLayerStyle(layer)),
+                class: "layer-image"
+              }, null, 12, _hoisted_3$j)), [
+                [vShow, isImageLayer(layer) && layerMediaUrl(layer)]
+              ]);
+            }), 128)),
+            (openBlock(true), createElementBlock(Fragment, null, renderList(unref(layers), (layer, index2) => {
+              return withDirectives((openBlock(), createElementBlock("div", {
+                key: `text-${index2}`,
+                style: normalizeStyle(textLayerStyle(layer)),
+                class: "layer-text"
+              }, toDisplayString(displayText(layer)), 5)), [
+                [vShow, !isImageLayer(layer)]
+              ]);
+            }), 128))
+          ], 4),
+          createBaseVNode("div", _hoisted_4$j, "画布 " + toDisplayString(unref(canvasW)) + "×" + toDisplayString(unref(canvasH)) + " · " + toDisplayString(unref(isCover) ? "封面仅作用于片头" : "模板全程叠加"), 1),
+          createBaseVNode("div", _hoisted_5$h, [
+            createVNode(_component_el_button, {
+              size: "small",
+              type: "primary",
+              onClick: addLayer
+            }, {
+              default: withCtx(() => [..._cache[23] || (_cache[23] = [
+                createTextVNode("添加", -1)
+              ])]),
+              _: 1
+            }),
+            createVNode(_component_el_button, {
+              size: "small",
+              disabled: !unref(current),
+              onClick: renameLayer
+            }, {
+              default: withCtx(() => [..._cache[24] || (_cache[24] = [
+                createTextVNode("重命名", -1)
+              ])]),
+              _: 1
+            }, 8, ["disabled"]),
+            createVNode(_component_el_button, {
+              size: "small",
+              type: "danger",
+              plain: "",
+              disabled: !unref(current),
+              onClick: removeLayer
+            }, {
+              default: withCtx(() => [..._cache[25] || (_cache[25] = [
+                createTextVNode("删除", -1)
+              ])]),
+              _: 1
+            }, 8, ["disabled"])
+          ]),
+          createBaseVNode("div", _hoisted_6$d, [
+            (openBlock(true), createElementBlock(Fragment, null, renderList(unref(layers), (layer, index2) => {
+              return openBlock(), createElementBlock("div", {
+                key: index2,
+                class: normalizeClass(["layer-list-item", { "is-active": index2 === unref(currentIndex) }]),
+                onClick: ($event) => currentIndex.value = index2
+              }, toDisplayString(index2 + 1) + ". " + toDisplayString(layer.name || `图层${index2 + 1}`), 11, _hoisted_7$d);
+            }), 128)),
+            !unref(layers).length ? (openBlock(), createElementBlock("div", _hoisted_8$d, "暂无图层，点击「添加」")) : createCommentVNode("", true)
+          ]),
+          !unref(isCover) ? (openBlock(), createElementBlock("div", _hoisted_9$b, [
+            createVNode(_component_el_select, {
+              modelValue: unref(selectedPreset),
+              "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => /* @__PURE__ */ isRef(selectedPreset) ? selectedPreset.value = $event : null),
+              clearable: "",
+              size: "small",
+              placeholder: "预设模板",
+              style: { "width": "100%" },
+              onChange: loadPreset
+            }, {
+              default: withCtx(() => [
+                (openBlock(true), createElementBlock(Fragment, null, renderList(unref(presets), (_2, name) => {
+                  return openBlock(), createBlock(_component_el_option, {
+                    key: name,
+                    label: name,
+                    value: name
+                  }, null, 8, ["label", "value"]);
+                }), 128))
+              ]),
+              _: 1
+            }, 8, ["modelValue"]),
+            createBaseVNode("div", _hoisted_10$a, [
+              createVNode(_component_el_button, {
+                size: "small",
+                onClick: savePreset
+              }, {
+                default: withCtx(() => [..._cache[26] || (_cache[26] = [
+                  createTextVNode("保存", -1)
+                ])]),
+                _: 1
+              }),
+              createVNode(_component_el_button, {
+                size: "small",
+                type: "danger",
+                plain: "",
+                disabled: !unref(selectedPreset),
+                onClick: removePreset
+              }, {
+                default: withCtx(() => [..._cache[27] || (_cache[27] = [
+                  createTextVNode("删除", -1)
+                ])]),
+                _: 1
+              }, 8, ["disabled"])
+            ])
+          ])) : createCommentVNode("", true)
+        ]),
+        unref(current) ? (openBlock(), createElementBlock("div", _hoisted_11$8, [
+          createVNode(_component_el_form, {
+            "label-width": "90px",
+            size: "small"
+          }, {
+            default: withCtx(() => [
+              createVNode(_component_el_form_item, { label: "文本类型" }, {
+                default: withCtx(() => [
+                  createVNode(_component_el_select, {
+                    modelValue: unref(current).preview_type,
+                    "onUpdate:modelValue": _cache[1] || (_cache[1] = ($event) => unref(current).preview_type = $event),
+                    style: { "width": "100%" },
+                    onChange: commit
+                  }, {
+                    default: withCtx(() => [
+                      (openBlock(), createElementBlock(Fragment, null, renderList(previewTypes, (type4) => {
+                        return createVNode(_component_el_option, {
+                          key: type4,
+                          label: type4,
+                          value: type4
+                        }, null, 8, ["label", "value"]);
+                      }), 64))
+                    ]),
+                    _: 1
+                  }, 8, ["modelValue"])
+                ]),
+                _: 1
+              }),
+              isImageLayer(unref(current)) ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
+                createVNode(_component_el_form_item, { label: "媒体路径" }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_input, {
+                      modelValue: unref(currentMediaPath),
+                      "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => /* @__PURE__ */ isRef(currentMediaPath) ? currentMediaPath.value = $event : null),
+                      placeholder: "本地图片完整路径"
+                    }, {
+                      append: withCtx(() => [
+                        createVNode(_component_el_button, {
+                          onClick: _cache[2] || (_cache[2] = ($event) => currentMediaPath.value = "")
+                        }, {
+                          default: withCtx(() => [..._cache[28] || (_cache[28] = [
+                            createTextVNode("清空", -1)
+                          ])]),
+                          _: 1
+                        })
+                      ]),
+                      _: 1
+                    }, 8, ["modelValue"])
+                  ]),
+                  _: 1
+                }),
+                createVNode(_component_el_form_item, { label: "缩放" }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_slider, {
+                      modelValue: unref(current).image_scale,
+                      "onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => unref(current).image_scale = $event),
+                      min: 10,
+                      max: 300,
+                      "show-input": "",
+                      onChange: commit
+                    }, null, 8, ["modelValue"])
+                  ]),
+                  _: 1
+                })
+              ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
+                createVNode(_component_el_form_item, { label: "文字" }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_input, {
+                      modelValue: unref(current).text,
+                      "onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => unref(current).text = $event),
+                      type: "textarea",
+                      rows: 3,
+                      onChange: commit
+                    }, null, 8, ["modelValue"])
+                  ]),
+                  _: 1
+                }),
+                createVNode(_component_el_form_item, { label: "字体" }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_select, {
+                      modelValue: unref(current).font,
+                      "onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => unref(current).font = $event),
+                      filterable: "",
+                      "allow-create": "",
+                      "default-first-option": "",
+                      style: { "width": "100%" },
+                      onChange: commit
+                    }, {
+                      default: withCtx(() => [
+                        (openBlock(true), createElementBlock(Fragment, null, renderList(unref(fonts), (font) => {
+                          return openBlock(), createBlock(_component_el_option, {
+                            key: font,
+                            label: font,
+                            value: font
+                          }, null, 8, ["label", "value"]);
+                        }), 128))
+                      ]),
+                      _: 1
+                    }, 8, ["modelValue"])
+                  ]),
+                  _: 1
+                }),
+                createVNode(_component_el_form_item, { label: "字号" }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_input_number, {
+                      modelValue: unref(current).size,
+                      "onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => unref(current).size = $event),
+                      min: 8,
+                      max: 400,
+                      onChange: commit
+                    }, null, 8, ["modelValue"])
+                  ]),
+                  _: 1
+                }),
+                createVNode(_component_el_form_item, { label: "每行字数" }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_input_number, {
+                      modelValue: unref(current).max_chars_per_line,
+                      "onUpdate:modelValue": _cache[8] || (_cache[8] = ($event) => unref(current).max_chars_per_line = $event),
+                      min: 1,
+                      max: 200,
+                      onChange: commit
+                    }, null, 8, ["modelValue"])
+                  ]),
+                  _: 1
+                }),
+                createVNode(_component_el_form_item, { label: "文字颜色" }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_color_picker, {
+                      modelValue: unref(current).color,
+                      "onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => unref(current).color = $event),
+                      onChange: commit
+                    }, null, 8, ["modelValue"]),
+                    createVNode(_component_el_select, {
+                      modelValue: unref(current).color,
+                      "onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => unref(current).color = $event),
+                      size: "small",
+                      style: { "width": "140px", "margin-left": "8px" },
+                      onChange: commit
+                    }, {
+                      default: withCtx(() => [
+                        (openBlock(true), createElementBlock(Fragment, null, renderList(unref(colors), (color) => {
+                          return openBlock(), createBlock(_component_el_option, {
+                            key: color,
+                            label: color,
+                            value: color
+                          }, null, 8, ["label", "value"]);
+                        }), 128))
+                      ]),
+                      _: 1
+                    }, 8, ["modelValue"])
+                  ]),
+                  _: 1
+                }),
+                createVNode(_component_el_form_item, { label: "描边" }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_input_number, {
+                      modelValue: unref(current).stroke,
+                      "onUpdate:modelValue": _cache[11] || (_cache[11] = ($event) => unref(current).stroke = $event),
+                      min: 0,
+                      max: 30,
+                      onChange: commit
+                    }, null, 8, ["modelValue"]),
+                    createVNode(_component_el_color_picker, {
+                      modelValue: unref(current).stroke_color,
+                      "onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => unref(current).stroke_color = $event),
+                      style: { "margin-left": "8px" },
+                      onChange: commit
+                    }, null, 8, ["modelValue"])
+                  ]),
+                  _: 1
+                }),
+                createVNode(_component_el_form_item, { label: "字体风格" }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_checkbox, {
+                      modelValue: unref(current).bold,
+                      "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => unref(current).bold = $event),
+                      onChange: commit
+                    }, {
+                      default: withCtx(() => [..._cache[29] || (_cache[29] = [
+                        createTextVNode("粗体", -1)
+                      ])]),
+                      _: 1
+                    }, 8, ["modelValue"]),
+                    createVNode(_component_el_checkbox, {
+                      modelValue: unref(current).italic,
+                      "onUpdate:modelValue": _cache[14] || (_cache[14] = ($event) => unref(current).italic = $event),
+                      onChange: commit
+                    }, {
+                      default: withCtx(() => [..._cache[30] || (_cache[30] = [
+                        createTextVNode("斜体", -1)
+                      ])]),
+                      _: 1
+                    }, 8, ["modelValue"])
+                  ]),
+                  _: 1
+                })
+              ], 64)),
+              createVNode(_component_el_form_item, { label: "垂直位置" }, {
+                default: withCtx(() => [
+                  createVNode(_component_el_select, {
+                    modelValue: unref(current).position,
+                    "onUpdate:modelValue": _cache[15] || (_cache[15] = ($event) => unref(current).position = $event),
+                    style: { "width": "100%" },
+                    onChange: commit
+                  }, {
+                    default: withCtx(() => [
+                      createVNode(_component_el_option, {
+                        label: "顶部",
+                        value: "top"
+                      }),
+                      createVNode(_component_el_option, {
+                        label: "居中",
+                        value: "center"
+                      }),
+                      createVNode(_component_el_option, {
+                        label: "底部",
+                        value: "bottom"
+                      })
+                    ]),
+                    _: 1
+                  }, 8, ["modelValue"])
+                ]),
+                _: 1
+              }),
+              unref(current).position === "top" ? (openBlock(), createBlock(_component_el_form_item, {
+                key: 2,
+                label: "距顶部"
+              }, {
+                default: withCtx(() => [
+                  createVNode(_component_el_input_number, {
+                    modelValue: unref(current).margin_y,
+                    "onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => unref(current).margin_y = $event),
+                    min: 0,
+                    max: 2e3,
+                    onChange: commit
+                  }, null, 8, ["modelValue"])
+                ]),
+                _: 1
+              })) : createCommentVNode("", true),
+              unref(current).position === "bottom" ? (openBlock(), createBlock(_component_el_form_item, {
+                key: 3,
+                label: "距底部"
+              }, {
+                default: withCtx(() => [
+                  createVNode(_component_el_input_number, {
+                    modelValue: unref(current).offset_bottom,
+                    "onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => unref(current).offset_bottom = $event),
+                    min: 0,
+                    max: 2e3,
+                    onChange: commit
+                  }, null, 8, ["modelValue"])
+                ]),
+                _: 1
+              })) : createCommentVNode("", true),
+              unref(current).position === "center" ? (openBlock(), createBlock(_component_el_form_item, {
+                key: 4,
+                label: "居中偏移"
+              }, {
+                default: withCtx(() => [
+                  createVNode(_component_el_input_number, {
+                    modelValue: unref(current).offset_center,
+                    "onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => unref(current).offset_center = $event),
+                    min: -2e3,
+                    max: 2e3,
+                    onChange: commit
+                  }, null, 8, ["modelValue"])
+                ]),
+                _: 1
+              })) : createCommentVNode("", true),
+              createVNode(_component_el_form_item, { label: "水平对齐" }, {
+                default: withCtx(() => [
+                  createVNode(_component_el_select, {
+                    modelValue: unref(current).text_align,
+                    "onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => unref(current).text_align = $event),
+                    style: { "width": "100%" },
+                    onChange: commit
+                  }, {
+                    default: withCtx(() => [
+                      createVNode(_component_el_option, {
+                        label: "居中",
+                        value: "center"
+                      }),
+                      createVNode(_component_el_option, {
+                        label: "左对齐",
+                        value: "left"
+                      }),
+                      createVNode(_component_el_option, {
+                        label: "右对齐",
+                        value: "right"
+                      })
+                    ]),
+                    _: 1
+                  }, 8, ["modelValue"])
+                ]),
+                _: 1
+              }),
+              createVNode(_component_el_form_item, { label: "左右边距" }, {
+                default: withCtx(() => [
+                  createVNode(_component_el_input_number, {
+                    modelValue: unref(current).margin_x,
+                    "onUpdate:modelValue": _cache[20] || (_cache[20] = ($event) => unref(current).margin_x = $event),
+                    min: 0,
+                    max: 1e3,
+                    onChange: commit
+                  }, null, 8, ["modelValue"])
+                ]),
+                _: 1
+              }),
+              unref(isCover) ? (openBlock(), createBlock(_component_el_form_item, {
+                key: 5,
+                label: "蒙版"
+              }, {
+                default: withCtx(() => [
+                  createVNode(_component_el_switch, {
+                    "model-value": unref(setting)?.cover_mask_enabled,
+                    "onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => unref(settingStore).patchSetting({ cover_mask_enabled: $event }))
+                  }, null, 8, ["model-value"]),
+                  createVNode(_component_el_slider, {
+                    "model-value": unref(setting)?.cover_mask_opacity || 0,
+                    min: 0,
+                    max: 100,
+                    style: { "width": "160px", "margin-left": "12px" },
+                    "onUpdate:modelValue": _cache[22] || (_cache[22] = ($event) => unref(settingStore).patchSetting({ cover_mask_opacity: $event }))
+                  }, null, 8, ["model-value"])
+                ]),
+                _: 1
+              })) : createCommentVNode("", true)
+            ]),
+            _: 1
+          })
+        ])) : (openBlock(), createElementBlock("div", _hoisted_12$8, [..._cache[31] || (_cache[31] = [
+          createBaseVNode("div", { class: "field-hint" }, "请选择或添加图层进行编辑", -1)
+        ])]))
+      ]);
+    };
+  }
+});
+const LayerEditor = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["__scopeId", "data-v-3e01816a"]]);
 const _hoisted_1$j = { class: "settings-panel" };
 const _hoisted_2$j = { class: "panel-pad" };
 const _hoisted_3$i = { class: "field-hint" };
@@ -45961,12 +49502,15 @@ const _hoisted_4$i = { class: "form-grid-2" };
 const _hoisted_5$g = { class: "form-grid-2" };
 const _hoisted_6$c = { class: "resolution-row" };
 const _hoisted_7$c = { class: "panel-pad" };
-const _hoisted_8$c = { class: "layer-toolbar" };
+const _hoisted_8$c = { class: "panel-pad" };
 const _hoisted_9$a = { class: "panel-pad" };
-const _hoisted_10$9 = { class: "layer-toolbar" };
-const _hoisted_11$7 = { class: "panel-pad" };
+const _hoisted_10$9 = { class: "form-grid-2" };
+const _hoisted_11$7 = ["src"];
 const _hoisted_12$7 = { class: "panel-pad" };
-const _hoisted_13$5 = { class: "panel-pad" };
+const _hoisted_13$5 = { class: "form-grid-2" };
+const _hoisted_14$5 = { class: "form-grid-2" };
+const _hoisted_15$5 = { class: "panel-pad" };
+const _hoisted_16$5 = { class: "dedup-group-title" };
 const _sfc_main$k = /* @__PURE__ */ defineComponent({
   __name: "VideoSettings",
   props: {
@@ -45978,6 +49522,9 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
     const emit2 = __emit;
     const dictStore = useDictStore();
     const videoSettingStore = useVideoSettingStore();
+    const api = useViyaApi();
+    const previewing = /* @__PURE__ */ ref(false);
+    const audioUrl = /* @__PURE__ */ ref("");
     const setting = computed(() => videoSettingStore.setting);
     const dictOptions = computed(() => dictStore.options || {});
     const fallbackSetting = {
@@ -45992,18 +49539,51 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
       use_resolution: true,
       width: 1080,
       height: 1920,
-      voice_name: "",
-      tts_speed: 1,
-      subtitle_enabled: false,
-      subtitle_font: "Microsoft YaHei",
-      subtitle_size: 48,
-      subtitle_color: "#FFFFFF",
+      speaker: "01.云健 男声（默认）",
+      speech_rate: 0,
+      pitch: 0,
+      auto_voice: true,
+      preview_text: "",
+      pause_head: 0.3,
+      pause_tail: 0,
+      pause_para: 0,
+      subtitle_enabled: true,
+      font_family: "STKaiti",
+      font_size: 110,
+      font_color: "#FFFF00",
+      bold: true,
+      italic: false,
+      stroke_size: 2,
+      stroke_color: "#000000",
+      shadow_distance: 0,
+      shadow_color: "#FFFF00",
+      subtitle_margin: 600,
+      subtitle_bg: false,
+      subtitle_entry_effect: "无",
+      sub_vertical_position: "bottom",
       cover_layers: [],
       template_layers: [],
       dedup_enabled: false,
       dedup_mirror: false,
       dedup_crop: false,
-      dedup_speed: false
+      dedup_speed: false,
+      dedup_composition: true,
+      dedup_bgm_volume: true,
+      dedup_bgm_duck: true,
+      dedup_export_video: true,
+      dedup_export_audio: true,
+      dedup_export_encode: true,
+      dedup_bgm_start: true,
+      dedup_bgm_rotate: true,
+      dedup_entry_jitter: true,
+      dedup_trans_duration: true,
+      dedup_color_shift: true,
+      dedup_geo_crop: true,
+      dedup_tail_pad: true,
+      dedup_micro_rotate: true,
+      dedup_audio_tempo: true,
+      dedup_subtitle_jitter: true,
+      dedup_sharpen_blur: true
     };
     const effectiveSetting = computed(() => ({
       ...fallbackSetting,
@@ -46026,8 +49606,77 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
       transitions: dictOptions.value.transitions?.length ? dictOptions.value.transitions : ["无", "淡入淡出", "滑动"],
       introEffects: dictOptions.value.introEffects?.length ? dictOptions.value.introEffects : ["无", "淡入", "缩放"],
       fonts: dictOptions.value.fonts?.length ? dictOptions.value.fonts : ["STKaiti", "SimSun", "SimHei", "Microsoft YaHei", "KaiTi"],
-      colors: dictOptions.value.colors?.length ? dictOptions.value.colors : ["#FFFF00", "#FFFFFF", "#000000", "#FF0000", "#00FF00", "#00FFFF", "#FF00FF", "#FFA500"]
+      colors: dictOptions.value.colors?.length ? dictOptions.value.colors : ["#FFFF00", "#FFFFFF", "#000000", "#FF0000", "#00FF00", "#00FFFF", "#FF00FF", "#FFA500"],
+      speakers: dictOptions.value.speakers || [],
+      subtitlePositions: dictOptions.value.subtitlePositions?.length ? dictOptions.value.subtitlePositions : [{ label: "顶部", value: "top" }, { label: "居中", value: "center" }, { label: "底部", value: "bottom" }],
+      subtitleEntryEffects: dictOptions.value.subtitleEntryEffects?.length ? dictOptions.value.subtitleEntryEffects : ["无"]
     }));
+    const subtitlePreviewStyle = computed(() => ({
+      color: form.font_color,
+      fontFamily: form.font_family,
+      fontSize: `${Math.min(42, Math.max(12, Math.round(Number(form.font_size || 110) / 3)))}px`,
+      fontWeight: form.bold ? "700" : "400",
+      fontStyle: form.italic ? "italic" : "normal",
+      WebkitTextStroke: `${Number(form.stroke_size || 0)}px ${form.stroke_color || "#000000"}`,
+      textShadow: `${Number(form.shadow_distance || 0)}px ${Number(form.shadow_distance || 0)}px 0 ${form.shadow_color || "#000000"}`,
+      marginBottom: `${Math.min(100, Math.round(Number(form.subtitle_margin || 600) / 10))}px`
+    }));
+    const dedupGroups = [
+      {
+        title: "画面",
+        items: [
+          { key: "dedup_composition", label: "轻微构图 / Ken Burns" },
+          { key: "dedup_color_shift", label: "色相 / 饱和 / 伽马微偏" },
+          { key: "dedup_geo_crop", label: "输出几何微裁再 pad" },
+          { key: "dedup_micro_rotate", label: "微旋转 + 放大裁边" },
+          { key: "dedup_sharpen_blur", label: "锐化或轻模糊" }
+        ]
+      },
+      {
+        title: "音频",
+        items: [
+          { key: "dedup_bgm_volume", label: "BGM 音量微差" },
+          { key: "dedup_bgm_duck", label: "BGM 人声闪避曲线" },
+          { key: "dedup_bgm_start", label: "BGM 起点随机" },
+          { key: "dedup_bgm_rotate", label: "多首 BGM 按任务轮换" },
+          { key: "dedup_audio_tempo", label: "成片音画极轻 tempo" }
+        ]
+      },
+      {
+        title: "剪辑与导出",
+        items: [
+          { key: "dedup_entry_jitter", label: "视频切入点抖动" },
+          { key: "dedup_trans_duration", label: "每刀转场时长微随机" },
+          { key: "dedup_tail_pad", label: "片尾时长微抖" },
+          { key: "dedup_export_video", label: "导出画面轻滤镜" },
+          { key: "dedup_export_audio", label: "导出音频轻 EQ / 压缩" },
+          { key: "dedup_export_encode", label: "编码参数与元数据差异化" },
+          { key: "dedup_subtitle_jitter", label: "字幕字号 / 边距微抖" }
+        ]
+      }
+    ];
+    const doPreview = async () => {
+      const text = String(form.preview_text || "").trim();
+      if (!text) {
+        ElMessage.warning("请填写试听文本");
+        return;
+      }
+      previewing.value = true;
+      try {
+        const res = await api.previewVoice({
+          text,
+          speaker: form.speaker,
+          speech_rate: form.speech_rate,
+          pitch: form.pitch,
+          volume: form.voice_volume
+        });
+        audioUrl.value = `data:${res.data?.mime || "audio/mpeg"};base64,${res.data?.base64 || ""}`;
+      } catch (error) {
+        ElMessage.error(error?.message || "试听失败");
+      } finally {
+        previewing.value = false;
+      }
+    };
     const modeHint = computed(() => {
       if (form.mode === "顺序剪辑") return "按照素材在列表中的顺序依次剪辑，便于保持固定叙事顺序。";
       return "从素材中随机选择片段进行剪辑，适合快速生成多样化视频。";
@@ -46040,25 +49689,6 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
       const numericValue = Array.isArray(value) ? value[0] ?? 0 : value;
       patch({ [key]: Number(numericValue) / 100 });
     };
-    const addLayer = (kind) => {
-      const key = kind === "cover" ? "cover_layers" : "template_layers";
-      const layers = Array.isArray(form[key]) ? [...form[key]] : [];
-      layers.push({
-        name: "新图层",
-        preview_type: "纯文本",
-        text: "示例文案",
-        font: "STKaiti",
-        size: 180,
-        color: "#FFFF00"
-      });
-      patch({ [key]: layers });
-    };
-    const coverLayers = computed(
-      () => Array.isArray(form.cover_layers) ? form.cover_layers : []
-    );
-    const templateLayers = computed(
-      () => Array.isArray(form.template_layers) ? form.template_layers : []
-    );
     return (_ctx, _cache) => {
       const _component_el_option = ElOption;
       const _component_el_select = ElSelect;
@@ -46068,16 +49698,15 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
       const _component_el_checkbox = ElCheckbox;
       const _component_el_form = ElForm;
       const _component_el_tab_pane = ElTabPane;
-      const _component_el_button = ElButton;
-      const _component_el_table_column = ElTableColumn;
-      const _component_el_table = ElTable;
-      const _component_el_input = ElInput;
       const _component_el_switch = ElSwitch;
+      const _component_el_input = ElInput;
+      const _component_el_button = ElButton;
+      const _component_el_color_picker = ElColorPicker;
       const _component_el_tabs = ElTabs;
       return openBlock(), createElementBlock("div", _hoisted_1$j, [
         createVNode(_component_el_tabs, {
           modelValue: unref(currentTab),
-          "onUpdate:modelValue": _cache[23] || (_cache[23] = ($event) => /* @__PURE__ */ isRef(currentTab) ? currentTab.value = $event : null),
+          "onUpdate:modelValue": _cache[33] || (_cache[33] = ($event) => /* @__PURE__ */ isRef(currentTab) ? currentTab.value = $event : null),
           class: "settings-tabs"
         }, {
           default: withCtx(() => [
@@ -46146,7 +49775,7 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
                               precision: 1,
                               "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => patch({ transition_duration: $event }))
                             }, null, 8, ["model-value"]),
-                            _cache[24] || (_cache[24] = createTextVNode(" 秒 ", -1))
+                            _cache[34] || (_cache[34] = createTextVNode(" 秒 ", -1))
                           ]),
                           _: 1
                         })
@@ -46183,7 +49812,7 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
                               precision: 1,
                               "onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => patch({ intro_duration: $event }))
                             }, null, 8, ["model-value"]),
-                            _cache[25] || (_cache[25] = createTextVNode(" 秒 ", -1))
+                            _cache[35] || (_cache[35] = createTextVNode(" 秒 ", -1))
                           ]),
                           _: 1
                         })
@@ -46221,7 +49850,7 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
                             "model-value": unref(form).use_resolution,
                             "onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => patch({ use_resolution: $event }))
                           }, {
-                            default: withCtx(() => [..._cache[26] || (_cache[26] = [
+                            default: withCtx(() => [..._cache[36] || (_cache[36] = [
                               createTextVNode(" 启用 ", -1)
                             ])]),
                             _: 1
@@ -46234,7 +49863,7 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
                               disabled: !unref(form).use_resolution,
                               "onUpdate:modelValue": _cache[8] || (_cache[8] = ($event) => patch({ width: $event }))
                             }, null, 8, ["model-value", "disabled"]),
-                            _cache[27] || (_cache[27] = createTextVNode(" × ", -1)),
+                            _cache[37] || (_cache[37] = createTextVNode(" × ", -1)),
                             createVNode(_component_el_input_number, {
                               "model-value": unref(form).height,
                               min: 360,
@@ -46259,58 +49888,7 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
             }, {
               default: withCtx(() => [
                 createBaseVNode("div", _hoisted_7$c, [
-                  createBaseVNode("div", _hoisted_8$c, [
-                    createVNode(_component_el_button, {
-                      size: "small",
-                      onClick: _cache[10] || (_cache[10] = ($event) => addLayer("cover"))
-                    }, {
-                      default: withCtx(() => [..._cache[28] || (_cache[28] = [
-                        createTextVNode("添加图层", -1)
-                      ])]),
-                      _: 1
-                    }),
-                    createBaseVNode("span", null, "共 " + toDisplayString(unref(coverLayers).length) + " 个图层", 1)
-                  ]),
-                  createVNode(_component_el_table, {
-                    data: unref(coverLayers),
-                    size: "small",
-                    border: ""
-                  }, {
-                    default: withCtx(() => [
-                      createVNode(_component_el_table_column, {
-                        prop: "name",
-                        label: "图层",
-                        width: "120"
-                      }),
-                      createVNode(_component_el_table_column, {
-                        prop: "preview_type",
-                        label: "预览类型",
-                        width: "160"
-                      }),
-                      createVNode(_component_el_table_column, {
-                        prop: "text",
-                        label: "文字",
-                        "min-width": "200",
-                        "show-overflow-tooltip": ""
-                      }),
-                      createVNode(_component_el_table_column, {
-                        prop: "font",
-                        label: "字体",
-                        width: "140"
-                      }),
-                      createVNode(_component_el_table_column, {
-                        prop: "size",
-                        label: "字号",
-                        width: "80"
-                      }),
-                      createVNode(_component_el_table_column, {
-                        prop: "color",
-                        label: "颜色",
-                        width: "100"
-                      })
-                    ]),
-                    _: 1
-                  }, 8, ["data"])
+                  createVNode(LayerEditor, { kind: "cover" })
                 ])
               ]),
               _: 1
@@ -46320,59 +49898,8 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
               name: "template"
             }, {
               default: withCtx(() => [
-                createBaseVNode("div", _hoisted_9$a, [
-                  createBaseVNode("div", _hoisted_10$9, [
-                    createVNode(_component_el_button, {
-                      size: "small",
-                      onClick: _cache[11] || (_cache[11] = ($event) => addLayer("template"))
-                    }, {
-                      default: withCtx(() => [..._cache[29] || (_cache[29] = [
-                        createTextVNode("添加图层", -1)
-                      ])]),
-                      _: 1
-                    }),
-                    createBaseVNode("span", null, "共 " + toDisplayString(unref(templateLayers).length) + " 个图层", 1)
-                  ]),
-                  createVNode(_component_el_table, {
-                    data: unref(templateLayers),
-                    size: "small",
-                    border: ""
-                  }, {
-                    default: withCtx(() => [
-                      createVNode(_component_el_table_column, {
-                        prop: "name",
-                        label: "图层",
-                        width: "120"
-                      }),
-                      createVNode(_component_el_table_column, {
-                        prop: "preview_type",
-                        label: "预览类型",
-                        width: "160"
-                      }),
-                      createVNode(_component_el_table_column, {
-                        prop: "text",
-                        label: "文字",
-                        "min-width": "200",
-                        "show-overflow-tooltip": ""
-                      }),
-                      createVNode(_component_el_table_column, {
-                        prop: "font",
-                        label: "字体",
-                        width: "140"
-                      }),
-                      createVNode(_component_el_table_column, {
-                        prop: "size",
-                        label: "字号",
-                        width: "80"
-                      }),
-                      createVNode(_component_el_table_column, {
-                        prop: "color",
-                        label: "颜色",
-                        width: "100"
-                      })
-                    ]),
-                    _: 1
-                  }, 8, ["data"])
+                createBaseVNode("div", _hoisted_8$c, [
+                  createVNode(LayerEditor, { kind: "template" })
                 ])
               ]),
               _: 1
@@ -46382,47 +49909,144 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
               name: "voice"
             }, {
               default: withCtx(() => [
-                createBaseVNode("div", _hoisted_11$7, [
+                createBaseVNode("div", _hoisted_9$a, [
                   createVNode(_component_el_form, {
                     "label-width": "96px",
                     size: "small"
                   }, {
                     default: withCtx(() => [
-                      createVNode(_component_el_form_item, { label: "配音名称" }, {
+                      createVNode(_component_el_form_item, { label: "配音员" }, {
                         default: withCtx(() => [
-                          createVNode(_component_el_input, {
-                            "model-value": unref(form).voice_name,
-                            placeholder: "例如：zh-CN-XiaoxiaoNeural",
-                            "onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => patch({ voice_name: $event }))
-                          }, null, 8, ["model-value"])
+                          createVNode(_component_el_select, {
+                            "model-value": unref(form).speaker,
+                            filterable: "",
+                            style: { "width": "100%" },
+                            "onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => patch({ speaker: $event }))
+                          }, {
+                            default: withCtx(() => [
+                              (openBlock(true), createElementBlock(Fragment, null, renderList(unref(options).speakers, (item) => {
+                                return openBlock(), createBlock(_component_el_option, {
+                                  key: item.label || item,
+                                  label: item.label || item,
+                                  value: item.label || item
+                                }, null, 8, ["label", "value"]);
+                              }), 128))
+                            ]),
+                            _: 1
+                          }, 8, ["model-value"])
                         ]),
                         _: 1
                       }),
                       createVNode(_component_el_form_item, { label: "语速" }, {
                         default: withCtx(() => [
-                          createVNode(_component_el_input_number, {
-                            "model-value": unref(form).tts_speed,
-                            min: 0.5,
-                            max: 2,
-                            step: 0.1,
-                            precision: 1,
-                            "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => patch({ tts_speed: $event }))
+                          createVNode(_component_el_slider, {
+                            "model-value": unref(form).speech_rate,
+                            min: -50,
+                            max: 50,
+                            "show-input": "",
+                            "onUpdate:modelValue": _cache[11] || (_cache[11] = ($event) => patch({ speech_rate: $event }))
                           }, null, 8, ["model-value"])
                         ]),
                         _: 1
                       }),
-                      createVNode(_component_el_form_item, { label: "配音音量" }, {
+                      createVNode(_component_el_form_item, { label: "音调" }, {
                         default: withCtx(() => [
                           createVNode(_component_el_slider, {
-                            "model-value": Math.round(unref(form).tts_volume * 100),
-                            min: 0,
-                            max: 300,
+                            "model-value": unref(form).pitch,
+                            min: -50,
+                            max: 50,
                             "show-input": "",
-                            "onUpdate:modelValue": _cache[14] || (_cache[14] = ($event) => setVolume("tts_volume", $event))
+                            "onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => patch({ pitch: $event }))
                           }, null, 8, ["model-value"])
                         ]),
                         _: 1
-                      })
+                      }),
+                      createVNode(_component_el_form_item, { label: "自动配音" }, {
+                        default: withCtx(() => [
+                          createVNode(_component_el_switch, {
+                            "model-value": unref(form).auto_voice,
+                            "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => patch({ auto_voice: $event }))
+                          }, null, 8, ["model-value"])
+                        ]),
+                        _: 1
+                      }),
+                      createBaseVNode("div", _hoisted_10$9, [
+                        createVNode(_component_el_form_item, { label: "片头停顿" }, {
+                          default: withCtx(() => [
+                            createVNode(_component_el_input_number, {
+                              "model-value": unref(form).pause_head,
+                              min: 0,
+                              max: 5,
+                              step: 0.1,
+                              precision: 1,
+                              "onUpdate:modelValue": _cache[14] || (_cache[14] = ($event) => patch({ pause_head: $event }))
+                            }, null, 8, ["model-value"])
+                          ]),
+                          _: 1
+                        }),
+                        createVNode(_component_el_form_item, { label: "片尾停顿" }, {
+                          default: withCtx(() => [
+                            createVNode(_component_el_input_number, {
+                              "model-value": unref(form).pause_tail,
+                              min: 0,
+                              max: 5,
+                              step: 0.1,
+                              precision: 1,
+                              "onUpdate:modelValue": _cache[15] || (_cache[15] = ($event) => patch({ pause_tail: $event }))
+                            }, null, 8, ["model-value"])
+                          ]),
+                          _: 1
+                        })
+                      ]),
+                      createVNode(_component_el_form_item, { label: "段间停顿" }, {
+                        default: withCtx(() => [
+                          createVNode(_component_el_input_number, {
+                            "model-value": unref(form).pause_para,
+                            min: 0,
+                            max: 5,
+                            step: 0.1,
+                            precision: 1,
+                            "onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => patch({ pause_para: $event }))
+                          }, null, 8, ["model-value"])
+                        ]),
+                        _: 1
+                      }),
+                      createVNode(_component_el_form_item, { label: "试听文本" }, {
+                        default: withCtx(() => [
+                          createVNode(_component_el_input, {
+                            "model-value": unref(form).preview_text,
+                            type: "textarea",
+                            rows: 4,
+                            "onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => patch({ preview_text: $event }))
+                          }, null, 8, ["model-value"])
+                        ]),
+                        _: 1
+                      }),
+                      createVNode(_component_el_form_item, null, {
+                        default: withCtx(() => [
+                          createVNode(_component_el_button, {
+                            type: "primary",
+                            loading: unref(previewing),
+                            onClick: doPreview
+                          }, {
+                            default: withCtx(() => [..._cache[38] || (_cache[38] = [
+                              createTextVNode("试听", -1)
+                            ])]),
+                            _: 1
+                          }, 8, ["loading"])
+                        ]),
+                        _: 1
+                      }),
+                      unref(audioUrl) ? (openBlock(), createBlock(_component_el_form_item, { key: 0 }, {
+                        default: withCtx(() => [
+                          createBaseVNode("audio", {
+                            src: unref(audioUrl),
+                            controls: "",
+                            style: { "width": "100%" }
+                          }, null, 8, _hoisted_11$7)
+                        ]),
+                        _: 1
+                      })) : createCommentVNode("", true)
                     ]),
                     _: 1
                   })
@@ -46445,7 +50069,7 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
                         default: withCtx(() => [
                           createVNode(_component_el_switch, {
                             "model-value": unref(form).subtitle_enabled,
-                            "onUpdate:modelValue": _cache[15] || (_cache[15] = ($event) => patch({ subtitle_enabled: $event }))
+                            "onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => patch({ subtitle_enabled: $event }))
                           }, null, 8, ["model-value"])
                         ]),
                         _: 1
@@ -46453,9 +50077,11 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
                       createVNode(_component_el_form_item, { label: "字体" }, {
                         default: withCtx(() => [
                           createVNode(_component_el_select, {
-                            "model-value": unref(form).subtitle_font,
+                            "model-value": unref(form).font_family,
+                            filterable: "",
+                            "allow-create": "",
                             style: { "width": "100%" },
-                            "onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => patch({ subtitle_font: $event }))
+                            "onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => patch({ font_family: $event }))
                           }, {
                             default: withCtx(() => [
                               (openBlock(true), createElementBlock(Fragment, null, renderList(unref(options).fonts, (item) => {
@@ -46474,20 +50100,24 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
                       createVNode(_component_el_form_item, { label: "字号" }, {
                         default: withCtx(() => [
                           createVNode(_component_el_input_number, {
-                            "model-value": unref(form).subtitle_size,
+                            "model-value": unref(form).font_size,
                             min: 12,
-                            max: 200,
-                            "onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => patch({ subtitle_size: $event }))
+                            max: 300,
+                            "onUpdate:modelValue": _cache[20] || (_cache[20] = ($event) => patch({ font_size: $event }))
                           }, null, 8, ["model-value"])
                         ]),
                         _: 1
                       }),
                       createVNode(_component_el_form_item, { label: "颜色" }, {
                         default: withCtx(() => [
+                          createVNode(_component_el_color_picker, {
+                            "model-value": unref(form).font_color,
+                            "onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => patch({ font_color: $event }))
+                          }, null, 8, ["model-value"]),
                           createVNode(_component_el_select, {
-                            "model-value": unref(form).subtitle_color,
-                            style: { "width": "100%" },
-                            "onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => patch({ subtitle_color: $event }))
+                            "model-value": unref(form).font_color,
+                            style: { "width": "140px", "margin-left": "8px" },
+                            "onUpdate:modelValue": _cache[22] || (_cache[22] = ($event) => patch({ font_color: $event }))
                           }, {
                             default: withCtx(() => [
                               (openBlock(true), createElementBlock(Fragment, null, renderList(unref(options).colors, (item) => {
@@ -46502,7 +50132,129 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
                           }, 8, ["model-value"])
                         ]),
                         _: 1
-                      })
+                      }),
+                      createVNode(_component_el_form_item, { label: "样式" }, {
+                        default: withCtx(() => [
+                          createVNode(_component_el_checkbox, {
+                            "model-value": unref(form).bold,
+                            "onUpdate:modelValue": _cache[23] || (_cache[23] = ($event) => patch({ bold: $event }))
+                          }, {
+                            default: withCtx(() => [..._cache[39] || (_cache[39] = [
+                              createTextVNode("粗体", -1)
+                            ])]),
+                            _: 1
+                          }, 8, ["model-value"]),
+                          createVNode(_component_el_checkbox, {
+                            "model-value": unref(form).italic,
+                            "onUpdate:modelValue": _cache[24] || (_cache[24] = ($event) => patch({ italic: $event }))
+                          }, {
+                            default: withCtx(() => [..._cache[40] || (_cache[40] = [
+                              createTextVNode("斜体", -1)
+                            ])]),
+                            _: 1
+                          }, 8, ["model-value"])
+                        ]),
+                        _: 1
+                      }),
+                      createBaseVNode("div", _hoisted_13$5, [
+                        createVNode(_component_el_form_item, { label: "描边" }, {
+                          default: withCtx(() => [
+                            createVNode(_component_el_input_number, {
+                              "model-value": unref(form).stroke_size,
+                              min: 0,
+                              max: 20,
+                              "onUpdate:modelValue": _cache[25] || (_cache[25] = ($event) => patch({ stroke_size: $event }))
+                            }, null, 8, ["model-value"])
+                          ]),
+                          _: 1
+                        }),
+                        createVNode(_component_el_form_item, { label: "描边色" }, {
+                          default: withCtx(() => [
+                            createVNode(_component_el_color_picker, {
+                              "model-value": unref(form).stroke_color,
+                              "onUpdate:modelValue": _cache[26] || (_cache[26] = ($event) => patch({ stroke_color: $event }))
+                            }, null, 8, ["model-value"])
+                          ]),
+                          _: 1
+                        })
+                      ]),
+                      createBaseVNode("div", _hoisted_14$5, [
+                        createVNode(_component_el_form_item, { label: "阴影距离" }, {
+                          default: withCtx(() => [
+                            createVNode(_component_el_input_number, {
+                              "model-value": unref(form).shadow_distance,
+                              min: 0,
+                              max: 40,
+                              "onUpdate:modelValue": _cache[27] || (_cache[27] = ($event) => patch({ shadow_distance: $event }))
+                            }, null, 8, ["model-value"])
+                          ]),
+                          _: 1
+                        }),
+                        createVNode(_component_el_form_item, { label: "阴影色" }, {
+                          default: withCtx(() => [
+                            createVNode(_component_el_color_picker, {
+                              "model-value": unref(form).shadow_color,
+                              "onUpdate:modelValue": _cache[28] || (_cache[28] = ($event) => patch({ shadow_color: $event }))
+                            }, null, 8, ["model-value"])
+                          ]),
+                          _: 1
+                        })
+                      ]),
+                      createVNode(_component_el_form_item, { label: "边距" }, {
+                        default: withCtx(() => [
+                          createVNode(_component_el_input_number, {
+                            "model-value": unref(form).subtitle_margin,
+                            min: 0,
+                            max: 2e3,
+                            "onUpdate:modelValue": _cache[29] || (_cache[29] = ($event) => patch({ subtitle_margin: $event }))
+                          }, null, 8, ["model-value"])
+                        ]),
+                        _: 1
+                      }),
+                      createVNode(_component_el_form_item, { label: "垂直位置" }, {
+                        default: withCtx(() => [
+                          createVNode(_component_el_select, {
+                            "model-value": unref(form).sub_vertical_position,
+                            "onUpdate:modelValue": _cache[30] || (_cache[30] = ($event) => patch({ sub_vertical_position: $event }))
+                          }, {
+                            default: withCtx(() => [
+                              (openBlock(true), createElementBlock(Fragment, null, renderList(unref(options).subtitlePositions, (item) => {
+                                return openBlock(), createBlock(_component_el_option, {
+                                  key: item.value,
+                                  label: item.label,
+                                  value: item.value
+                                }, null, 8, ["label", "value"]);
+                              }), 128))
+                            ]),
+                            _: 1
+                          }, 8, ["model-value"])
+                        ]),
+                        _: 1
+                      }),
+                      createVNode(_component_el_form_item, { label: "入场效果" }, {
+                        default: withCtx(() => [
+                          createVNode(_component_el_select, {
+                            "model-value": unref(form).subtitle_entry_effect,
+                            "onUpdate:modelValue": _cache[31] || (_cache[31] = ($event) => patch({ subtitle_entry_effect: $event }))
+                          }, {
+                            default: withCtx(() => [
+                              (openBlock(true), createElementBlock(Fragment, null, renderList(unref(options).subtitleEntryEffects, (item) => {
+                                return openBlock(), createBlock(_component_el_option, {
+                                  key: item,
+                                  label: item,
+                                  value: item
+                                }, null, 8, ["label", "value"]);
+                              }), 128))
+                            ]),
+                            _: 1
+                          }, 8, ["model-value"])
+                        ]),
+                        _: 1
+                      }),
+                      createBaseVNode("div", {
+                        class: "subtitle-preview",
+                        style: normalizeStyle(unref(subtitlePreviewStyle))
+                      }, "字幕预览 SAMPLE", 4)
                     ]),
                     _: 1
                   })
@@ -46515,7 +50267,7 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
               name: "dedup"
             }, {
               default: withCtx(() => [
-                createBaseVNode("div", _hoisted_13$5, [
+                createBaseVNode("div", _hoisted_15$5, [
                   createVNode(_component_el_form, {
                     "label-width": "96px",
                     size: "small"
@@ -46525,38 +50277,33 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
                         default: withCtx(() => [
                           createVNode(_component_el_switch, {
                             "model-value": unref(form).dedup_enabled,
-                            "onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => patch({ dedup_enabled: $event }))
+                            "onUpdate:modelValue": _cache[32] || (_cache[32] = ($event) => patch({ dedup_enabled: $event }))
                           }, null, 8, ["model-value"])
                         ]),
                         _: 1
                       }),
-                      createVNode(_component_el_form_item, { label: "镜像翻转" }, {
-                        default: withCtx(() => [
-                          createVNode(_component_el_switch, {
-                            "model-value": unref(form).dedup_mirror,
-                            "onUpdate:modelValue": _cache[20] || (_cache[20] = ($event) => patch({ dedup_mirror: $event }))
-                          }, null, 8, ["model-value"])
-                        ]),
-                        _: 1
-                      }),
-                      createVNode(_component_el_form_item, { label: "画面裁剪" }, {
-                        default: withCtx(() => [
-                          createVNode(_component_el_switch, {
-                            "model-value": unref(form).dedup_crop,
-                            "onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => patch({ dedup_crop: $event }))
-                          }, null, 8, ["model-value"])
-                        ]),
-                        _: 1
-                      }),
-                      createVNode(_component_el_form_item, { label: "变速处理" }, {
-                        default: withCtx(() => [
-                          createVNode(_component_el_switch, {
-                            "model-value": unref(form).dedup_speed,
-                            "onUpdate:modelValue": _cache[22] || (_cache[22] = ($event) => patch({ dedup_speed: $event }))
-                          }, null, 8, ["model-value"])
-                        ]),
-                        _: 1
-                      })
+                      (openBlock(), createElementBlock(Fragment, null, renderList(dedupGroups, (group) => {
+                        return createBaseVNode("div", {
+                          key: group.title,
+                          class: "dedup-group"
+                        }, [
+                          createBaseVNode("div", _hoisted_16$5, toDisplayString(group.title), 1),
+                          (openBlock(true), createElementBlock(Fragment, null, renderList(group.items, (item) => {
+                            return openBlock(), createBlock(_component_el_form_item, {
+                              key: item.key,
+                              label: item.label
+                            }, {
+                              default: withCtx(() => [
+                                createVNode(_component_el_switch, {
+                                  "model-value": unref(form)[item.key],
+                                  "onUpdate:modelValue": ($event) => patch({ [item.key]: $event })
+                                }, null, 8, ["model-value", "onUpdate:modelValue"])
+                              ]),
+                              _: 2
+                            }, 1032, ["label"]);
+                          }), 128))
+                        ]);
+                      }), 64))
                     ]),
                     _: 1
                   })
@@ -46571,7 +50318,7 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const VideoSettings = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["__scopeId", "data-v-e9c2ce25"]]);
+const VideoSettings = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["__scopeId", "data-v-191db913"]]);
 const _hoisted_1$i = { class: "workspace-layout" };
 const _hoisted_2$i = { class: "workspace-top" };
 const _hoisted_3$h = { class: "workspace-top-back" };
@@ -46670,7 +50417,7 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       const _component_BackToHomeButton = __nuxt_component_0;
       const _component_el_button = ElButton;
-      const _component_el_button_group = ElButtonGroup;
+      const _component_el_button_group = ElButtonGroup$1;
       const _component_el_tooltip = ElTooltip;
       return openBlock(), createElementBlock("div", _hoisted_1$i, [
         createBaseVNode("div", _hoisted_2$i, [
@@ -46969,6 +50716,7 @@ const _sfc_main$g = /* @__PURE__ */ defineComponent({
     let editor = null;
     let generation = 0;
     let disposed = false;
+    const instanceId = Math.random().toString(36).slice(2, 10);
     const loadScript = () => new Promise((resolve2, reject) => {
       const global2 = window;
       if (global2.CKEDITOR) return resolve2();
@@ -46983,12 +50731,12 @@ const _sfc_main$g = /* @__PURE__ */ defineComponent({
       await loadScript();
       if (disposed || current !== generation || !host.value) return;
       const global2 = window;
-      const id = `article-preview-${current}`;
-      host.value.innerHTML = `<textarea id="${id}"></textarea>`;
       if (editor) {
         editor.destroy(true);
         editor = null;
       }
+      const id = `article-rich-text-${instanceId}-${current}`;
+      host.value.innerHTML = `<textarea id="${id}"></textarea>`;
       editor = global2.CKEDITOR.replace(id, {
         height: 520,
         allowedContent: true,
@@ -47017,7 +50765,7 @@ const _sfc_main$g = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const ArticleRichText = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["__scopeId", "data-v-cb1f45a8"]]);
+const ArticleRichText = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["__scopeId", "data-v-56b37868"]]);
 const _hoisted_1$f = { class: "workspace-layout" };
 const _hoisted_2$f = { class: "workspace-top" };
 const _hoisted_3$e = { class: "workspace-top-back" };
@@ -47035,22 +50783,56 @@ const _hoisted_13$4 = {
   class: "panel-pad"
 };
 const _hoisted_14$4 = { class: "form-grid-2" };
-const _hoisted_15$4 = ["innerHTML"];
+const _hoisted_15$4 = {
+  key: 0,
+  class: "article-template-sample"
+};
 const _hoisted_16$4 = {
+  key: 1,
+  class: "field-hint"
+};
+const _hoisted_17$3 = {
   key: 2,
   class: "material-footer"
 };
-const _hoisted_17$3 = { class: "workspace-right" };
-const _hoisted_18$2 = {
+const _hoisted_18$2 = { class: "workspace-right" };
+const _hoisted_19$1 = {
   key: 0,
   class: "panel-pad article-preview"
 };
-const _hoisted_19$1 = { key: 1 };
-const _hoisted_20$1 = {
+const _hoisted_20$1 = { key: 1 };
+const _hoisted_21$1 = {
   key: 1,
   class: "panel-pad field-hint"
 };
-const _hoisted_21$1 = { class: "form-grid-2" };
+const _hoisted_22$1 = { class: "form-grid-2" };
+const _hoisted_23$1 = { class: "person-thing-bar" };
+const _hoisted_24$1 = {
+  key: 0,
+  class: "article-write-stream"
+};
+const _hoisted_25$1 = { class: "article-write-stream__head" };
+const _hoisted_26$1 = { class: "article-write-stream__refer" };
+const _hoisted_27$1 = { class: "article-write-stream__title" };
+const _hoisted_28$1 = { class: "article-write-stream__status" };
+const _hoisted_29$1 = { class: "article-write-stream__body" };
+const _hoisted_30$1 = {
+  key: 0,
+  class: "article-write-stream__cursor"
+};
+const _hoisted_31$1 = { class: "article-write-selected" };
+const _hoisted_32$1 = { class: "article-preview-list" };
+const _hoisted_33$1 = { class: "article-preview-block__title" };
+const _hoisted_34$1 = { class: "article-preview-block__id" };
+const _hoisted_35$1 = { class: "article-preview-block__name" };
+const _hoisted_36$1 = {
+  key: 1,
+  class: "article-preview-markdown"
+};
+const _hoisted_37$1 = {
+  key: 0,
+  class: "field-hint"
+};
 const _sfc_main$f = /* @__PURE__ */ defineComponent({
   __name: "index",
   setup(__props) {
@@ -47076,7 +50858,41 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
     const hotFilter = /* @__PURE__ */ reactive({ category: "", read_num: "", published_at: "" });
     const templateSetting = /* @__PURE__ */ reactive({ id: "random", width: 1080, height: 1440 });
     const templates = /* @__PURE__ */ ref([]);
-    const templateSample = /* @__PURE__ */ ref("");
+    const templateSample = computed(() => {
+      const template = templates.value.find((item) => String(item.id) === String(templateSetting.id));
+      return template?.html || "";
+    });
+    const articleTypes = /* @__PURE__ */ ref([]);
+    const personFilterTypeId = /* @__PURE__ */ ref();
+    const writeVisible = /* @__PURE__ */ ref(false);
+    const writePersons = /* @__PURE__ */ ref([]);
+    const writeRefers = /* @__PURE__ */ ref([]);
+    const writeSelectedRefers = /* @__PURE__ */ ref([]);
+    const writePersonId = /* @__PURE__ */ ref(null);
+    const writeLoading = /* @__PURE__ */ ref(false);
+    const writeSubmitting = /* @__PURE__ */ ref(false);
+    const writeStreamItems = /* @__PURE__ */ ref([]);
+    const thingVisible = /* @__PURE__ */ ref(false);
+    const thingPerson = /* @__PURE__ */ ref(null);
+    const things = /* @__PURE__ */ ref([]);
+    const thingLoading = /* @__PURE__ */ ref(false);
+    const importRecords = /* @__PURE__ */ ref([]);
+    const importSelectedRecords = /* @__PURE__ */ ref([]);
+    const importLoading = /* @__PURE__ */ ref(false);
+    const importingThings = /* @__PURE__ */ ref(false);
+    const keywordImportVisible = /* @__PURE__ */ ref(false);
+    const keywordImportTypeId = /* @__PURE__ */ ref();
+    const keywordImportText = /* @__PURE__ */ ref("");
+    const keywordImporting = /* @__PURE__ */ ref(false);
+    const generatingImages = /* @__PURE__ */ ref(false);
+    const uploadingCdn = /* @__PURE__ */ ref(false);
+    const previewVisible = /* @__PURE__ */ ref(false);
+    const previewItems = /* @__PURE__ */ ref([]);
+    const previewLoading = /* @__PURE__ */ ref(false);
+    const filteredItems = computed(() => {
+      if (category.value !== "人设管理" || personFilterTypeId.value === void 0 || personFilterTypeId.value === null) return items.value;
+      return items.value.filter((row) => Number(row.type_id) === Number(personFilterTypeId.value));
+    });
     const switchCategory = async (value) => {
       if (value === category.value) return;
       materialStore.setCategory(value);
@@ -47093,8 +50909,12 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
             break;
           }
           case "人设管理": {
-            const res = await api.listArticlePersons();
-            items.value = res.data?.list || [];
+            const [personRes, typeRes] = await Promise.all([
+              api.listArticlePersons(),
+              api.listArticleTypes().catch(() => ({ data: {} }))
+            ]);
+            items.value = personRes.data?.list || [];
+            articleTypes.value = typeRes.data?.list || [];
             break;
           }
           case "类目管理": {
@@ -47103,8 +50923,12 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
             break;
           }
           case "关键词管理": {
-            const res = await api.listArticleKeywords({ type_id: filterTypeId.value, risk_level: filterRisk.value, search: searchText.value });
+            const [res, typeRes] = await Promise.all([
+              api.listArticleKeywords({ type_id: filterTypeId.value, risk_level: filterRisk.value, search: searchText.value }),
+              api.listArticleTypes().catch(() => ({ data: {} }))
+            ]);
             items.value = res.data?.list || [];
+            articleTypes.value = typeRes.data?.list || [];
             break;
           }
           case "仿文管理": {
@@ -47257,14 +51081,101 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
     const importItems = async () => {
       try {
         if (category.value === "人设管理") await api.generatePersonas(selectedRows.value.map((row) => row.id));
-        else if (category.value === "关键词管理") await api.importArticleKeywords({ type_id: filterTypeId.value, records: "" });
         else if (category.value === "仿文管理") {
           const promptRes = await api.getSkillPrompt("【content_article_refer】仿文/skill.md");
-          await api.importArticleReferOutline(selectedRows.value.map((row) => row.id), promptRes.data?.prompt || promptRes.data || "");
+          await api.importArticleReferOutline(selectedRows.value.map((row) => row.id), promptRes.data?.skill_prompt || promptRes.data?.prompt || "");
         } else ElMessage.info("当前分类暂不支持导入");
         await load();
       } catch (error) {
         ElMessage.error(error?.message || "操作失败");
+      }
+    };
+    const importPersons = async () => {
+      try {
+        const res = await api.importArticlePersons();
+        ElMessage.success(res?.message || "人设导入完成");
+        await load();
+      } catch (error) {
+        ElMessage.error(error?.message || "导入失败");
+      }
+    };
+    const importKeywords = async () => {
+      if (!keywordImportTypeId.value) {
+        ElMessage.warning("请先选择导入类目");
+        return;
+      }
+      const lines = String(keywordImportText.value || "").split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+      const records = lines.map((line) => {
+        const parts = line.split(",").map((part) => part.trim());
+        return {
+          keyword: parts[0],
+          traffic_index: parts[1] || null,
+          daily_search_mobile: parts[2] || null,
+          competition: parts[3] || ""
+        };
+      }).filter((record) => record.keyword);
+      if (!records.length) {
+        ElMessage.warning("请粘贴关键词文本，每行一条");
+        return;
+      }
+      keywordImporting.value = true;
+      try {
+        const res = await api.importArticleKeywords({ type_id: keywordImportTypeId.value, records });
+        ElMessage.success(res?.message || "关键词导入完成");
+        keywordImportVisible.value = false;
+        keywordImportText.value = "";
+        await load();
+      } catch (error) {
+        ElMessage.error(error?.message || "导入失败");
+      } finally {
+        keywordImporting.value = false;
+      }
+    };
+    const generateArticleImages = async () => {
+      const itemsToGenerate = selectedRows.value.map((row) => ({
+        id: row.id,
+        image_prompts: (row.image_prompts || []).filter((prompt) => prompt && String(prompt).trim() !== "")
+      })).filter((item) => item.image_prompts.length);
+      if (!itemsToGenerate.length) {
+        ElMessage.warning("所选文章正文没有「图片提示词」图片标记，无法生成图片");
+        return;
+      }
+      generatingImages.value = true;
+      try {
+        const res = await api.generateArticleImages(itemsToGenerate);
+        ElMessage.success(res?.message || "已提交 ComfyUI 生图任务");
+        await load();
+      } catch (error) {
+        ElMessage.error(error?.message || "生成失败");
+      } finally {
+        generatingImages.value = false;
+      }
+    };
+    const uploadArticleCdn = async () => {
+      if (!selectedRows.value.length) return;
+      uploadingCdn.value = true;
+      try {
+        const res = await api.uploadArticleCdn(selectedRows.value.map((row) => row.id));
+        ElMessage.success(res?.message || "配图已上传 CDN");
+        await load();
+      } catch (error) {
+        ElMessage.error(error?.message || "上传失败");
+      } finally {
+        uploadingCdn.value = false;
+      }
+    };
+    const openArticlePreview = async () => {
+      if (!selectedRows.value.length) return;
+      previewLoading.value = true;
+      previewVisible.value = true;
+      previewItems.value = [];
+      try {
+        const results = await Promise.all(selectedRows.value.map((row) => api.getArticle(row.id).catch(() => ({ data: row }))));
+        previewItems.value = results.map((res) => res.data).filter(Boolean);
+      } catch (error) {
+        ElMessage.error(error?.message || "预览加载失败");
+      } finally {
+        previewLoading.value = false;
       }
     };
     const fetchHot = async () => {
@@ -47295,10 +51206,213 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
         ElMessage.error(error?.message || "保存失败");
       }
     };
-    const selectByIdRange = () => {
+    const selectByIdRange = (selected = true) => {
+      if (!selected) {
+        selectedRows.value = [];
+        return;
+      }
       selectedRows.value = items.value.filter((row) => {
         return (idMin.value === void 0 || row.id >= idMin.value) && (idMax.value === void 0 || row.id <= idMax.value);
       });
+    };
+    const removeSelected = async () => {
+      const rows = selectedRows.value;
+      if (!rows.length) return;
+      try {
+        await ElMessageBox.confirm(`确定删除选中的 ${rows.length} 条记录？`, "提示", { type: "warning" });
+      } catch {
+        return;
+      }
+      try {
+        const ids = rows.map((row) => row.id);
+        if (category.value === "文章素材") await Promise.all(ids.map((id) => api.deleteArticle(id)));
+        else if (category.value === "人设管理") await Promise.all(ids.map((id) => api.deleteArticlePerson(id)));
+        else if (category.value === "类目管理") await Promise.all(ids.map((id) => api.deleteArticleType(id)));
+        else if (category.value === "关键词管理") await Promise.all(ids.map((id) => api.deleteArticleKeyword(id)));
+        else if (category.value === "仿文管理") await api.deleteArticleRefers(ids);
+        else {
+          ElMessage.info("当前分类不支持批量删除");
+          return;
+        }
+        await load();
+        ElMessage.success("已删除");
+      } catch (error) {
+        ElMessage.error(error?.message || "删除失败");
+      }
+    };
+    const openThingDialog = (row) => {
+      thingPerson.value = row;
+      things.value = [];
+      importRecords.value = [];
+      importSelectedRecords.value = [];
+      thingVisible.value = true;
+    };
+    const loadThings = async () => {
+      if (!thingPerson.value) return;
+      thingLoading.value = true;
+      try {
+        const res = await api.listArticlePersonThings(thingPerson.value.id);
+        things.value = res.data?.list || [];
+      } catch (error) {
+        ElMessage.error(error?.message || "经历加载失败");
+      } finally {
+        thingLoading.value = false;
+      }
+    };
+    const loadImportRecords = async () => {
+      importLoading.value = true;
+      try {
+        const res = await api.listArticleThingImportFiles();
+        importRecords.value = res.data?.list || [];
+        importSelectedRecords.value = [...importRecords.value];
+      } catch (error) {
+        ElMessage.error(error?.message || "导入区加载失败");
+      } finally {
+        importLoading.value = false;
+      }
+    };
+    const confirmImportThings = async () => {
+      if (!importSelectedRecords.value.length) {
+        ElMessage.warning("请先勾选要导入的经历");
+        return;
+      }
+      importingThings.value = true;
+      try {
+        const records = importSelectedRecords.value.map((row) => ({ time: row.time, thing: row.thing, insight: row.insight }));
+        const importedFiles = importSelectedRecords.value.map((row) => row.file);
+        const res = await api.importArticleThings(thingPerson.value?.id ?? null, records);
+        ElMessage.success(res?.message || "经历导入完成");
+        importRecords.value = importRecords.value.filter((row) => !importedFiles.includes(row.file));
+        importSelectedRecords.value = [];
+        await loadThings();
+      } catch (error) {
+        ElMessage.error(error?.message || "导入失败");
+      } finally {
+        importingThings.value = false;
+      }
+    };
+    const deleteImportFiles = async () => {
+      const files = importSelectedRecords.value.map((row) => row.file);
+      if (!files.length) {
+        ElMessage.warning("请先勾选要删除的记录");
+        return;
+      }
+      try {
+        const res = await api.deleteArticleThingImportFiles(files);
+        ElMessage.success(res?.message || "删除完成");
+        importRecords.value = importRecords.value.filter((row) => !files.includes(row.file));
+        importSelectedRecords.value = [];
+      } catch (error) {
+        ElMessage.error(error?.message || "删除失败");
+      }
+    };
+    const removeThing = async (row) => {
+      try {
+        await api.deleteArticlePersonThing(row.id);
+        await loadThings();
+      } catch (error) {
+        ElMessage.error(error?.message || "删除失败");
+      }
+    };
+    const openWriteDialog = () => {
+      writeVisible.value = true;
+    };
+    const onWriteDialogOpen = async () => {
+      writePersons.value = [];
+      writeRefers.value = [];
+      writeSelectedRefers.value = [];
+      writeStreamItems.value = [];
+      writePersonId.value = null;
+      writeLoading.value = true;
+      try {
+        const [personRes, referRes] = await Promise.all([api.listArticlePersons(), api.listArticleRefers()]);
+        writePersons.value = personRes.data?.list || [];
+        writeRefers.value = referRes.data?.list || [];
+        writePersonId.value = writePersons.value.length ? writePersons.value[0].id : null;
+      } catch (error) {
+        ElMessage.warning(error?.message || "数据加载失败");
+      } finally {
+        writeLoading.value = false;
+      }
+    };
+    const pad22 = (value) => {
+      const num = parseInt(value, 10);
+      return isNaN(num) ? String(value || "") : num < 10 ? `0${num}` : String(num);
+    };
+    const submitWriteArticles = async () => {
+      if (!writePersonId.value || !writeSelectedRefers.value.length || writeSubmitting.value) return;
+      const person = writePersons.value.find((item) => item.id === writePersonId.value);
+      if (!person) {
+        ElMessage.warning("请选择人设");
+        return;
+      }
+      writeSubmitting.value = true;
+      const personPath = `【content_article_person】人设/人设/${pad22(person.type_id)}.${person.type_name || ""}/${pad22(person.id)}.${person.name || ""}.md`;
+      const selected = writeSelectedRefers.value.slice();
+      selected.forEach((row) => {
+        writeStreamItems.value = writeStreamItems.value.filter((item) => item.referId !== row.id);
+        writeStreamItems.value.push({
+          referId: row.id,
+          referTitle: row.title,
+          articleTitle: "",
+          text: "",
+          status: "streaming",
+          statusLabel: "排队中"
+        });
+      });
+      const findItem2 = (referId) => writeStreamItems.value.find((item) => item.referId === referId);
+      const scrollStream = () => {
+        nextTick(() => {
+          const box = document.querySelector(".article-write-stream");
+          if (box) box.scrollTop = box.scrollHeight;
+        });
+      };
+      const handleEvent = (payload) => {
+        const type4 = payload.type;
+        if (type4 === "fatal") {
+          ElMessage.warning(payload.message || "生成失败");
+          return;
+        }
+        const item = findItem2(payload.refer_id);
+        if (!item) return;
+        if (type4 === "start") {
+          item.statusLabel = "生成中";
+        } else if (type4 === "chunk") {
+          item.text += payload.text || "";
+          scrollStream();
+        } else if (type4 === "saved") {
+          item.status = "saved";
+          item.articleTitle = payload.article_title || "";
+          item.statusLabel = payload.article_id ? `已保存 #${payload.article_id}` : "已保存";
+          scrollStream();
+        } else if (type4 === "error") {
+          item.status = "error";
+          item.error = payload.message || "未知错误";
+          item.statusLabel = "失败";
+          scrollStream();
+        } else if (type4 === "done") {
+          ElMessage.success(`已生成 ${payload.imported || 0} 篇${payload.failed ? `，失败 ${payload.failed} 篇` : ""}`);
+          setTimeout(() => {
+            writeVisible.value = false;
+            writeStreamItems.value = [];
+          }, 600);
+          void load();
+        }
+      };
+      try {
+        const [skillRes, personRes] = await Promise.all([
+          api.getSkillPrompt("【content_article_refer】仿文/skill.md"),
+          api.getSkillPrompt(personPath)
+        ]);
+        const skillPrompt = skillRes.data?.skill_prompt || skillRes.data?.prompt || "";
+        const personPrompt = personRes.data?.skill_prompt || personRes.data?.prompt || "";
+        if (!personPrompt) throw new Error(`人设提示词获取失败：${personPath}`);
+        await api.writeArticlesByReferStream(selected.map((row) => row.id), skillPrompt, personPrompt, handleEvent);
+      } catch (error) {
+        ElMessage.warning(error?.message || "生成失败");
+      } finally {
+        writeSubmitting.value = false;
+      }
     };
     const goHome = async () => navigateTo("/");
     onMounted(async () => {
@@ -47309,7 +51423,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       const _component_BackToHomeButton = __nuxt_component_0;
       const _component_el_button = ElButton;
-      const _component_el_button_group = ElButtonGroup;
+      const _component_el_button_group = ElButtonGroup$1;
       const _component_el_input = ElInput;
       const _component_el_option = ElOption;
       const _component_el_select = ElSelect;
@@ -47320,6 +51434,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
       const _component_el_form_item = ElFormItem;
       const _component_el_form = ElForm;
       const _component_el_dialog = ElDialog;
+      const _directive_loading = vLoading;
       return openBlock(), createElementBlock("div", _hoisted_1$f, [
         createBaseVNode("div", _hoisted_2$f, [
           createBaseVNode("div", _hoisted_3$e, [
@@ -47346,7 +51461,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }),
-                _cache[58] || (_cache[58] = createBaseVNode("span", { class: "toolbar-index-file" }, "article/article-index.html", -1))
+                _cache[73] || (_cache[73] = createBaseVNode("span", { class: "toolbar-index-file" }, "article/article-index.html", -1))
               ]),
               createBaseVNode("div", _hoisted_7$9, [
                 unref(category) === "关键词管理" ? (openBlock(), createBlock(_component_el_input, {
@@ -47362,7 +51477,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                   size: "small",
                   onClick: load
                 }, {
-                  default: withCtx(() => [..._cache[59] || (_cache[59] = [
+                  default: withCtx(() => [..._cache[74] || (_cache[74] = [
                     createTextVNode("刷新", -1)
                   ])]),
                   _: 1
@@ -47376,47 +51491,121 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
             createBaseVNode("div", _hoisted_10$7, [
               createBaseVNode("div", _hoisted_11$5, [
                 createBaseVNode("div", _hoisted_12$5, [
-                  unref(category) === "文章素材" ? (openBlock(), createBlock(_component_el_button, {
-                    key: 0,
-                    size: "small",
-                    onClick: _cache[1] || (_cache[1] = ($event) => openDialog("article"))
-                  }, {
-                    default: withCtx(() => [..._cache[60] || (_cache[60] = [
-                      createTextVNode("添加文章", -1)
-                    ])]),
-                    _: 1
-                  })) : unref(category) === "人设管理" ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [
+                  unref(category) === "文章素材" ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
+                    createVNode(_component_el_button, {
+                      size: "small",
+                      onClick: _cache[1] || (_cache[1] = ($event) => openDialog("article"))
+                    }, {
+                      default: withCtx(() => [..._cache[75] || (_cache[75] = [
+                        createTextVNode("添加文章", -1)
+                      ])]),
+                      _: 1
+                    }),
+                    createVNode(_component_el_button, {
+                      size: "small",
+                      type: "primary",
+                      onClick: openWriteDialog
+                    }, {
+                      default: withCtx(() => [..._cache[76] || (_cache[76] = [
+                        createTextVNode("仿写文章", -1)
+                      ])]),
+                      _: 1
+                    }),
+                    createVNode(_component_el_button, {
+                      size: "small",
+                      disabled: !unref(selectedRows).length,
+                      loading: unref(generatingImages),
+                      onClick: generateArticleImages
+                    }, {
+                      default: withCtx(() => [..._cache[77] || (_cache[77] = [
+                        createTextVNode("生成图片", -1)
+                      ])]),
+                      _: 1
+                    }, 8, ["disabled", "loading"]),
+                    createVNode(_component_el_button, {
+                      size: "small",
+                      disabled: !unref(selectedRows).length,
+                      loading: unref(uploadingCdn),
+                      onClick: uploadArticleCdn
+                    }, {
+                      default: withCtx(() => [..._cache[78] || (_cache[78] = [
+                        createTextVNode("图片上传CDN", -1)
+                      ])]),
+                      _: 1
+                    }, 8, ["disabled", "loading"]),
+                    createVNode(_component_el_button, {
+                      size: "small",
+                      disabled: !unref(selectedRows).length,
+                      loading: unref(previewLoading),
+                      onClick: openArticlePreview
+                    }, {
+                      default: withCtx(() => [..._cache[79] || (_cache[79] = [
+                        createTextVNode("预览", -1)
+                      ])]),
+                      _: 1
+                    }, 8, ["disabled", "loading"])
+                  ], 64)) : unref(category) === "人设管理" ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [
                     createVNode(_component_el_button, {
                       size: "small",
                       onClick: _cache[2] || (_cache[2] = ($event) => openDialog("person"))
                     }, {
-                      default: withCtx(() => [..._cache[61] || (_cache[61] = [
+                      default: withCtx(() => [..._cache[80] || (_cache[80] = [
                         createTextVNode("添加人设", -1)
                       ])]),
                       _: 1
                     }),
                     createVNode(_component_el_button, {
                       size: "small",
+                      onClick: importPersons
+                    }, {
+                      default: withCtx(() => [..._cache[81] || (_cache[81] = [
+                        createTextVNode("导入", -1)
+                      ])]),
+                      _: 1
+                    }),
+                    createVNode(_component_el_button, {
+                      size: "small",
+                      type: "success",
+                      disabled: !unref(selectedRows).length,
                       onClick: importItems
                     }, {
-                      default: withCtx(() => [..._cache[62] || (_cache[62] = [
+                      default: withCtx(() => [..._cache[82] || (_cache[82] = [
                         createTextVNode("生成人设文件", -1)
                       ])]),
                       _: 1
-                    })
+                    }, 8, ["disabled"]),
+                    createVNode(_component_el_select, {
+                      modelValue: unref(personFilterTypeId),
+                      "onUpdate:modelValue": _cache[3] || (_cache[3] = ($event) => /* @__PURE__ */ isRef(personFilterTypeId) ? personFilterTypeId.value = $event : null),
+                      size: "small",
+                      clearable: "",
+                      placeholder: "全部类目",
+                      style: { "width": "130px" }
+                    }, {
+                      default: withCtx(() => [
+                        (openBlock(true), createElementBlock(Fragment, null, renderList(unref(articleTypes), (type4) => {
+                          return openBlock(), createBlock(_component_el_option, {
+                            key: type4.id,
+                            label: type4.name,
+                            value: type4.id
+                          }, null, 8, ["label", "value"]);
+                        }), 128))
+                      ]),
+                      _: 1
+                    }, 8, ["modelValue"])
                   ], 64)) : unref(category) === "类目管理" ? (openBlock(), createBlock(_component_el_button, {
                     key: 2,
                     size: "small",
-                    onClick: _cache[3] || (_cache[3] = ($event) => openDialog("type"))
+                    onClick: _cache[4] || (_cache[4] = ($event) => openDialog("type"))
                   }, {
-                    default: withCtx(() => [..._cache[63] || (_cache[63] = [
+                    default: withCtx(() => [..._cache[83] || (_cache[83] = [
                       createTextVNode("添加类目", -1)
                     ])]),
                     _: 1
                   })) : unref(category) === "关键词管理" ? (openBlock(), createElementBlock(Fragment, { key: 3 }, [
                     createVNode(_component_el_select, {
                       modelValue: unref(filterTypeId),
-                      "onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => /* @__PURE__ */ isRef(filterTypeId) ? filterTypeId.value = $event : null),
+                      "onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => /* @__PURE__ */ isRef(filterTypeId) ? filterTypeId.value = $event : null),
                       size: "small",
                       clearable: "",
                       placeholder: "类目",
@@ -47424,7 +51613,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       onChange: load
                     }, {
                       default: withCtx(() => [
-                        (openBlock(true), createElementBlock(Fragment, null, renderList(unref(hotCategories), (type4) => {
+                        (openBlock(true), createElementBlock(Fragment, null, renderList(unref(articleTypes), (type4) => {
                           return openBlock(), createBlock(_component_el_option, {
                             key: type4.id,
                             label: type4.name,
@@ -47436,7 +51625,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     }, 8, ["modelValue"]),
                     createVNode(_component_el_select, {
                       modelValue: unref(filterRisk),
-                      "onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => /* @__PURE__ */ isRef(filterRisk) ? filterRisk.value = $event : null),
+                      "onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => /* @__PURE__ */ isRef(filterRisk) ? filterRisk.value = $event : null),
                       size: "small",
                       clearable: "",
                       placeholder: "风险",
@@ -47461,9 +51650,9 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     }, 8, ["modelValue"]),
                     createVNode(_component_el_button, {
                       size: "small",
-                      onClick: importItems
+                      onClick: _cache[7] || (_cache[7] = ($event) => keywordImportVisible.value = true)
                     }, {
-                      default: withCtx(() => [..._cache[64] || (_cache[64] = [
+                      default: withCtx(() => [..._cache[84] || (_cache[84] = [
                         createTextVNode("导入", -1)
                       ])]),
                       _: 1
@@ -47471,9 +51660,9 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                   ], 64)) : unref(category) === "仿文管理" ? (openBlock(), createElementBlock(Fragment, { key: 4 }, [
                     createVNode(_component_el_button, {
                       size: "small",
-                      onClick: _cache[6] || (_cache[6] = ($event) => openDialog("refer"))
+                      onClick: _cache[8] || (_cache[8] = ($event) => openDialog("refer"))
                     }, {
-                      default: withCtx(() => [..._cache[65] || (_cache[65] = [
+                      default: withCtx(() => [..._cache[85] || (_cache[85] = [
                         createTextVNode("添加链接", -1)
                       ])]),
                       _: 1
@@ -47482,7 +51671,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: fetchRefer
                     }, {
-                      default: withCtx(() => [..._cache[66] || (_cache[66] = [
+                      default: withCtx(() => [..._cache[86] || (_cache[86] = [
                         createTextVNode("抓取内容", -1)
                       ])]),
                       _: 1
@@ -47491,7 +51680,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: importItems
                     }, {
-                      default: withCtx(() => [..._cache[67] || (_cache[67] = [
+                      default: withCtx(() => [..._cache[87] || (_cache[87] = [
                         createTextVNode("获取提纲", -1)
                       ])]),
                       _: 1
@@ -47499,7 +51688,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                   ], 64)) : unref(category) === "爆文列表" ? (openBlock(), createElementBlock(Fragment, { key: 5 }, [
                     createVNode(_component_el_input, {
                       modelValue: unref(hotFilter).read_num,
-                      "onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => unref(hotFilter).read_num = $event),
+                      "onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => unref(hotFilter).read_num = $event),
                       size: "small",
                       placeholder: "最低阅读量",
                       style: { "width": "120px" }
@@ -47509,7 +51698,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       type: "primary",
                       onClick: fetchHot
                     }, {
-                      default: withCtx(() => [..._cache[68] || (_cache[68] = [
+                      default: withCtx(() => [..._cache[88] || (_cache[88] = [
                         createTextVNode("获取爆文", -1)
                       ])]),
                       _: 1
@@ -47517,7 +51706,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                   ], 64)) : createCommentVNode("", true),
                   createVNode(_component_el_input_number, {
                     modelValue: unref(idMin),
-                    "onUpdate:modelValue": _cache[8] || (_cache[8] = ($event) => /* @__PURE__ */ isRef(idMin) ? idMin.value = $event : null),
+                    "onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => /* @__PURE__ */ isRef(idMin) ? idMin.value = $event : null),
                     min: 0,
                     controls: false,
                     placeholder: "ID 最小",
@@ -47525,7 +51714,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                   }, null, 8, ["modelValue"]),
                   createVNode(_component_el_input_number, {
                     modelValue: unref(idMax),
-                    "onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => /* @__PURE__ */ isRef(idMax) ? idMax.value = $event : null),
+                    "onUpdate:modelValue": _cache[11] || (_cache[11] = ($event) => /* @__PURE__ */ isRef(idMax) ? idMax.value = $event : null),
                     min: 0,
                     controls: false,
                     placeholder: "ID 最大",
@@ -47533,20 +51722,29 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                   }, null, 8, ["modelValue"]),
                   createVNode(_component_el_button, {
                     size: "small",
-                    onClick: selectByIdRange
+                    onClick: _cache[12] || (_cache[12] = ($event) => selectByIdRange(true))
                   }, {
-                    default: withCtx(() => [..._cache[69] || (_cache[69] = [
+                    default: withCtx(() => [..._cache[89] || (_cache[89] = [
                       createTextVNode("选中", -1)
                     ])]),
                     _: 1
                   }),
                   createVNode(_component_el_button, {
                     size: "small",
+                    onClick: _cache[13] || (_cache[13] = ($event) => selectByIdRange(false))
+                  }, {
+                    default: withCtx(() => [..._cache[90] || (_cache[90] = [
+                      createTextVNode("取消", -1)
+                    ])]),
+                    _: 1
+                  }),
+                  createVNode(_component_el_button, {
+                    size: "small",
                     type: "danger",
-                    onClick: _cache[10] || (_cache[10] = ($event) => removeRow(unref(selectedRows)[0] || { id: unref(selectedRows)[0]?.id })),
+                    onClick: removeSelected,
                     disabled: !unref(selectedRows).length || unref(category) === "爆文列表" || unref(category) === "模板设置"
                   }, {
-                    default: withCtx(() => [..._cache[70] || (_cache[70] = [
+                    default: withCtx(() => [..._cache[91] || (_cache[91] = [
                       createTextVNode("删除", -1)
                     ])]),
                     _: 1
@@ -47555,13 +51753,13 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                 unref(category) !== "模板设置" ? (openBlock(), createBlock(_component_el_table, {
                   key: 0,
                   class: "material-data-table",
-                  data: unref(items),
+                  data: unref(filteredItems),
                   loading: unref(loading),
                   height: "100%",
                   border: "",
                   stripe: "",
                   size: "small",
-                  onSelectionChange: _cache[11] || (_cache[11] = ($event) => selectedRows.value = $event),
+                  onSelectionChange: _cache[14] || (_cache[14] = ($event) => selectedRows.value = $event),
                   onRowClick: previewArticle
                 }, {
                   default: withCtx(() => [
@@ -47631,7 +51829,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                             link: "",
                             onClick: withModifiers(($event) => openDialog("article", row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[71] || (_cache[71] = [
+                            default: withCtx(() => [..._cache[92] || (_cache[92] = [
                               createTextVNode("编辑", -1)
                             ])]),
                             _: 1
@@ -47642,7 +51840,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                             link: "",
                             onClick: withModifiers(($event) => removeRow(row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[72] || (_cache[72] = [
+                            default: withCtx(() => [..._cache[93] || (_cache[93] = [
                               createTextVNode("删除", -1)
                             ])]),
                             _: 1
@@ -47673,7 +51871,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       }),
                       createVNode(_component_el_table_column, {
                         label: "操作",
-                        width: "130"
+                        width: "180"
                       }, {
                         default: withCtx(({ row }) => [
                           createVNode(_component_el_button, {
@@ -47682,8 +51880,19 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                             link: "",
                             onClick: withModifiers(($event) => openDialog("person", row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[73] || (_cache[73] = [
+                            default: withCtx(() => [..._cache[94] || (_cache[94] = [
                               createTextVNode("编辑", -1)
+                            ])]),
+                            _: 1
+                          }, 8, ["onClick"]),
+                          createVNode(_component_el_button, {
+                            size: "small",
+                            type: "primary",
+                            link: "",
+                            onClick: withModifiers(($event) => openThingDialog(row), ["stop"])
+                          }, {
+                            default: withCtx(() => [..._cache[95] || (_cache[95] = [
+                              createTextVNode("经历", -1)
                             ])]),
                             _: 1
                           }, 8, ["onClick"]),
@@ -47693,7 +51902,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                             link: "",
                             onClick: withModifiers(($event) => removeRow(row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[74] || (_cache[74] = [
+                            default: withCtx(() => [..._cache[96] || (_cache[96] = [
                               createTextVNode("删除", -1)
                             ])]),
                             _: 1
@@ -47718,7 +51927,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                             link: "",
                             onClick: withModifiers(($event) => openDialog("type", row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[75] || (_cache[75] = [
+                            default: withCtx(() => [..._cache[97] || (_cache[97] = [
                               createTextVNode("编辑", -1)
                             ])]),
                             _: 1
@@ -47729,7 +51938,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                             link: "",
                             onClick: withModifiers(($event) => removeRow(row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[76] || (_cache[76] = [
+                            default: withCtx(() => [..._cache[98] || (_cache[98] = [
                               createTextVNode("删除", -1)
                             ])]),
                             _: 1
@@ -47769,7 +51978,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                             link: "",
                             onClick: withModifiers(($event) => openDialog("keyword", row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[77] || (_cache[77] = [
+                            default: withCtx(() => [..._cache[99] || (_cache[99] = [
                               createTextVNode("编辑", -1)
                             ])]),
                             _: 1
@@ -47780,7 +51989,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                             link: "",
                             onClick: withModifiers(($event) => removeRow(row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[78] || (_cache[78] = [
+                            default: withCtx(() => [..._cache[100] || (_cache[100] = [
                               createTextVNode("删除", -1)
                             ])]),
                             _: 1
@@ -47817,7 +52026,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                             link: "",
                             onClick: withModifiers(($event) => openDialog("refer", row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[79] || (_cache[79] = [
+                            default: withCtx(() => [..._cache[101] || (_cache[101] = [
                               createTextVNode("编辑", -1)
                             ])]),
                             _: 1
@@ -47828,7 +52037,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                             link: "",
                             onClick: withModifiers(($event) => removeRow(row), ["stop"])
                           }, {
-                            default: withCtx(() => [..._cache[80] || (_cache[80] = [
+                            default: withCtx(() => [..._cache[102] || (_cache[102] = [
                               createTextVNode("删除", -1)
                             ])]),
                             _: 1
@@ -47873,7 +52082,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                         default: withCtx(() => [
                           createVNode(_component_el_select, {
                             modelValue: unref(templateSetting).id,
-                            "onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => unref(templateSetting).id = $event)
+                            "onUpdate:modelValue": _cache[15] || (_cache[15] = ($event) => unref(templateSetting).id = $event)
                           }, {
                             default: withCtx(() => [
                               createVNode(_component_el_option, {
@@ -47898,7 +52107,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
                               modelValue: unref(templateSetting).width,
-                              "onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => unref(templateSetting).width = $event),
+                              "onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => unref(templateSetting).width = $event),
                               min: 1
                             }, null, 8, ["modelValue"])
                           ]),
@@ -47908,7 +52117,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                           default: withCtx(() => [
                             createVNode(_component_el_input_number, {
                               modelValue: unref(templateSetting).height,
-                              "onUpdate:modelValue": _cache[14] || (_cache[14] = ($event) => unref(templateSetting).height = $event),
+                              "onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => unref(templateSetting).height = $event),
                               min: 1
                             }, null, 8, ["modelValue"])
                           ]),
@@ -47919,18 +52128,18 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                         default: withCtx(() => [
                           createVNode(_component_el_button, {
                             size: "small",
-                            onClick: _cache[15] || (_cache[15] = ($event) => unref(api).openArticleTemplateDir())
+                            onClick: _cache[18] || (_cache[18] = ($event) => unref(api).openArticleTemplateDir())
                           }, {
-                            default: withCtx(() => [..._cache[81] || (_cache[81] = [
+                            default: withCtx(() => [..._cache[103] || (_cache[103] = [
                               createTextVNode("打开模板目录", -1)
                             ])]),
                             _: 1
                           }),
                           createVNode(_component_el_button, {
                             size: "small",
-                            onClick: _cache[16] || (_cache[16] = ($event) => unref(api).syncArticleTemplate())
+                            onClick: _cache[19] || (_cache[19] = ($event) => unref(api).syncArticleTemplate())
                           }, {
-                            default: withCtx(() => [..._cache[82] || (_cache[82] = [
+                            default: withCtx(() => [..._cache[104] || (_cache[104] = [
                               createTextVNode("同步模板", -1)
                             ])]),
                             _: 1
@@ -47940,7 +52149,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                             type: "primary",
                             onClick: saveTemplate
                           }, {
-                            default: withCtx(() => [..._cache[83] || (_cache[83] = [
+                            default: withCtx(() => [..._cache[105] || (_cache[105] = [
                               createTextVNode("保存", -1)
                             ])]),
                             _: 1
@@ -47951,41 +52160,39 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     ]),
                     _: 1
                   }),
-                  unref(templateSample) ? (openBlock(), createElementBlock("div", {
-                    key: 0,
-                    class: "field-hint",
-                    innerHTML: unref(templateSample)
-                  }, null, 8, _hoisted_15$4)) : createCommentVNode("", true)
+                  unref(templateSample) ? (openBlock(), createElementBlock("div", _hoisted_15$4, [
+                    createVNode(ArticleRichText, { html: unref(templateSample) }, null, 8, ["html"])
+                  ])) : (openBlock(), createElementBlock("div", _hoisted_16$4, "随机模板没有固定样例，请选择一个模板查看"))
                 ])),
-                unref(category) !== "模板设置" ? (openBlock(), createElementBlock("div", _hoisted_16$4, [
+                unref(category) !== "模板设置" ? (openBlock(), createElementBlock("div", _hoisted_17$3, [
                   createBaseVNode("span", null, "当前：" + toDisplayString(unref(category)) + " · " + toDisplayString(unref(items).length) + " 项", 1),
                   createBaseVNode("span", null, "已选 " + toDisplayString(unref(selectedRows).length), 1)
                 ])) : createCommentVNode("", true)
               ])
             ]),
-            createBaseVNode("div", _hoisted_17$3, [
-              unref(current) && unref(category) === "文章素材" ? (openBlock(), createElementBlock("div", _hoisted_18$2, [
+            createBaseVNode("div", _hoisted_18$2, [
+              unref(current) && unref(category) === "文章素材" ? (openBlock(), createElementBlock("div", _hoisted_19$1, [
                 createBaseVNode("h3", null, toDisplayString(unref(current).title), 1),
                 unref(current).rendered_html ? (openBlock(), createBlock(ArticleRichText, {
                   key: 0,
                   html: unref(current).rendered_html
-                }, null, 8, ["html"])) : (openBlock(), createElementBlock("pre", _hoisted_19$1, toDisplayString(unref(current).markdown), 1))
-              ])) : (openBlock(), createElementBlock("div", _hoisted_20$1, "选择左侧文章可查看详情；其他分类请使用上方工具栏进行操作。"))
+                }, null, 8, ["html"])) : (openBlock(), createElementBlock("pre", _hoisted_20$1, toDisplayString(unref(current).markdown), 1))
+              ])) : (openBlock(), createElementBlock("div", _hoisted_21$1, "选择左侧文章可查看详情；其他分类请使用上方工具栏进行操作。"))
             ])
           ])
         ]),
         createVNode(_component_el_dialog, {
           modelValue: unref(dialogVisible),
-          "onUpdate:modelValue": _cache[57] || (_cache[57] = ($event) => /* @__PURE__ */ isRef(dialogVisible) ? dialogVisible.value = $event : null),
+          "onUpdate:modelValue": _cache[60] || (_cache[60] = ($event) => /* @__PURE__ */ isRef(dialogVisible) ? dialogVisible.value = $event : null),
           title: unref(dialogMode) === "article" ? "文章" : unref(dialogMode) === "type" ? "类目" : unref(dialogMode) === "keyword" ? "关键词" : unref(dialogMode) === "refer" ? "仿文" : "人设",
           width: "720px"
         }, {
           footer: withCtx(() => [
             createVNode(_component_el_button, {
               size: "small",
-              onClick: _cache[56] || (_cache[56] = ($event) => dialogVisible.value = false)
+              onClick: _cache[59] || (_cache[59] = ($event) => dialogVisible.value = false)
             }, {
-              default: withCtx(() => [..._cache[84] || (_cache[84] = [
+              default: withCtx(() => [..._cache[106] || (_cache[106] = [
                 createTextVNode("取消", -1)
               ])]),
               _: 1
@@ -47995,7 +52202,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
               type: "primary",
               onClick: saveDialog
             }, {
-              default: withCtx(() => [..._cache[85] || (_cache[85] = [
+              default: withCtx(() => [..._cache[107] || (_cache[107] = [
                 createTextVNode("保存", -1)
               ])]),
               _: 1
@@ -48009,7 +52216,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     default: withCtx(() => [
                       createVNode(_component_el_input, {
                         modelValue: unref(form).title,
-                        "onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => unref(form).title = $event)
+                        "onUpdate:modelValue": _cache[20] || (_cache[20] = ($event) => unref(form).title = $event)
                       }, null, 8, ["modelValue"])
                     ]),
                     _: 1
@@ -48018,7 +52225,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     default: withCtx(() => [
                       createVNode(_component_el_input, {
                         modelValue: unref(form).markdown,
-                        "onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => unref(form).markdown = $event),
+                        "onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => unref(form).markdown = $event),
                         type: "textarea",
                         rows: 14
                       }, null, 8, ["modelValue"])
@@ -48032,7 +52239,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                   default: withCtx(() => [
                     createVNode(_component_el_input, {
                       modelValue: unref(form).name,
-                      "onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => unref(form).name = $event)
+                      "onUpdate:modelValue": _cache[22] || (_cache[22] = ($event) => unref(form).name = $event)
                     }, null, 8, ["modelValue"])
                   ]),
                   _: 1
@@ -48041,7 +52248,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     default: withCtx(() => [
                       createVNode(_component_el_input, {
                         modelValue: unref(form).keyword,
-                        "onUpdate:modelValue": _cache[20] || (_cache[20] = ($event) => unref(form).keyword = $event)
+                        "onUpdate:modelValue": _cache[23] || (_cache[23] = ($event) => unref(form).keyword = $event)
                       }, null, 8, ["modelValue"])
                     ]),
                     _: 1
@@ -48050,7 +52257,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     default: withCtx(() => [
                       createVNode(_component_el_input_number, {
                         modelValue: unref(form).traffic_index,
-                        "onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => unref(form).traffic_index = $event),
+                        "onUpdate:modelValue": _cache[24] || (_cache[24] = ($event) => unref(form).traffic_index = $event),
                         min: 0
                       }, null, 8, ["modelValue"])
                     ]),
@@ -48060,7 +52267,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     default: withCtx(() => [
                       createVNode(_component_el_input, {
                         modelValue: unref(form).risk_level,
-                        "onUpdate:modelValue": _cache[22] || (_cache[22] = ($event) => unref(form).risk_level = $event)
+                        "onUpdate:modelValue": _cache[25] || (_cache[25] = ($event) => unref(form).risk_level = $event)
                       }, null, 8, ["modelValue"])
                     ]),
                     _: 1
@@ -48073,7 +52280,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     default: withCtx(() => [
                       createVNode(_component_el_input, {
                         modelValue: unref(form).links,
-                        "onUpdate:modelValue": _cache[23] || (_cache[23] = ($event) => unref(form).links = $event),
+                        "onUpdate:modelValue": _cache[26] || (_cache[26] = ($event) => unref(form).links = $event),
                         type: "textarea",
                         rows: 8,
                         placeholder: "每行一个链接"
@@ -48085,7 +52292,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).title,
-                          "onUpdate:modelValue": _cache[24] || (_cache[24] = ($event) => unref(form).title = $event)
+                          "onUpdate:modelValue": _cache[27] || (_cache[27] = ($event) => unref(form).title = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48094,7 +52301,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).url,
-                          "onUpdate:modelValue": _cache[25] || (_cache[25] = ($event) => unref(form).url = $event)
+                          "onUpdate:modelValue": _cache[28] || (_cache[28] = ($event) => unref(form).url = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48103,7 +52310,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).outline,
-                          "onUpdate:modelValue": _cache[26] || (_cache[26] = ($event) => unref(form).outline = $event),
+                          "onUpdate:modelValue": _cache[29] || (_cache[29] = ($event) => unref(form).outline = $event),
                           type: "textarea",
                           rows: 6
                         }, null, 8, ["modelValue"])
@@ -48114,7 +52321,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).content,
-                          "onUpdate:modelValue": _cache[27] || (_cache[27] = ($event) => unref(form).content = $event),
+                          "onUpdate:modelValue": _cache[30] || (_cache[30] = ($event) => unref(form).content = $event),
                           type: "textarea",
                           rows: 8
                         }, null, 8, ["modelValue"])
@@ -48123,12 +52330,12 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     })
                   ], 64))
                 ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 4 }, [
-                  createBaseVNode("div", _hoisted_21$1, [
+                  createBaseVNode("div", _hoisted_22$1, [
                     createVNode(_component_el_form_item, { label: "名称" }, {
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).name,
-                          "onUpdate:modelValue": _cache[28] || (_cache[28] = ($event) => unref(form).name = $event)
+                          "onUpdate:modelValue": _cache[31] || (_cache[31] = ($event) => unref(form).name = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48137,7 +52344,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).nickname,
-                          "onUpdate:modelValue": _cache[29] || (_cache[29] = ($event) => unref(form).nickname = $event)
+                          "onUpdate:modelValue": _cache[32] || (_cache[32] = ($event) => unref(form).nickname = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48146,7 +52353,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).gender,
-                          "onUpdate:modelValue": _cache[30] || (_cache[30] = ($event) => unref(form).gender = $event)
+                          "onUpdate:modelValue": _cache[33] || (_cache[33] = ($event) => unref(form).gender = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48155,7 +52362,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).birth_date,
-                          "onUpdate:modelValue": _cache[31] || (_cache[31] = ($event) => unref(form).birth_date = $event)
+                          "onUpdate:modelValue": _cache[34] || (_cache[34] = ($event) => unref(form).birth_date = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48164,7 +52371,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input_number, {
                           modelValue: unref(form).age,
-                          "onUpdate:modelValue": _cache[32] || (_cache[32] = ($event) => unref(form).age = $event),
+                          "onUpdate:modelValue": _cache[35] || (_cache[35] = ($event) => unref(form).age = $event),
                           min: 0
                         }, null, 8, ["modelValue"])
                       ]),
@@ -48174,7 +52381,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).marital_status,
-                          "onUpdate:modelValue": _cache[33] || (_cache[33] = ($event) => unref(form).marital_status = $event)
+                          "onUpdate:modelValue": _cache[36] || (_cache[36] = ($event) => unref(form).marital_status = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48183,7 +52390,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).height,
-                          "onUpdate:modelValue": _cache[34] || (_cache[34] = ($event) => unref(form).height = $event)
+                          "onUpdate:modelValue": _cache[37] || (_cache[37] = ($event) => unref(form).height = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48192,7 +52399,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).weight,
-                          "onUpdate:modelValue": _cache[35] || (_cache[35] = ($event) => unref(form).weight = $event)
+                          "onUpdate:modelValue": _cache[38] || (_cache[38] = ($event) => unref(form).weight = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48201,7 +52408,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).residence,
-                          "onUpdate:modelValue": _cache[36] || (_cache[36] = ($event) => unref(form).residence = $event)
+                          "onUpdate:modelValue": _cache[39] || (_cache[39] = ($event) => unref(form).residence = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48210,7 +52417,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).native_place,
-                          "onUpdate:modelValue": _cache[37] || (_cache[37] = ($event) => unref(form).native_place = $event)
+                          "onUpdate:modelValue": _cache[40] || (_cache[40] = ($event) => unref(form).native_place = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48219,7 +52426,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).occupation,
-                          "onUpdate:modelValue": _cache[38] || (_cache[38] = ($event) => unref(form).occupation = $event)
+                          "onUpdate:modelValue": _cache[41] || (_cache[41] = ($event) => unref(form).occupation = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48228,7 +52435,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).hobby,
-                          "onUpdate:modelValue": _cache[39] || (_cache[39] = ($event) => unref(form).hobby = $event)
+                          "onUpdate:modelValue": _cache[42] || (_cache[42] = ($event) => unref(form).hobby = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48237,7 +52444,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).health_status,
-                          "onUpdate:modelValue": _cache[40] || (_cache[40] = ($event) => unref(form).health_status = $event)
+                          "onUpdate:modelValue": _cache[43] || (_cache[43] = ($event) => unref(form).health_status = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48246,7 +52453,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).pathology,
-                          "onUpdate:modelValue": _cache[41] || (_cache[41] = ($event) => unref(form).pathology = $event)
+                          "onUpdate:modelValue": _cache[44] || (_cache[44] = ($event) => unref(form).pathology = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48255,7 +52462,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).personality,
-                          "onUpdate:modelValue": _cache[42] || (_cache[42] = ($event) => unref(form).personality = $event)
+                          "onUpdate:modelValue": _cache[45] || (_cache[45] = ($event) => unref(form).personality = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48264,7 +52471,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).values,
-                          "onUpdate:modelValue": _cache[43] || (_cache[43] = ($event) => unref(form).values = $event)
+                          "onUpdate:modelValue": _cache[46] || (_cache[46] = ($event) => unref(form).values = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48273,7 +52480,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).expertise,
-                          "onUpdate:modelValue": _cache[44] || (_cache[44] = ($event) => unref(form).expertise = $event)
+                          "onUpdate:modelValue": _cache[47] || (_cache[47] = ($event) => unref(form).expertise = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48282,7 +52489,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).life_stage,
-                          "onUpdate:modelValue": _cache[45] || (_cache[45] = ($event) => unref(form).life_stage = $event)
+                          "onUpdate:modelValue": _cache[48] || (_cache[48] = ($event) => unref(form).life_stage = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48291,7 +52498,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).taboo,
-                          "onUpdate:modelValue": _cache[46] || (_cache[46] = ($event) => unref(form).taboo = $event)
+                          "onUpdate:modelValue": _cache[49] || (_cache[49] = ($event) => unref(form).taboo = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48300,7 +52507,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).income_level,
-                          "onUpdate:modelValue": _cache[47] || (_cache[47] = ($event) => unref(form).income_level = $event)
+                          "onUpdate:modelValue": _cache[50] || (_cache[50] = ($event) => unref(form).income_level = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48309,7 +52516,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).social_circle,
-                          "onUpdate:modelValue": _cache[48] || (_cache[48] = ($event) => unref(form).social_circle = $event)
+                          "onUpdate:modelValue": _cache[51] || (_cache[51] = ($event) => unref(form).social_circle = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48318,7 +52525,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).speech_traits,
-                          "onUpdate:modelValue": _cache[49] || (_cache[49] = ($event) => unref(form).speech_traits = $event)
+                          "onUpdate:modelValue": _cache[52] || (_cache[52] = ($event) => unref(form).speech_traits = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48327,7 +52534,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(_component_el_input, {
                           modelValue: unref(form).daily_routine,
-                          "onUpdate:modelValue": _cache[50] || (_cache[50] = ($event) => unref(form).daily_routine = $event)
+                          "onUpdate:modelValue": _cache[53] || (_cache[53] = ($event) => unref(form).daily_routine = $event)
                         }, null, 8, ["modelValue"])
                       ]),
                       _: 1
@@ -48337,7 +52544,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     default: withCtx(() => [
                       createVNode(_component_el_input, {
                         modelValue: unref(form).family,
-                        "onUpdate:modelValue": _cache[51] || (_cache[51] = ($event) => unref(form).family = $event),
+                        "onUpdate:modelValue": _cache[54] || (_cache[54] = ($event) => unref(form).family = $event),
                         type: "textarea",
                         rows: 4
                       }, null, 8, ["modelValue"])
@@ -48348,7 +52555,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     default: withCtx(() => [
                       createVNode(_component_el_input, {
                         modelValue: unref(form).work_experience,
-                        "onUpdate:modelValue": _cache[52] || (_cache[52] = ($event) => unref(form).work_experience = $event),
+                        "onUpdate:modelValue": _cache[55] || (_cache[55] = ($event) => unref(form).work_experience = $event),
                         type: "textarea",
                         rows: 4
                       }, null, 8, ["modelValue"])
@@ -48359,7 +52566,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     default: withCtx(() => [
                       createVNode(_component_el_input, {
                         modelValue: unref(form).education_experience,
-                        "onUpdate:modelValue": _cache[53] || (_cache[53] = ($event) => unref(form).education_experience = $event),
+                        "onUpdate:modelValue": _cache[56] || (_cache[56] = ($event) => unref(form).education_experience = $event),
                         type: "textarea",
                         rows: 4
                       }, null, 8, ["modelValue"])
@@ -48370,7 +52577,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     default: withCtx(() => [
                       createVNode(_component_el_input, {
                         modelValue: unref(form).languages,
-                        "onUpdate:modelValue": _cache[54] || (_cache[54] = ($event) => unref(form).languages = $event),
+                        "onUpdate:modelValue": _cache[57] || (_cache[57] = ($event) => unref(form).languages = $event),
                         type: "textarea",
                         rows: 4
                       }, null, 8, ["modelValue"])
@@ -48381,7 +52588,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
                     default: withCtx(() => [
                       createVNode(_component_el_input, {
                         modelValue: unref(form).writing_example,
-                        "onUpdate:modelValue": _cache[55] || (_cache[55] = ($event) => unref(form).writing_example = $event),
+                        "onUpdate:modelValue": _cache[58] || (_cache[58] = ($event) => unref(form).writing_example = $event),
                         type: "textarea",
                         rows: 4
                       }, null, 8, ["modelValue"])
@@ -48394,12 +52601,367 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
             })
           ]),
           _: 1
-        }, 8, ["modelValue", "title"])
+        }, 8, ["modelValue", "title"]),
+        createVNode(_component_el_dialog, {
+          modelValue: unref(keywordImportVisible),
+          "onUpdate:modelValue": _cache[64] || (_cache[64] = ($event) => /* @__PURE__ */ isRef(keywordImportVisible) ? keywordImportVisible.value = $event : null),
+          title: "导入关键词",
+          width: "560px",
+          "append-to-body": ""
+        }, {
+          footer: withCtx(() => [
+            createVNode(_component_el_button, {
+              size: "small",
+              onClick: _cache[63] || (_cache[63] = ($event) => keywordImportVisible.value = false)
+            }, {
+              default: withCtx(() => [..._cache[108] || (_cache[108] = [
+                createTextVNode("取消", -1)
+              ])]),
+              _: 1
+            }),
+            createVNode(_component_el_button, {
+              size: "small",
+              type: "primary",
+              loading: unref(keywordImporting),
+              onClick: importKeywords
+            }, {
+              default: withCtx(() => [..._cache[109] || (_cache[109] = [
+                createTextVNode("导入", -1)
+              ])]),
+              _: 1
+            }, 8, ["loading"])
+          ]),
+          default: withCtx(() => [
+            createVNode(_component_el_form, { "label-width": "90px" }, {
+              default: withCtx(() => [
+                createVNode(_component_el_form_item, {
+                  label: "导入类目",
+                  required: ""
+                }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_select, {
+                      modelValue: unref(keywordImportTypeId),
+                      "onUpdate:modelValue": _cache[61] || (_cache[61] = ($event) => /* @__PURE__ */ isRef(keywordImportTypeId) ? keywordImportTypeId.value = $event : null),
+                      placeholder: "选择导入到哪个类目",
+                      style: { "width": "100%" }
+                    }, {
+                      default: withCtx(() => [
+                        (openBlock(true), createElementBlock(Fragment, null, renderList(unref(articleTypes), (type4) => {
+                          return openBlock(), createBlock(_component_el_option, {
+                            key: type4.id,
+                            label: type4.name,
+                            value: type4.id
+                          }, null, 8, ["label", "value"]);
+                        }), 128))
+                      ]),
+                      _: 1
+                    }, 8, ["modelValue"])
+                  ]),
+                  _: 1
+                }),
+                createVNode(_component_el_form_item, { label: "关键词文本" }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_input, {
+                      modelValue: unref(keywordImportText),
+                      "onUpdate:modelValue": _cache[62] || (_cache[62] = ($event) => /* @__PURE__ */ isRef(keywordImportText) ? keywordImportText.value = $event : null),
+                      type: "textarea",
+                      rows: 10,
+                      placeholder: "每行一条：关键词[,流量指数[,移动日检索[,竞争度]]]"
+                    }, null, 8, ["modelValue"])
+                  ]),
+                  _: 1
+                })
+              ]),
+              _: 1
+            })
+          ]),
+          _: 1
+        }, 8, ["modelValue"]),
+        createVNode(_component_el_dialog, {
+          modelValue: unref(thingVisible),
+          "onUpdate:modelValue": _cache[66] || (_cache[66] = ($event) => /* @__PURE__ */ isRef(thingVisible) ? thingVisible.value = $event : null),
+          title: `人物经历 - ${unref(thingPerson)?.name || ""}`,
+          fullscreen: "",
+          "append-to-body": "",
+          onOpen: _cache[67] || (_cache[67] = ($event) => {
+            loadThings();
+            loadImportRecords();
+          })
+        }, {
+          default: withCtx(() => [
+            createVNode(_component_el_table, {
+              data: unref(importRecords),
+              loading: unref(importLoading),
+              border: "",
+              stripe: "",
+              size: "small",
+              "max-height": "300",
+              onSelectionChange: _cache[65] || (_cache[65] = ($event) => importSelectedRecords.value = $event)
+            }, {
+              default: withCtx(() => [
+                createVNode(_component_el_table_column, {
+                  type: "selection",
+                  width: "42",
+                  align: "center"
+                }),
+                createVNode(_component_el_table_column, {
+                  prop: "time",
+                  label: "时间",
+                  width: "120",
+                  "show-overflow-tooltip": ""
+                }),
+                createVNode(_component_el_table_column, {
+                  prop: "thing",
+                  label: "经历",
+                  "min-width": "380"
+                }),
+                createVNode(_component_el_table_column, {
+                  prop: "insight",
+                  label: "感悟",
+                  "min-width": "280"
+                })
+              ]),
+              _: 1
+            }, 8, ["data", "loading"]),
+            createBaseVNode("div", _hoisted_23$1, [
+              createBaseVNode("span", null, "真实数据区（" + toDisplayString(unref(things).length) + " 条）", 1),
+              createBaseVNode("span", null, [
+                createVNode(_component_el_button, {
+                  size: "small",
+                  type: "primary",
+                  loading: unref(importingThings),
+                  disabled: !unref(importSelectedRecords).length,
+                  onClick: confirmImportThings
+                }, {
+                  default: withCtx(() => [
+                    createTextVNode("确认导入（" + toDisplayString(unref(importSelectedRecords).length) + "）", 1)
+                  ]),
+                  _: 1
+                }, 8, ["loading", "disabled"]),
+                createVNode(_component_el_button, {
+                  size: "small",
+                  type: "danger",
+                  disabled: !unref(importSelectedRecords).length,
+                  onClick: deleteImportFiles
+                }, {
+                  default: withCtx(() => [..._cache[110] || (_cache[110] = [
+                    createTextVNode("删除", -1)
+                  ])]),
+                  _: 1
+                }, 8, ["disabled"])
+              ])
+            ]),
+            createVNode(_component_el_table, {
+              data: unref(things),
+              loading: unref(thingLoading),
+              border: "",
+              stripe: "",
+              size: "small",
+              "max-height": "500"
+            }, {
+              default: withCtx(() => [
+                createVNode(_component_el_table_column, {
+                  prop: "time",
+                  label: "时间",
+                  width: "140",
+                  "show-overflow-tooltip": ""
+                }),
+                createVNode(_component_el_table_column, {
+                  prop: "thing",
+                  label: "经历",
+                  "min-width": "420"
+                }),
+                createVNode(_component_el_table_column, {
+                  prop: "insight",
+                  label: "感悟",
+                  "min-width": "300"
+                }),
+                createVNode(_component_el_table_column, {
+                  label: "操作",
+                  width: "80",
+                  align: "center"
+                }, {
+                  default: withCtx(({ row }) => [
+                    createVNode(_component_el_button, {
+                      size: "small",
+                      type: "danger",
+                      link: "",
+                      onClick: ($event) => removeThing(row)
+                    }, {
+                      default: withCtx(() => [..._cache[111] || (_cache[111] = [
+                        createTextVNode("删除", -1)
+                      ])]),
+                      _: 1
+                    }, 8, ["onClick"])
+                  ]),
+                  _: 1
+                })
+              ]),
+              _: 1
+            }, 8, ["data", "loading"])
+          ]),
+          _: 1
+        }, 8, ["modelValue", "title"]),
+        createVNode(_component_el_dialog, {
+          modelValue: unref(writeVisible),
+          "onUpdate:modelValue": _cache[71] || (_cache[71] = ($event) => /* @__PURE__ */ isRef(writeVisible) ? writeVisible.value = $event : null),
+          title: "仿写文章",
+          width: "1200px",
+          top: "5vh",
+          "append-to-body": "",
+          onOpen: onWriteDialogOpen
+        }, {
+          footer: withCtx(() => [
+            createBaseVNode("span", _hoisted_31$1, "已选 " + toDisplayString(unref(writeSelectedRefers).length) + " 篇仿文", 1),
+            createVNode(_component_el_button, {
+              size: "small",
+              onClick: _cache[70] || (_cache[70] = ($event) => writeVisible.value = false)
+            }, {
+              default: withCtx(() => [
+                createTextVNode(toDisplayString(unref(writeStreamItems).length ? "关闭" : "取消"), 1)
+              ]),
+              _: 1
+            }),
+            createVNode(_component_el_button, {
+              size: "small",
+              type: "primary",
+              disabled: !unref(writePersonId) || !unref(writeSelectedRefers).length || unref(writeSubmitting),
+              loading: unref(writeSubmitting),
+              onClick: submitWriteArticles
+            }, {
+              default: withCtx(() => [
+                createTextVNode(toDisplayString(unref(writeStreamItems).length ? "继续生成" : "确认生成"), 1)
+              ]),
+              _: 1
+            }, 8, ["disabled", "loading"])
+          ]),
+          default: withCtx(() => [
+            createVNode(_component_el_form, {
+              size: "small",
+              "label-width": "70px"
+            }, {
+              default: withCtx(() => [
+                createVNode(_component_el_form_item, {
+                  label: "人设",
+                  required: ""
+                }, {
+                  default: withCtx(() => [
+                    createVNode(_component_el_select, {
+                      modelValue: unref(writePersonId),
+                      "onUpdate:modelValue": _cache[68] || (_cache[68] = ($event) => /* @__PURE__ */ isRef(writePersonId) ? writePersonId.value = $event : null),
+                      placeholder: "请选择人设",
+                      style: { "width": "100%" }
+                    }, {
+                      default: withCtx(() => [
+                        (openBlock(true), createElementBlock(Fragment, null, renderList(unref(writePersons), (person) => {
+                          return openBlock(), createBlock(_component_el_option, {
+                            key: person.id,
+                            label: person.name + (person.type_name ? `（${person.type_name}）` : ""),
+                            value: person.id
+                          }, null, 8, ["label", "value"]);
+                        }), 128))
+                      ]),
+                      _: 1
+                    }, 8, ["modelValue"])
+                  ]),
+                  _: 1
+                })
+              ]),
+              _: 1
+            }),
+            createVNode(_component_el_table, {
+              data: unref(writeRefers),
+              loading: unref(writeLoading),
+              border: "",
+              stripe: "",
+              size: "small",
+              "max-height": "340",
+              onSelectionChange: _cache[69] || (_cache[69] = ($event) => writeSelectedRefers.value = $event)
+            }, {
+              default: withCtx(() => [
+                createVNode(_component_el_table_column, {
+                  type: "selection",
+                  width: "42",
+                  align: "center"
+                }),
+                createVNode(_component_el_table_column, {
+                  prop: "id",
+                  label: "ID",
+                  width: "70",
+                  align: "center"
+                }),
+                createVNode(_component_el_table_column, {
+                  prop: "title",
+                  label: "标题",
+                  "min-width": "200",
+                  "show-overflow-tooltip": ""
+                }),
+                createVNode(_component_el_table_column, {
+                  prop: "outline",
+                  label: "提纲",
+                  "min-width": "320",
+                  "show-overflow-tooltip": ""
+                })
+              ]),
+              _: 1
+            }, 8, ["data", "loading"]),
+            unref(writeStreamItems).length ? (openBlock(), createElementBlock("div", _hoisted_24$1, [
+              (openBlock(true), createElementBlock(Fragment, null, renderList(unref(writeStreamItems), (item) => {
+                return openBlock(), createElementBlock("div", {
+                  key: item.referId,
+                  class: normalizeClass(["article-write-stream__item", `is-${item.status}`])
+                }, [
+                  createBaseVNode("div", _hoisted_25$1, [
+                    createBaseVNode("span", _hoisted_26$1, "仿文 " + toDisplayString(item.referId), 1),
+                    createBaseVNode("span", _hoisted_27$1, toDisplayString(item.status === "saved" ? item.articleTitle : item.status === "error" ? `生成失败：${item.error}` : "生成中…"), 1),
+                    createBaseVNode("span", _hoisted_28$1, toDisplayString(item.statusLabel), 1)
+                  ]),
+                  createBaseVNode("pre", _hoisted_29$1, [
+                    createTextVNode(toDisplayString(item.text), 1),
+                    item.status === "streaming" ? (openBlock(), createElementBlock("span", _hoisted_30$1, "▌")) : createCommentVNode("", true)
+                  ])
+                ], 2);
+              }), 128))
+            ])) : createCommentVNode("", true)
+          ]),
+          _: 1
+        }, 8, ["modelValue"]),
+        createVNode(_component_el_dialog, {
+          modelValue: unref(previewVisible),
+          "onUpdate:modelValue": _cache[72] || (_cache[72] = ($event) => /* @__PURE__ */ isRef(previewVisible) ? previewVisible.value = $event : null),
+          title: "文章预览",
+          fullscreen: "",
+          "append-to-body": ""
+        }, {
+          default: withCtx(() => [
+            withDirectives((openBlock(), createElementBlock("div", _hoisted_32$1, [
+              (openBlock(true), createElementBlock(Fragment, null, renderList(unref(previewItems), (item) => {
+                return openBlock(), createElementBlock("div", {
+                  key: item.id,
+                  class: "article-preview-block"
+                }, [
+                  createBaseVNode("div", _hoisted_33$1, [
+                    createBaseVNode("span", _hoisted_34$1, "ID " + toDisplayString(item.id), 1),
+                    createBaseVNode("span", _hoisted_35$1, toDisplayString(item.title), 1)
+                  ]),
+                  item.rendered_html ? (openBlock(), createBlock(ArticleRichText, {
+                    key: 0,
+                    html: item.rendered_html
+                  }, null, 8, ["html"])) : (openBlock(), createElementBlock("pre", _hoisted_36$1, toDisplayString(item.markdown), 1))
+                ]);
+              }), 128)),
+              !unref(previewLoading) && !unref(previewItems).length ? (openBlock(), createElementBlock("div", _hoisted_37$1, "没有可预览的文章")) : createCommentVNode("", true)
+            ])), [
+              [_directive_loading, unref(previewLoading)]
+            ])
+          ]),
+          _: 1
+        }, 8, ["modelValue"])
       ]);
     };
   }
 });
-const index$8 = /* @__PURE__ */ _export_sfc(_sfc_main$f, [["__scopeId", "data-v-c8d5f2c2"]]);
+const index$8 = /* @__PURE__ */ _export_sfc(_sfc_main$f, [["__scopeId", "data-v-edfc31d2"]]);
 const index$9 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: index$8
@@ -48938,11 +53500,108 @@ const index$7 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.definePrope
   __proto__: null,
   default: index$6
 }, Symbol.toStringTag, { value: "Module" }));
-const _hoisted_1$d = { class: "workspace-layout" };
-const _hoisted_2$d = { class: "workspace-top" };
-const _hoisted_3$c = { class: "workspace-top-back" };
-const _hoisted_4$c = { class: "workspace-top-main" };
-const _hoisted_5$a = { class: "app-toolbar" };
+const _hoisted_1$d = { class: "video-draft-preview__stage" };
+const _hoisted_2$d = {
+  key: 0,
+  class: "video-draft-preview__mode-badge"
+};
+const _hoisted_3$c = ["src", "alt"];
+const _hoisted_4$c = {
+  key: 1,
+  class: "video-draft-preview__image-placeholder"
+};
+const _hoisted_5$a = {
+  key: 1,
+  class: "video-draft-preview__canvas video-draft-preview__empty"
+};
+const _sfc_main$d = /* @__PURE__ */ defineComponent({
+  __name: "DraftPreview",
+  props: {
+    preview: {},
+    emptyTitle: {},
+    emptyDescription: {}
+  },
+  setup(__props) {
+    const props = __props;
+    const canvasStyle = computed(() => {
+      const preview = props.preview;
+      if (!preview) return {};
+      const width = Number(preview.width || 1080);
+      const height = Number(preview.height || 1920);
+      const scale = Math.min(170 / (width / 1e3), 250 / (height / 1e3));
+      return {
+        width: `${width / 1e3 * scale}px`,
+        height: `${height / 1e3 * scale}px`
+      };
+    });
+    const imageLayerStyle = (layer) => ({
+      position: "absolute",
+      left: `${Number(layer.x || 0) / 10}%`,
+      top: `${Number(layer.y || 0) / 10}%`,
+      width: `${Number(layer.width || 100) / 10}%`,
+      opacity: layer.opacity == null ? 1 : layer.opacity
+    });
+    const imageStyle = (layer) => ({
+      width: "100%",
+      height: "100%",
+      objectFit: layer.fit || "contain"
+    });
+    const textLayerStyle = (layer) => ({
+      position: "absolute",
+      left: `${Number(layer.x || 0) / 10}%`,
+      top: `${Number(layer.y || 0) / 10}%`,
+      width: `${Number(layer.width || 100) / 10}%`,
+      color: layer.color || "#fff",
+      fontSize: `${Math.max(6, Number(layer.size || 24) / 14)}px`,
+      fontWeight: layer.bold ? 700 : 400,
+      textAlign: layer.align || "center",
+      fontFamily: layer.font || "inherit",
+      whiteSpace: layer.auto_wrapping ? "normal" : "nowrap",
+      WebkitTextStroke: layer.border_width ? `${layer.border_width}px ${layer.border_color || "#000"}` : "none"
+    });
+    return (_ctx, _cache) => {
+      return openBlock(), createElementBlock("div", _hoisted_1$d, [
+        __props.preview ? (openBlock(), createElementBlock("div", {
+          key: 0,
+          class: "video-draft-preview__canvas",
+          style: normalizeStyle(unref(canvasStyle))
+        }, [
+          __props.emptyTitle ? (openBlock(), createElementBlock("span", _hoisted_2$d, toDisplayString(__props.emptyTitle), 1)) : createCommentVNode("", true),
+          (openBlock(true), createElementBlock(Fragment, null, renderList(__props.preview.layers || [], (layer, index2) => {
+            return openBlock(), createElementBlock(Fragment, null, [
+              layer.type === "image" && layer.source_type !== "video_frame" ? (openBlock(), createElementBlock("div", {
+                key: `image-${index2}`,
+                class: "video-draft-preview__image-layer",
+                style: normalizeStyle(imageLayerStyle(layer))
+              }, [
+                layer.source_url ? (openBlock(), createElementBlock("img", {
+                  key: 0,
+                  src: layer.source_url,
+                  alt: layer.name,
+                  style: normalizeStyle(imageStyle(layer))
+                }, null, 12, _hoisted_3$c)) : (openBlock(), createElementBlock("span", _hoisted_4$c, toDisplayString(layer.name), 1))
+              ], 4)) : layer.type === "text" ? (openBlock(), createElementBlock("div", {
+                key: `text-${index2}`,
+                class: "video-draft-preview__text-layer",
+                style: normalizeStyle(textLayerStyle(layer))
+              }, toDisplayString(layer.text), 5)) : createCommentVNode("", true)
+            ], 64);
+          }), 256))
+        ], 4)) : (openBlock(), createElementBlock("div", _hoisted_5$a, [
+          _cache[0] || (_cache[0] = createBaseVNode("span", { class: "video-draft-preview__empty-icon" }, "▣", -1)),
+          createBaseVNode("span", null, toDisplayString(__props.emptyTitle || "暂无模板预览"), 1),
+          createBaseVNode("small", null, toDisplayString(__props.emptyDescription || "选择具体模板后可预览图层"), 1)
+        ]))
+      ]);
+    };
+  }
+});
+const DraftPreview = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["__scopeId", "data-v-ad1ed88c"]]);
+const _hoisted_1$c = { class: "workspace-layout" };
+const _hoisted_2$c = { class: "workspace-top" };
+const _hoisted_3$b = { class: "workspace-top-back" };
+const _hoisted_4$b = { class: "workspace-top-main" };
+const _hoisted_5$9 = { class: "app-toolbar" };
 const _hoisted_6$7 = { class: "left" };
 const _hoisted_7$7 = { class: "right" };
 const _hoisted_8$7 = { class: "workspace-body" };
@@ -48956,7 +53615,7 @@ const _hoisted_15$3 = { class: "panel-pad" };
 const _hoisted_16$3 = { class: "segment-head" };
 const _hoisted_17$2 = { class: "segment-head" };
 const _hoisted_18$1 = { class: "segment-head" };
-const _sfc_main$d = /* @__PURE__ */ defineComponent({
+const _sfc_main$c = /* @__PURE__ */ defineComponent({
   __name: "index",
   setup(__props) {
     const api = useViyaApi();
@@ -48970,6 +53629,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
     const idMin = /* @__PURE__ */ ref();
     const idMax = /* @__PURE__ */ ref();
     const dialogVisible = /* @__PURE__ */ ref(false);
+    const keepAdding = /* @__PURE__ */ ref(false);
     const batchVisible = /* @__PURE__ */ ref(false);
     const batchForms = /* @__PURE__ */ ref([]);
     const batchSaving = /* @__PURE__ */ ref(false);
@@ -48977,7 +53637,18 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
     const form = /* @__PURE__ */ reactive({ title: "", subtitle1: "", subtitle2: "", segments: [] });
     const rule = /* @__PURE__ */ reactive({ template: "sequence", material_type: "video" });
     const sequenceTemplate = /* @__PURE__ */ ref("");
-    const templateOptions = /* @__PURE__ */ ref(["sequence"]);
+    const templateOptionsRaw = /* @__PURE__ */ ref([]);
+    const templateOptions = computed(() => templateOptionsRaw.value.map((item) => typeof item === "string" ? item : item.value || item.name || item.template).filter((value) => value && value !== "random" && value !== "sequence"));
+    const selectedTemplatePreview = computed(() => {
+      if (rule.template === "random" || rule.template === "sequence") return null;
+      const option = templateOptionsRaw.value.find((item) => {
+        const value = typeof item === "string" ? item : item.value || item.name || item.template;
+        return value === rule.template;
+      });
+      return option && typeof option === "object" ? option.cover_preview || null : null;
+    });
+    const previewEmptyTitle = computed(() => rule.template === "random" ? "随机模板" : "顺序模板");
+    const previewEmptyDescription = computed(() => rule.template === "random" ? "每次生成会从模板列表随机选择" : "按顺序使用模板序列中的模板");
     const normalizeSegments = (value) => {
       let parsed = value;
       if (typeof value === "string") {
@@ -49025,7 +53696,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
         Object.assign(rule, configRes.data?.video_ai_rule || {});
         const templates = dictRes.data?.draftTemplates;
         if (Array.isArray(templates)) {
-          templateOptions.value = templates.map((item) => typeof item === "string" ? item : item.name || item.template);
+          templateOptionsRaw.value = templates;
         }
         sequenceTemplate.value = seqRes.data?.template || seqRes.data || "";
       } catch {
@@ -49036,13 +53707,18 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
       category.value = value;
       if (value === "音乐素材") await loadMusic();
     };
+    const resetForm = () => {
+      Object.assign(form, { title: "", subtitle1: "", subtitle2: "", segments: [{ text: "", image_prompt: "", video_prompt: "" }] });
+    };
     const openAdd = () => {
       editingId.value = void 0;
-      Object.assign(form, { title: "", subtitle1: "", subtitle2: "", segments: [{ text: "", image_prompt: "", video_prompt: "" }] });
+      keepAdding.value = false;
+      resetForm();
       dialogVisible.value = true;
     };
     const openEdit = (row) => {
       editingId.value = row.id;
+      keepAdding.value = false;
       Object.assign(form, {
         title: row.title,
         subtitle1: row.subtitle1,
@@ -49059,10 +53735,15 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
         content: JSON.stringify(form.segments)
       };
       try {
-        if (editingId.value === void 0) await api.createVideoAiScript(payload);
+        const isNew = editingId.value === void 0;
+        if (isNew) await api.createVideoAiScript(payload);
         else await api.updateVideoAiScript(editingId.value, payload);
-        dialogVisible.value = false;
         await loadScripts();
+        if (isNew && keepAdding.value) {
+          resetForm();
+        } else {
+          dialogVisible.value = false;
+        }
       } catch (error) {
         ElMessage.error(error?.message || "保存失败");
       }
@@ -49164,6 +53845,13 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
         ElMessage.error(error?.message || "生成失败");
       }
     };
+    const openTemplateDir = async () => {
+      try {
+        await api.openDraftTemplateDir();
+      } catch (error) {
+        ElMessage.error(error?.message || "打开模板目录失败");
+      }
+    };
     const saveRule = async () => {
       try {
         await api.editConfig({
@@ -49202,7 +53890,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       const _component_BackToHomeButton = __nuxt_component_0;
       const _component_el_button = ElButton;
-      const _component_el_button_group = ElButtonGroup;
+      const _component_el_button_group = ElButtonGroup$1;
       const _component_el_input_number = ElInputNumber;
       const _component_el_table_column = ElTableColumn;
       const _component_el_tag = ElTag;
@@ -49215,14 +53903,15 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
       const _component_el_input = ElInput;
       const _component_el_form = ElForm;
       const _component_el_alert = ElAlert;
+      const _component_el_checkbox = ElCheckbox;
       const _component_el_dialog = ElDialog;
-      return openBlock(), createElementBlock("div", _hoisted_1$d, [
-        createBaseVNode("div", _hoisted_2$d, [
-          createBaseVNode("div", _hoisted_3$c, [
+      return openBlock(), createElementBlock("div", _hoisted_1$c, [
+        createBaseVNode("div", _hoisted_2$c, [
+          createBaseVNode("div", _hoisted_3$b, [
             createVNode(_component_BackToHomeButton, { onClick: goHome })
           ]),
-          createBaseVNode("div", _hoisted_4$c, [
-            createBaseVNode("div", _hoisted_5$a, [
+          createBaseVNode("div", _hoisted_4$b, [
+            createBaseVNode("div", _hoisted_5$9, [
               createBaseVNode("div", _hoisted_6$7, [
                 createVNode(_component_el_button_group, null, {
                   default: withCtx(() => [
@@ -49231,7 +53920,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       type: unref(category) === "AI 文案" ? "primary" : "default",
                       onClick: _cache[0] || (_cache[0] = ($event) => switchCategory("AI 文案"))
                     }, {
-                      default: withCtx(() => [..._cache[20] || (_cache[20] = [
+                      default: withCtx(() => [..._cache[21] || (_cache[21] = [
                         createTextVNode("AI 文案", -1)
                       ])]),
                       _: 1
@@ -49241,7 +53930,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       type: unref(category) === "音乐素材" ? "primary" : "default",
                       onClick: _cache[1] || (_cache[1] = ($event) => switchCategory("音乐素材"))
                     }, {
-                      default: withCtx(() => [..._cache[21] || (_cache[21] = [
+                      default: withCtx(() => [..._cache[22] || (_cache[22] = [
                         createTextVNode("音乐素材", -1)
                       ])]),
                       _: 1
@@ -49249,7 +53938,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 }),
-                _cache[22] || (_cache[22] = createBaseVNode("span", { class: "toolbar-index-file" }, "videoAI/video-ai-index.html", -1))
+                _cache[23] || (_cache[23] = createBaseVNode("span", { class: "toolbar-index-file" }, "videoAI/video-ai-index.html", -1))
               ]),
               createBaseVNode("div", _hoisted_7$7, [
                 createVNode(_component_el_button, {
@@ -49258,7 +53947,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                   disabled: unref(actionStore).running,
                   onClick: startDraft
                 }, {
-                  default: withCtx(() => [..._cache[23] || (_cache[23] = [
+                  default: withCtx(() => [..._cache[24] || (_cache[24] = [
                     createTextVNode("生成剪映草稿", -1)
                   ])]),
                   _: 1
@@ -49269,7 +53958,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                   disabled: !unref(actionStore).running,
                   onClick: _cache[2] || (_cache[2] = ($event) => unref(actionStore).stop())
                 }, {
-                  default: withCtx(() => [..._cache[24] || (_cache[24] = [
+                  default: withCtx(() => [..._cache[25] || (_cache[25] = [
                     createTextVNode("停止任务", -1)
                   ])]),
                   _: 1
@@ -49288,7 +53977,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: importScripts
                     }, {
-                      default: withCtx(() => [..._cache[25] || (_cache[25] = [
+                      default: withCtx(() => [..._cache[26] || (_cache[26] = [
                         createTextVNode("导入", -1)
                       ])]),
                       _: 1
@@ -49297,7 +53986,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: openAdd
                     }, {
-                      default: withCtx(() => [..._cache[26] || (_cache[26] = [
+                      default: withCtx(() => [..._cache[27] || (_cache[27] = [
                         createTextVNode("添加", -1)
                       ])]),
                       _: 1
@@ -49322,7 +54011,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: selectByIdRange
                     }, {
-                      default: withCtx(() => [..._cache[27] || (_cache[27] = [
+                      default: withCtx(() => [..._cache[28] || (_cache[28] = [
                         createTextVNode("选中", -1)
                       ])]),
                       _: 1
@@ -49331,7 +54020,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       size: "small",
                       onClick: _cache[5] || (_cache[5] = ($event) => selectedRows.value = [])
                     }, {
-                      default: withCtx(() => [..._cache[28] || (_cache[28] = [
+                      default: withCtx(() => [..._cache[29] || (_cache[29] = [
                         createTextVNode("取消", -1)
                       ])]),
                       _: 1
@@ -49342,7 +54031,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       disabled: !unref(selectedRows).length,
                       onClick: _cache[6] || (_cache[6] = ($event) => generate("image"))
                     }, {
-                      default: withCtx(() => [..._cache[29] || (_cache[29] = [
+                      default: withCtx(() => [..._cache[30] || (_cache[30] = [
                         createTextVNode("生成图片", -1)
                       ])]),
                       _: 1
@@ -49353,7 +54042,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       disabled: !unref(selectedRows).length,
                       onClick: _cache[7] || (_cache[7] = ($event) => generate("video"))
                     }, {
-                      default: withCtx(() => [..._cache[30] || (_cache[30] = [
+                      default: withCtx(() => [..._cache[31] || (_cache[31] = [
                         createTextVNode("生成视频", -1)
                       ])]),
                       _: 1
@@ -49363,7 +54052,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       disabled: !unref(selectedRows).length,
                       onClick: openBatch
                     }, {
-                      default: withCtx(() => [..._cache[31] || (_cache[31] = [
+                      default: withCtx(() => [..._cache[32] || (_cache[32] = [
                         createTextVNode("批量编辑", -1)
                       ])]),
                       _: 1
@@ -49374,7 +54063,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       disabled: !unref(selectedRows).length,
                       onClick: removeSelected
                     }, {
-                      default: withCtx(() => [..._cache[32] || (_cache[32] = [
+                      default: withCtx(() => [..._cache[33] || (_cache[33] = [
                         createTextVNode("删除", -1)
                       ])]),
                       _: 1
@@ -49384,7 +54073,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                     size: "small",
                     onClick: loadMusic
                   }, {
-                    default: withCtx(() => [..._cache[33] || (_cache[33] = [
+                    default: withCtx(() => [..._cache[34] || (_cache[34] = [
                       createTextVNode("刷新", -1)
                     ])]),
                     _: 1
@@ -49519,6 +54208,11 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
             ]),
             createBaseVNode("div", _hoisted_14$3, [
               createBaseVNode("div", _hoisted_15$3, [
+                createVNode(DraftPreview, {
+                  preview: unref(selectedTemplatePreview),
+                  "empty-title": unref(previewEmptyTitle),
+                  "empty-description": unref(previewEmptyDescription)
+                }, null, 8, ["preview", "empty-title", "empty-description"]),
                 createVNode(_component_el_form, { "label-width": "100px" }, {
                   default: withCtx(() => [
                     createVNode(_component_el_form_item, { label: "素材类型" }, {
@@ -49529,13 +54223,13 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                         }, {
                           default: withCtx(() => [
                             createVNode(_component_el_radio_button, { value: "video" }, {
-                              default: withCtx(() => [..._cache[34] || (_cache[34] = [
+                              default: withCtx(() => [..._cache[35] || (_cache[35] = [
                                 createTextVNode("视频", -1)
                               ])]),
                               _: 1
                             }),
                             createVNode(_component_el_radio_button, { value: "image" }, {
-                              default: withCtx(() => [..._cache[35] || (_cache[35] = [
+                              default: withCtx(() => [..._cache[36] || (_cache[36] = [
                                 createTextVNode("图片", -1)
                               ])]),
                               _: 1
@@ -49570,7 +54264,16 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                             }), 128))
                           ]),
                           _: 1
-                        }, 8, ["modelValue"])
+                        }, 8, ["modelValue"]),
+                        createVNode(_component_el_button, {
+                          size: "small",
+                          onClick: openTemplateDir
+                        }, {
+                          default: withCtx(() => [..._cache[37] || (_cache[37] = [
+                            createTextVNode("打开模板目录", -1)
+                          ])]),
+                          _: 1
+                        })
                       ]),
                       _: 1
                     }),
@@ -49593,7 +54296,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                           type: "primary",
                           onClick: saveRule
                         }, {
-                          default: withCtx(() => [..._cache[36] || (_cache[36] = [
+                          default: withCtx(() => [..._cache[38] || (_cache[38] = [
                             createTextVNode("保存规则", -1)
                           ])]),
                           _: 1
@@ -49615,16 +54318,26 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
         ]),
         createVNode(_component_el_dialog, {
           modelValue: unref(dialogVisible),
-          "onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => /* @__PURE__ */ isRef(dialogVisible) ? dialogVisible.value = $event : null),
+          "onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => /* @__PURE__ */ isRef(dialogVisible) ? dialogVisible.value = $event : null),
           title: unref(editingId) === void 0 ? "添加 AI 文案" : "编辑 AI 文案",
           width: "760px"
         }, {
           footer: withCtx(() => [
+            unref(editingId) === void 0 ? (openBlock(), createBlock(_component_el_checkbox, {
+              key: 0,
+              modelValue: unref(keepAdding),
+              "onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => /* @__PURE__ */ isRef(keepAdding) ? keepAdding.value = $event : null)
+            }, {
+              default: withCtx(() => [..._cache[43] || (_cache[43] = [
+                createTextVNode("保存后继续添加", -1)
+              ])]),
+              _: 1
+            }, 8, ["modelValue"])) : createCommentVNode("", true),
             createVNode(_component_el_button, {
               size: "small",
-              onClick: _cache[16] || (_cache[16] = ($event) => dialogVisible.value = false)
+              onClick: _cache[17] || (_cache[17] = ($event) => dialogVisible.value = false)
             }, {
-              default: withCtx(() => [..._cache[41] || (_cache[41] = [
+              default: withCtx(() => [..._cache[44] || (_cache[44] = [
                 createTextVNode("取消", -1)
               ])]),
               _: 1
@@ -49634,7 +54347,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
               type: "primary",
               onClick: saveScript
             }, {
-              default: withCtx(() => [..._cache[42] || (_cache[42] = [
+              default: withCtx(() => [..._cache[45] || (_cache[45] = [
                 createTextVNode("保存", -1)
               ])]),
               _: 1
@@ -49687,7 +54400,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       disabled: index2 === 0,
                       onClick: ($event) => moveBatchSegment(unref(form), index2, -1)
                     }, {
-                      default: withCtx(() => [..._cache[37] || (_cache[37] = [
+                      default: withCtx(() => [..._cache[39] || (_cache[39] = [
                         createTextVNode("上移", -1)
                       ])]),
                       _: 1
@@ -49698,7 +54411,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       disabled: index2 === unref(form).segments.length - 1,
                       onClick: ($event) => moveBatchSegment(unref(form), index2, 1)
                     }, {
-                      default: withCtx(() => [..._cache[38] || (_cache[38] = [
+                      default: withCtx(() => [..._cache[40] || (_cache[40] = [
                         createTextVNode("下移", -1)
                       ])]),
                       _: 1
@@ -49710,7 +54423,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                       disabled: unref(form).segments.length <= 1,
                       onClick: ($event) => unref(form).segments.splice(index2, 1)
                     }, {
-                      default: withCtx(() => [..._cache[39] || (_cache[39] = [
+                      default: withCtx(() => [..._cache[41] || (_cache[41] = [
                         createTextVNode("删除", -1)
                       ])]),
                       _: 1
@@ -49744,7 +54457,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
               size: "small",
               onClick: _cache[15] || (_cache[15] = ($event) => unref(form).segments.push({ text: "", image_prompt: "", video_prompt: "" }))
             }, {
-              default: withCtx(() => [..._cache[40] || (_cache[40] = [
+              default: withCtx(() => [..._cache[42] || (_cache[42] = [
                 createTextVNode("添加一段", -1)
               ])]),
               _: 1
@@ -49754,7 +54467,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
         }, 8, ["modelValue", "title"]),
         createVNode(_component_el_dialog, {
           modelValue: unref(batchVisible),
-          "onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => /* @__PURE__ */ isRef(batchVisible) ? batchVisible.value = $event : null),
+          "onUpdate:modelValue": _cache[20] || (_cache[20] = ($event) => /* @__PURE__ */ isRef(batchVisible) ? batchVisible.value = $event : null),
           title: "批量编辑AI视频文案",
           width: "960px",
           top: "5vh"
@@ -49762,9 +54475,9 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
           footer: withCtx(() => [
             createVNode(_component_el_button, {
               size: "small",
-              onClick: _cache[18] || (_cache[18] = ($event) => batchVisible.value = false)
+              onClick: _cache[19] || (_cache[19] = ($event) => batchVisible.value = false)
             }, {
-              default: withCtx(() => [..._cache[47] || (_cache[47] = [
+              default: withCtx(() => [..._cache[50] || (_cache[50] = [
                 createTextVNode("取消", -1)
               ])]),
               _: 1
@@ -49775,7 +54488,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
               loading: unref(batchSaving),
               onClick: saveBatch
             }, {
-              default: withCtx(() => [..._cache[48] || (_cache[48] = [
+              default: withCtx(() => [..._cache[51] || (_cache[51] = [
                 createTextVNode("保存全部", -1)
               ])]),
               _: 1
@@ -49844,7 +54557,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                           disabled: segIndex === 0,
                           onClick: ($event) => moveBatchSegment(item, segIndex, -1)
                         }, {
-                          default: withCtx(() => [..._cache[43] || (_cache[43] = [
+                          default: withCtx(() => [..._cache[46] || (_cache[46] = [
                             createTextVNode("上移", -1)
                           ])]),
                           _: 1
@@ -49855,7 +54568,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                           disabled: segIndex === item.segments.length - 1,
                           onClick: ($event) => moveBatchSegment(item, segIndex, 1)
                         }, {
-                          default: withCtx(() => [..._cache[44] || (_cache[44] = [
+                          default: withCtx(() => [..._cache[47] || (_cache[47] = [
                             createTextVNode("下移", -1)
                           ])]),
                           _: 1
@@ -49867,7 +54580,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                           disabled: item.segments.length <= 1,
                           onClick: ($event) => removeBatchSegment(item, segIndex)
                         }, {
-                          default: withCtx(() => [..._cache[45] || (_cache[45] = [
+                          default: withCtx(() => [..._cache[48] || (_cache[48] = [
                             createTextVNode("删除", -1)
                           ])]),
                           _: 1
@@ -49904,7 +54617,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
                   size: "small",
                   onClick: ($event) => addBatchSegment(item)
                 }, {
-                  default: withCtx(() => [..._cache[46] || (_cache[46] = [
+                  default: withCtx(() => [..._cache[49] || (_cache[49] = [
                     createTextVNode("添加一段", -1)
                   ])]),
                   _: 1
@@ -49918,22 +54631,22 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$4 = /* @__PURE__ */ _export_sfc(_sfc_main$d, [["__scopeId", "data-v-81b8eea7"]]);
+const index$4 = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["__scopeId", "data-v-1b9478c5"]]);
 const index$5 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: index$4
 }, Symbol.toStringTag, { value: "Module" }));
-const _hoisted_1$c = { class: "qr-page" };
-const _hoisted_2$c = { class: "qr-drop-title" };
-const _hoisted_3$b = {
+const _hoisted_1$b = { class: "qr-page" };
+const _hoisted_2$b = { class: "qr-drop-title" };
+const _hoisted_3$a = {
   key: 1,
   class: "qr-bar"
 };
-const _hoisted_4$b = {
+const _hoisted_4$a = {
   key: 2,
   class: "qr-results"
 };
-const _hoisted_5$9 = ["src"];
+const _hoisted_5$8 = ["src"];
 const _hoisted_6$6 = { class: "qr-card-body" };
 const _hoisted_7$6 = { class: "qr-name" };
 const _hoisted_8$6 = {
@@ -49944,7 +54657,7 @@ const _hoisted_9$6 = {
   key: 0,
   class: "qr-empty"
 };
-const _sfc_main$c = /* @__PURE__ */ defineComponent({
+const _sfc_main$b = /* @__PURE__ */ defineComponent({
   __name: "qr-parser",
   setup(__props) {
     let seq = 0;
@@ -50180,7 +54893,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent({
         subtitle: "图片仅在本地解析，读出其中链接"
       }, {
         default: withCtx(() => [
-          createBaseVNode("div", _hoisted_1$c, [
+          createBaseVNode("div", _hoisted_1$b, [
             createBaseVNode("div", {
               class: normalizeClass(["qr-drop", { "is-over": unref(dragging), "is-busy": unref(parsing) }]),
               onDragenter: withModifiers(onDragEnter, ["prevent"]),
@@ -50189,7 +54902,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent({
               onDrop: withModifiers(onDrop, ["prevent"]),
               onClick: pickFiles
             }, [
-              createBaseVNode("div", _hoisted_2$c, toDisplayString(unref(parsing) ? unref(status) : "拖拽图片到这里，或点击选择"), 1),
+              createBaseVNode("div", _hoisted_2$b, toDisplayString(unref(parsing) ? unref(status) : "拖拽图片到这里，或点击选择"), 1),
               _cache[2] || (_cache[2] = createBaseVNode("div", { class: "qr-drop-sub" }, "支持 PNG、JPEG、WebP、GIF、BMP，可一次放入多张", -1)),
               createBaseVNode("input", {
                 ref_key: "fileInput",
@@ -50210,7 +54923,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent({
               closable: false,
               class: "qr-alert"
             }, null, 8, ["title"])) : createCommentVNode("", true),
-            unref(results).length ? (openBlock(), createElementBlock("div", _hoisted_3$b, [
+            unref(results).length ? (openBlock(), createElementBlock("div", _hoisted_3$a, [
               createBaseVNode("span", null, toDisplayString(unref(parsing) ? unref(status) : `已解析 ${unref(results).length} 张`), 1),
               createVNode(_component_el_button, {
                 size: "small",
@@ -50222,7 +54935,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent({
                 _: 1
               })
             ])) : createCommentVNode("", true),
-            unref(results).length ? (openBlock(), createElementBlock("div", _hoisted_4$b, [
+            unref(results).length ? (openBlock(), createElementBlock("div", _hoisted_4$a, [
               (openBlock(true), createElementBlock(Fragment, null, renderList(unref(results), (item) => {
                 return openBlock(), createElementBlock("div", {
                   key: item.id,
@@ -50233,7 +54946,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent({
                     class: "qr-thumb",
                     src: item.preview,
                     alt: ""
-                  }, null, 8, _hoisted_5$9)) : createCommentVNode("", true),
+                  }, null, 8, _hoisted_5$8)) : createCommentVNode("", true),
                   createBaseVNode("div", _hoisted_6$6, [
                     createBaseVNode("div", _hoisted_7$6, toDisplayString(item.name), 1),
                     item.error ? (openBlock(), createElementBlock("div", _hoisted_8$6, toDisplayString(item.error), 1)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
@@ -50284,7 +54997,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const qrParser = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["__scopeId", "data-v-8af8c60e"]]);
+const qrParser = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["__scopeId", "data-v-8af8c60e"]]);
 const qrParser$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: qrParser
@@ -50411,12 +55124,12 @@ const redBase64$2 = {
     return customDecode(payload);
   }
 };
-const _hoisted_1$b = { class: "tool-card" };
-const _hoisted_2$b = { class: "tool-actions" };
-const _hoisted_3$a = { class: "tool-panes" };
-const _hoisted_4$a = { class: "tool-pane" };
-const _hoisted_5$8 = { class: "tool-pane" };
-const _sfc_main$b = /* @__PURE__ */ defineComponent({
+const _hoisted_1$a = { class: "tool-card" };
+const _hoisted_2$a = { class: "tool-actions" };
+const _hoisted_3$9 = { class: "tool-panes" };
+const _hoisted_4$9 = { class: "tool-pane" };
+const _hoisted_5$7 = { class: "tool-pane" };
+const _sfc_main$a = /* @__PURE__ */ defineComponent({
   __name: "red-base64",
   setup(__props) {
     const input = /* @__PURE__ */ ref("");
@@ -50485,8 +55198,8 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent({
         subtitle: "兼容 RedBase64 加密、解密与 JSON 压缩"
       }, {
         default: withCtx(() => [
-          createBaseVNode("div", _hoisted_1$b, [
-            createBaseVNode("div", _hoisted_2$b, [
+          createBaseVNode("div", _hoisted_1$a, [
+            createBaseVNode("div", _hoisted_2$a, [
               createVNode(_component_el_button, {
                 size: "small",
                 type: "primary",
@@ -50532,8 +55245,8 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent({
               closable: false,
               class: "tool-alert"
             }, null, 8, ["title"])) : createCommentVNode("", true),
-            createBaseVNode("div", _hoisted_3$a, [
-              createBaseVNode("div", _hoisted_4$a, [
+            createBaseVNode("div", _hoisted_3$9, [
+              createBaseVNode("div", _hoisted_4$9, [
                 _cache[5] || (_cache[5] = createBaseVNode("div", { class: "tool-label" }, "输入", -1)),
                 createVNode(_component_el_input, {
                   modelValue: unref(input),
@@ -50543,7 +55256,7 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent({
                   placeholder: "输入原文或 RedBase64 密文"
                 }, null, 8, ["modelValue"])
               ]),
-              createBaseVNode("div", _hoisted_5$8, [
+              createBaseVNode("div", _hoisted_5$7, [
                 _cache[6] || (_cache[6] = createBaseVNode("div", { class: "tool-label" }, "结果（可选择复制）", -1)),
                 createVNode(_component_el_input, {
                   "model-value": unref(output),
@@ -50561,16 +55274,16 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const redBase64 = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["__scopeId", "data-v-7f486bb9"]]);
+const redBase64 = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["__scopeId", "data-v-7f486bb9"]]);
 const redBase64$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: redBase64
 }, Symbol.toStringTag, { value: "Module" }));
-const _hoisted_1$a = { class: "json-parser" };
-const _hoisted_2$a = { class: "json-parser-actions" };
-const _hoisted_3$9 = { class: "json-parser-body" };
-const _hoisted_4$9 = { class: "json-parser-pane" };
-const _sfc_main$a = /* @__PURE__ */ defineComponent({
+const _hoisted_1$9 = { class: "json-parser" };
+const _hoisted_2$9 = { class: "json-parser-actions" };
+const _hoisted_3$8 = { class: "json-parser-body" };
+const _hoisted_4$8 = { class: "json-parser-pane" };
+const _sfc_main$9 = /* @__PURE__ */ defineComponent({
   __name: "json-parser",
   setup(__props) {
     const editorHost = /* @__PURE__ */ ref(null);
@@ -50720,8 +55433,8 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent({
         subtitle: "格式化、压缩与解析转义 JSON"
       }, {
         default: withCtx(() => [
-          createBaseVNode("div", _hoisted_1$a, [
-            createBaseVNode("div", _hoisted_2$a, [
+          createBaseVNode("div", _hoisted_1$9, [
+            createBaseVNode("div", _hoisted_2$9, [
               createVNode(_component_el_button, {
                 size: "small",
                 type: "primary",
@@ -50790,8 +55503,8 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent({
                 _: 1
               }, 8, ["disabled"])
             ]),
-            createBaseVNode("div", _hoisted_3$9, [
-              createBaseVNode("div", _hoisted_4$9, [
+            createBaseVNode("div", _hoisted_3$8, [
+              createBaseVNode("div", _hoisted_4$8, [
                 createBaseVNode("div", {
                   ref_key: "editorHost",
                   ref: editorHost,
@@ -50806,108 +55519,11 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const jsonParser = /* @__PURE__ */ _export_sfc(_sfc_main$a, [["__scopeId", "data-v-39abb226"]]);
+const jsonParser = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["__scopeId", "data-v-39abb226"]]);
 const jsonParser$1 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: jsonParser
 }, Symbol.toStringTag, { value: "Module" }));
-const _hoisted_1$9 = { class: "video-draft-preview__stage" };
-const _hoisted_2$9 = {
-  key: 0,
-  class: "video-draft-preview__mode-badge"
-};
-const _hoisted_3$8 = ["src", "alt"];
-const _hoisted_4$8 = {
-  key: 1,
-  class: "video-draft-preview__image-placeholder"
-};
-const _hoisted_5$7 = {
-  key: 1,
-  class: "video-draft-preview__canvas video-draft-preview__empty"
-};
-const _sfc_main$9 = /* @__PURE__ */ defineComponent({
-  __name: "DraftPreview",
-  props: {
-    preview: {},
-    emptyTitle: {},
-    emptyDescription: {}
-  },
-  setup(__props) {
-    const props = __props;
-    const canvasStyle = computed(() => {
-      const preview = props.preview;
-      if (!preview) return {};
-      const width = Number(preview.width || 1080);
-      const height = Number(preview.height || 1920);
-      const scale = Math.min(170 / (width / 1e3), 250 / (height / 1e3));
-      return {
-        width: `${width / 1e3 * scale}px`,
-        height: `${height / 1e3 * scale}px`
-      };
-    });
-    const imageLayerStyle = (layer) => ({
-      position: "absolute",
-      left: `${Number(layer.x || 0) / 10}%`,
-      top: `${Number(layer.y || 0) / 10}%`,
-      width: `${Number(layer.width || 100) / 10}%`,
-      opacity: layer.opacity == null ? 1 : layer.opacity
-    });
-    const imageStyle = (layer) => ({
-      width: "100%",
-      height: "100%",
-      objectFit: layer.fit || "contain"
-    });
-    const textLayerStyle = (layer) => ({
-      position: "absolute",
-      left: `${Number(layer.x || 0) / 10}%`,
-      top: `${Number(layer.y || 0) / 10}%`,
-      width: `${Number(layer.width || 100) / 10}%`,
-      color: layer.color || "#fff",
-      fontSize: `${Math.max(6, Number(layer.size || 24) / 14)}px`,
-      fontWeight: layer.bold ? 700 : 400,
-      textAlign: layer.align || "center",
-      fontFamily: layer.font || "inherit",
-      whiteSpace: layer.auto_wrapping ? "normal" : "nowrap",
-      WebkitTextStroke: layer.border_width ? `${layer.border_width}px ${layer.border_color || "#000"}` : "none"
-    });
-    return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("div", _hoisted_1$9, [
-        __props.preview ? (openBlock(), createElementBlock("div", {
-          key: 0,
-          class: "video-draft-preview__canvas",
-          style: normalizeStyle(unref(canvasStyle))
-        }, [
-          __props.emptyTitle ? (openBlock(), createElementBlock("span", _hoisted_2$9, toDisplayString(__props.emptyTitle), 1)) : createCommentVNode("", true),
-          (openBlock(true), createElementBlock(Fragment, null, renderList(__props.preview.layers || [], (layer, index2) => {
-            return openBlock(), createElementBlock(Fragment, null, [
-              layer.type === "image" && layer.source_type !== "video_frame" ? (openBlock(), createElementBlock("div", {
-                key: `image-${index2}`,
-                class: "video-draft-preview__image-layer",
-                style: normalizeStyle(imageLayerStyle(layer))
-              }, [
-                layer.source_url ? (openBlock(), createElementBlock("img", {
-                  key: 0,
-                  src: layer.source_url,
-                  alt: layer.name,
-                  style: normalizeStyle(imageStyle(layer))
-                }, null, 12, _hoisted_3$8)) : (openBlock(), createElementBlock("span", _hoisted_4$8, toDisplayString(layer.name), 1))
-              ], 4)) : layer.type === "text" ? (openBlock(), createElementBlock("div", {
-                key: `text-${index2}`,
-                class: "video-draft-preview__text-layer",
-                style: normalizeStyle(textLayerStyle(layer))
-              }, toDisplayString(layer.text), 5)) : createCommentVNode("", true)
-            ], 64);
-          }), 256))
-        ], 4)) : (openBlock(), createElementBlock("div", _hoisted_5$7, [
-          _cache[0] || (_cache[0] = createBaseVNode("span", { class: "video-draft-preview__empty-icon" }, "▣", -1)),
-          createBaseVNode("span", null, toDisplayString(__props.emptyTitle || "暂无模板预览"), 1),
-          createBaseVNode("small", null, toDisplayString(__props.emptyDescription || "选择具体模板后可预览图层"), 1)
-        ]))
-      ]);
-    };
-  }
-});
-const DraftPreview = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["__scopeId", "data-v-ad1ed88c"]]);
 const _hoisted_1$8 = { class: "workspace-layout" };
 const _hoisted_2$8 = { class: "workspace-top" };
 const _hoisted_3$7 = { class: "workspace-top-back" };
@@ -50937,19 +55553,17 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
     const items = computed(() => materialStore.items);
     const loading = computed(() => materialStore.loading);
     const selectedRows = /* @__PURE__ */ ref([]);
-    const templateOptions = /* @__PURE__ */ ref(["sequence"]);
+    const templateOptionsRaw = /* @__PURE__ */ ref([]);
+    const templateOptions = computed(() => templateOptionsRaw.value.map((item) => typeof item === "string" ? item : item.value || item.name || item.template).filter((value) => value && value !== "random" && value !== "sequence"));
     const setting = /* @__PURE__ */ reactive({ template: "sequence", material_type: "image" });
     const sequenceTemplate = /* @__PURE__ */ ref("");
     const selectedTemplatePreview = computed(() => {
       if (setting.template === "random" || setting.template === "sequence") return null;
-      return {
-        width: 1080,
-        height: 1920,
-        layers: [
-          { type: "image", name: setting.template, source_url: "", x: 0, y: 0, width: 1080, fit: "cover" },
-          { type: "text", text: setting.template, x: 80, y: 1600, width: 920, size: 48, color: "#ffffff", align: "center" }
-        ]
-      };
+      const option = templateOptionsRaw.value.find((item) => {
+        const value = typeof item === "string" ? item : item.value || item.name || item.template;
+        return value === setting.template;
+      });
+      return option && typeof option === "object" ? option.cover_preview || null : null;
     });
     const previewEmptyTitle = computed(() => setting.template === "random" ? "随机模板" : "顺序模板");
     const previewEmptyDescription = computed(() => setting.template === "random" ? "每次生成会从模板列表随机选择" : "按顺序使用模板序列中的模板");
@@ -50973,7 +55587,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
         ]);
         const templates = dictRes.data?.draftTemplates;
         if (Array.isArray(templates)) {
-          templateOptions.value = templates.map((item) => typeof item === "string" ? item : item.name || item.template);
+          templateOptionsRaw.value = templates;
         }
         sequenceTemplate.value = seqRes.data?.template || seqRes.data || "";
       } catch {
@@ -51055,7 +55669,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       const _component_BackToHomeButton = __nuxt_component_0;
       const _component_el_button = ElButton;
-      const _component_el_button_group = ElButtonGroup;
+      const _component_el_button_group = ElButtonGroup$1;
       const _component_el_table_column = ElTableColumn;
       const _component_el_table = ElTable;
       const _component_el_option = ElOption;
@@ -51331,7 +55945,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const index$2 = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["__scopeId", "data-v-bb28cd53"]]);
+const index$2 = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["__scopeId", "data-v-5f909712"]]);
 const index$3 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   default: index$2
@@ -52533,6 +57147,14 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
         ElMessage.error(error?.message || "删除失败");
       }
     };
+    const DEFAULT_COMFYUI = {
+      width: 1080,
+      height: 1920,
+      batch_size: 1,
+      comfyui_path: "F:\\comfyUI\\ComfyUI",
+      output_path: "H:\\viya_media\\tmp\\content_ai_draw_output",
+      create_folder: true
+    };
     const saveComfyui = async () => {
       try {
         await api.editConfig({ comfyui_draft_setting: { ...comfyui } });
@@ -52540,6 +57162,10 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
       } catch (error) {
         ElMessage.error(error?.message || "保存失败");
       }
+    };
+    const resetComfyui = async () => {
+      Object.assign(comfyui, DEFAULT_COMFYUI);
+      await saveComfyui();
     };
     const goHome = async () => navigateTo("/");
     onMounted(async () => {
@@ -52788,6 +57414,15 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
                             createTextVNode("保存设置", -1)
                           ])]),
                           _: 1
+                        }),
+                        createVNode(_component_el_button, {
+                          size: "small",
+                          onClick: resetComfyui
+                        }, {
+                          default: withCtx(() => [..._cache[24] || (_cache[24] = [
+                            createTextVNode("恢复默认", -1)
+                          ])]),
+                          _: 1
                         })
                       ]),
                       _: 1
@@ -52810,7 +57445,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
               size: "small",
               onClick: _cache[13] || (_cache[13] = ($event) => addVisible.value = false)
             }, {
-              default: withCtx(() => [..._cache[24] || (_cache[24] = [
+              default: withCtx(() => [..._cache[25] || (_cache[25] = [
                 createTextVNode("取消", -1)
               ])]),
               _: 1
@@ -52820,14 +57455,14 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
               type: "primary",
               onClick: addPrompts
             }, {
-              default: withCtx(() => [..._cache[25] || (_cache[25] = [
+              default: withCtx(() => [..._cache[26] || (_cache[26] = [
                 createTextVNode("添加", -1)
               ])]),
               _: 1
             })
           ]),
           default: withCtx(() => [
-            _cache[26] || (_cache[26] = createBaseVNode("p", { class: "field-hint" }, "每行一条提示词。", -1)),
+            _cache[27] || (_cache[27] = createBaseVNode("p", { class: "field-hint" }, "每行一条提示词。", -1)),
             createVNode(_component_el_input, {
               modelValue: unref(addText),
               "onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => /* @__PURE__ */ isRef(addText) ? addText.value = $event : null),
